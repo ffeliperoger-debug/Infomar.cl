@@ -57,16 +57,16 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border/60">
-      <div className="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div className="container mx-auto flex min-h-16 items-center justify-between px-4 sm:min-h-20 sm:px-6">
         <a href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-3">
-          <span className="grid size-9 shrink-0 place-items-center sm:size-12">
+          <span className="grid size-12 shrink-0 place-items-center sm:size-16">
             <CompassRose className="size-full text-primary" />
           </span>
           <div className="flex flex-col leading-none">
-            <span className="font-display text-xl font-extrabold text-foreground">
+            <span className="font-display text-[27px] font-extrabold text-foreground">
               INFO<span className="text-primary">MAR</span>
             </span>
-            <span className="mt-0.5 text-[8px] font-semibold leading-tight text-[#006f8f] sm:text-[10px]">
+            <span className="mt-0.5 text-[11px] font-semibold leading-tight text-[#006f8f] sm:text-[13px]">
               {lang === "EN" ? "Your local guide · Coast · Mountains · Chile" : "Tu gu\u00eda local · Costa · Monta\u00f1a · Chile"}
             </span>
           </div>
