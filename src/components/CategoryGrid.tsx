@@ -111,7 +111,7 @@ export function CategoryGrid({ onOpenItem }: Props) {
         <span className="text-xs text-muted-foreground">· {tx(location.region)}</span>
       </div>
 
-      <div id="servicios" className="grid grid-cols-3 gap-3 sm:gap-5">
+      <div id="servicios" className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {blocks.map((b, i) => {
           if (b.type !== "cat") return <Fragment key={i}><AdSlot index={b.idx} /></Fragment>;
           const cat = layoutCategories[b.idx];

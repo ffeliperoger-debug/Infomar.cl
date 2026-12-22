@@ -64,9 +64,7 @@ export function HeroCarousel() {
         </div>
       ))}
 
-      <HeroWeatherBadge lat={location.lat} lon={location.lon} />
-
-      <div className="relative z-10 container mx-auto flex h-full flex-col justify-start px-4 pt-3 sm:px-6 md:pt-5">
+      <div className="relative z-10 container mx-auto flex flex-col items-start px-4 pb-9 pt-4 sm:px-6 md:pr-52 md:pt-5">
         <div key={`${location.key}-${i}`} className="max-w-2xl animate-fade-up [text-shadow:_0_2px_12px_rgb(0_0_0_/_0.55)]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white sm:text-xs">
@@ -90,6 +88,7 @@ export function HeroCarousel() {
             <span className="font-extrabold tracking-wider">INFOMAR</span>, {tt("hero.tagline")}
           </p>
         </div>
+        <HeroWeatherBadge lat={location.lat} lon={location.lon} />
       </div>
 
       <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2 md:left-auto md:right-8 md:translate-x-0">
@@ -140,17 +139,17 @@ function HeroWeatherBadge({ lat, lon }: { lat: number; lon: number }) {
   const WeatherIcon = getWeatherIcon(w?.weatherCode);
 
   return (
-    <div className="absolute right-4 top-4 z-20 min-w-[170px] rounded-2xl bg-black/22 px-4 py-3 text-center text-white backdrop-blur-sm [text-shadow:_0_1px_6px_rgb(0_0_0_/_0.65)]">
+    <div className="mt-2.5 flex w-fit max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-black/45 px-3 py-2 text-white backdrop-blur-sm md:absolute md:right-4 md:top-4 md:mt-0 md:flex-col md:gap-1 md:px-4 md:py-3">
       <p className="text-[10px] font-bold uppercase tracking-[0.16em] opacity-95">
         {t("hero.live")} · {date} · {time}
       </p>
-      <div className="mt-1.5 flex items-center justify-center gap-2">
+      <div className="flex items-center gap-1.5">
         <WeatherIcon className="h-5 w-5 text-coral" />
-        <span className="font-display text-3xl font-extrabold leading-none tabular-nums">
+        <span className="font-display text-lg font-extrabold leading-none tabular-nums md:text-3xl">
           {w ? w.temp : "--"}°
         </span>
       </div>
-      <p className="mt-1 text-xs font-semibold opacity-90">
+      <p className="text-xs font-semibold opacity-90">
         {w ? codeToLabel(w.weatherCode, t) : t("hero.loading")}
       </p>
     </div>
