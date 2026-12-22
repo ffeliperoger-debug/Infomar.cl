@@ -89,8 +89,8 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
             <span className="font-extrabold tracking-wider">INFOMAR</span>, {tt("hero.tagline")}
           </p>
         </div>
-        <HeroWeatherBadge lat={location.lat} lon={location.lon} />
       </div>
+      <HeroWeatherBadge lat={location.lat} lon={location.lon} />
 
       <div className="absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 md:left-auto md:right-8 md:translate-x-0">
         {slides.map((_, idx) => (
@@ -142,17 +142,17 @@ function HeroWeatherBadge({ lat, lon }: { lat: number; lon: number }) {
   const WeatherIcon = getWeatherIcon(w?.weatherCode);
 
   return (
-    <div className="mt-2.5 flex w-fit max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-black/45 px-3 py-2 text-white backdrop-blur-sm md:absolute md:right-4 md:top-4 md:mt-0 md:flex-col md:gap-1 md:px-4 md:py-3">
-      <p className="text-[10px] font-bold uppercase tracking-[0.16em] opacity-95">
+    <div className="absolute right-3 top-3 z-20 flex max-w-[calc(100%-1.5rem)] flex-wrap items-baseline justify-end gap-x-2 rounded-lg bg-black/55 px-2 py-1.5 text-white backdrop-blur-sm">
+      <p className="text-[10px] font-semibold uppercase leading-tight">
         {t("hero.live")} · {date} · {time}
       </p>
       <div className="flex items-center gap-1.5">
-        <WeatherIcon className="h-5 w-5 text-coral" />
-        <span className="font-display text-lg font-extrabold leading-none tabular-nums md:text-3xl">
+        <WeatherIcon className="size-3 text-coral" />
+        <span className="font-display text-sm font-extrabold leading-none tabular-nums">
           {w ? w.temp : "--"}°
         </span>
       </div>
-      <p className="text-xs font-semibold opacity-90">
+      <p className="basis-full text-right text-[10px] leading-tight opacity-90">
         {w ? codeToLabel(w.weatherCode, t) : t("hero.loading")}
       </p>
     </div>
