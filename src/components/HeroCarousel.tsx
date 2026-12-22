@@ -29,26 +29,27 @@ function codeToLabel(c: number, t: ReturnType<typeof useI18n>["t"]) {
 
 export function HeroCarousel() {
   const { location } = useLocation();
-  const { t: tt, tx } = useI18n();
+  return <LocationCarousel key={location.key} location={location} />;
+}
 
+function LocationCarousel({ location }: { location: ReturnType<typeof useLocation>["location"] }) {
+  const { t: tt, tx } = useI18n();
   const slides = location.photos;
   const [i, setI] = useState(0);
 
   useEffect(() => {
-    setI(0);
-  }, [location.key]);
-
-  useEffect(() => {
-    const timer = setInterval(() => setI((p) => (p + 1) % slides.length), 6000);
-    return () => clearInterval(timer);
-  }, [slides.length]);
+    if (slides.length < 2) return;
+    const timer = setTimeout(() => setI((p) => (p + 1) % slides.length), 6000);
+    return () => clearTimeout(timer);
+  }, [i, slides.length]);
 
   return (
     <section className="hero-carousel-frame relative mx-auto mt-3 flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[28px] shadow-elegant md:block md:min-h-[230px] md:max-h-[360px]">
       {slides.map((s, idx) => (
         <div
           key={idx}
-          className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${
+          aria-hidden={i !== idx}
+          className={`pointer-events-none absolute inset-0 transition-opacity duration-[800ms] ease-in-out ${
             i === idx ? "opacity-100" : "opacity-0"
           }`}
         >
@@ -57,7 +58,7 @@ export function HeroCarousel() {
             alt={s.title}
             width={1920}
             height={1080}
-            loading={idx === 0 ? "eager" : "lazy"}
+            loading="eager"
             className={`h-full w-full object-cover ${i === idx ? "animate-kenburns" : ""}`}
           />
           <div className="absolute inset-0 bg-gradient-hero" />
@@ -91,16 +92,18 @@ export function HeroCarousel() {
         <HeroWeatherBadge lat={location.lat} lon={location.lon} />
       </div>
 
-      <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-2 md:left-auto md:right-8 md:translate-x-0">
+      <div className="absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 md:left-auto md:right-8 md:translate-x-0">
         {slides.map((_, idx) => (
           <button
             key={idx}
+            type="button"
             onClick={() => setI(idx)}
-            aria-label={`Ir al slide ${idx + 1}`}
-            className={`h-1.5 rounded-full transition-all ${
-              i === idx ? "w-10 bg-white" : "w-4 bg-white/40 hover:bg-white/60"
-            }`}
-          />
+            aria-label={`${slides[idx].title} (${idx + 1}/${slides.length})`}
+            aria-pressed={i === idx}
+            className="grid size-11 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <span className={`h-1.5 rounded-full transition-all ${i === idx ? "w-8 bg-white" : "w-4 bg-white/60"}`} />
+          </button>
         ))}
       </div>
     </section>
