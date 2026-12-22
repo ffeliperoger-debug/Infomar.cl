@@ -4,7 +4,7 @@ import { useI18n } from "@/store/i18n";
 
 function CompassRose({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="-14 -14 92 92" className={className} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <g fill="currentColor">
         {/* Cardinal points - filled diamonds */}
         <polygon points="32,4 36,32 32,32" />
@@ -36,6 +36,12 @@ function CompassRose({ className }: { className?: string }) {
       <circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
       {/* Center */}
       <circle cx="32" cy="32" r="2.5" fill="currentColor" />
+      <g fill="currentColor" fontSize="10" fontWeight="700" textAnchor="middle" dominantBaseline="central">
+        <text x="32" y="-7">N</text>
+        <text x="71" y="32">E</text>
+        <text x="32" y="71">S</text>
+        <text x="-7" y="32">O</text>
+      </g>
     </svg>
   );
 }
@@ -46,16 +52,16 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border/60">
       <div className="container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <a href="/" className="flex items-center gap-3 group">
-          <span className="relative grid place-items-center w-12 h-12">
-            <CompassRose className="w-10 h-10 text-primary" />
+        <a href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+          <span className="grid size-9 shrink-0 place-items-center sm:size-12">
+            <CompassRose className="size-full text-primary" />
           </span>
           <div className="flex flex-col leading-none">
-            <span className="font-display font-extrabold text-xl tracking-tight text-foreground">
+            <span className="font-display text-xl font-extrabold text-foreground">
               INFO<span className="text-primary">MAR</span>
             </span>
-            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mt-0.5">
-              {t("header.tagline")}
+            <span className="mt-0.5 text-[8px] font-semibold leading-tight text-[#006f8f] sm:text-[10px]">
+              {lang === "EN" ? "Your local guide · Coast · Mountains · Chile" : "Tu gu\u00eda local · Costa · Monta\u00f1a · Chile"}
             </span>
           </div>
         </a>
