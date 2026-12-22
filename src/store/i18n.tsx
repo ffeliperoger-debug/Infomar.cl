@@ -31,6 +31,10 @@ const dict = {
     "hero.sunrise": "Amanecer",
     "hero.sunset": "Atardecer",
     "hero.tagline": "te entrega toda la información que necesitas en un solo lugar.",
+    "carousel.previous": "Foto anterior",
+    "carousel.next": "Foto siguiente",
+    "carousel.pause": "Pausar carrusel",
+    "carousel.play": "Reanudar carrusel",
 
     "grid.showing": "Mostrando información de",
     "grid.publicServices": "Servicios públicos · acceso directo",
@@ -85,6 +89,10 @@ const dict = {
     "hero.sunrise": "Sunrise",
     "hero.sunset": "Sunset",
     "hero.tagline": "brings you all the information you need in one place.",
+    "carousel.previous": "Previous photo",
+    "carousel.next": "Next photo",
+    "carousel.pause": "Pause slideshow",
+    "carousel.play": "Resume slideshow",
 
     "grid.showing": "Showing information for",
     "grid.publicServices": "Public services · quick access",

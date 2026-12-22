@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CloudFog, CloudRain, CloudSun, Cloudy, MapPin, Snowflake, Sun, Zap } from "lucide-react";
+import { ChevronLeft, ChevronRight, CloudFog, CloudRain, CloudSun, Cloudy, MapPin, Pause, Play, Snowflake, Sun, Zap } from "lucide-react";
 
 import { useLocation } from "@/store/location";
 import { useI18n } from "@/store/i18n";
@@ -36,12 +36,13 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
   const { t: tt, tx } = useI18n();
   const slides = location.photos;
   const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (slides.length < 2) return;
+    if (paused || slides.length < 2) return;
     const timer = setTimeout(() => setI((p) => (p + 1) % slides.length), 6000);
     return () => clearTimeout(timer);
-  }, [i, slides.length]);
+  }, [i, paused, slides.length]);
 
   return (
     <>
@@ -95,7 +96,20 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 md:left-auto md:right-8 md:translate-x-0">
+      {slides.length > 1 && (
+        <div className="absolute bottom-1 left-2 z-20 flex rounded-lg bg-black/60 text-white">
+          <button type="button" className="grid size-11 place-items-center hover:bg-white/20" aria-label={tt("carousel.previous")} title={tt("carousel.previous")} onClick={() => setI((p) => (p + slides.length - 1) % slides.length)}>
+            <ChevronLeft className="size-4" aria-hidden="true" />
+          </button>
+          <button type="button" className="grid size-11 place-items-center hover:bg-white/20" aria-label={tt(paused ? "carousel.play" : "carousel.pause")} title={tt(paused ? "carousel.play" : "carousel.pause")} onClick={() => setPaused((value) => !value)}>
+            {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
+          </button>
+          <button type="button" className="grid size-11 place-items-center hover:bg-white/20" aria-label={tt("carousel.next")} title={tt("carousel.next")} onClick={() => setI((p) => (p + 1) % slides.length)}>
+            <ChevronRight className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      <div className="absolute bottom-0 right-2 z-20 hidden sm:flex md:right-8">
         {slides.map((_, idx) => (
           <button
             key={idx}
