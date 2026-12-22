@@ -44,7 +44,7 @@ export function HeroCarousel() {
   }, [slides.length]);
 
   return (
-    <section className="hero-carousel-frame relative mx-auto mt-3 min-h-[230px] max-h-[360px] overflow-hidden rounded-[28px] shadow-elegant">
+    <section className="hero-carousel-frame relative mx-auto mt-3 flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[28px] shadow-elegant md:block md:min-h-[230px] md:max-h-[360px]">
       {slides.map((s, idx) => (
         <div
           key={idx}
@@ -64,7 +64,7 @@ export function HeroCarousel() {
         </div>
       ))}
 
-      <div className="relative z-10 container mx-auto flex flex-col items-start px-4 pb-9 pt-4 sm:px-6 md:pr-52 md:pt-5">
+      <div className="relative z-10 container mx-auto flex flex-col items-start px-5 pb-10 pt-16 sm:px-6 md:pr-52 md:pt-5">
         <div key={`${location.key}-${i}`} className="max-w-2xl animate-fade-up [text-shadow:_0_2px_12px_rgb(0_0_0_/_0.55)]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white sm:text-xs">
@@ -77,7 +77,7 @@ export function HeroCarousel() {
             </span>
           </div>
 
-          <h1 className="mt-1 font-display text-xl font-extrabold leading-[1.05] text-white text-balance sm:text-3xl md:text-4xl">
+          <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight text-white text-balance sm:text-3xl md:text-4xl">
             {tx(slides[i].title)}
           </h1>
           <p className="mt-0.5 max-w-lg text-xs text-white sm:text-sm">

@@ -23,7 +23,7 @@ export function SearchBar() {
 
 
   return (
-    <div className="relative -mt-10 md:-mt-12 z-20 px-4 sm:px-6 text-center">
+    <div className="relative mt-3 md:-mt-12 z-20 px-3 sm:px-6 text-center">
       <div className="mx-auto w-full max-w-sm md:max-w-md bg-white backdrop-blur-2xl border border-border/50 rounded-2xl shadow-elegant p-3 font-semibold">
         <p className="text-[10px] uppercase tracking-[0.22em] font-bold text-black mb-2">{t("search.label")}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 items-stretch">
