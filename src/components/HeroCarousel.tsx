@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, CloudFog, CloudRain, CloudSun, Cloudy, MapPin, Pause, Play, Snowflake, Sun, Zap } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { CloudFog, CloudRain, CloudSun, Cloudy, MapPin, Pause, Play, Snowflake, Sun, Zap } from "lucide-react";
 
 import { useLocation } from "@/store/location";
 import { useI18n } from "@/store/i18n";
@@ -37,6 +37,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
   const slides = location.photos;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (paused || slides.length < 2) return;
@@ -49,7 +50,24 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
     <div className="mx-auto mt-3 flex w-[calc(100%-1.5rem)] max-w-[1520px] justify-end">
       <HeroWeatherBadge lat={location.lat} lon={location.lon} />
     </div>
-    <section className="hero-carousel-frame relative mx-auto mt-1.5 min-h-[280px] overflow-hidden rounded-[28px] shadow-elegant md:min-h-[230px] md:max-h-[360px]">
+    <section
+      className="hero-carousel-frame relative mx-auto mt-1.5 min-h-[280px] overflow-hidden rounded-[28px] shadow-elegant md:min-h-[230px] md:max-h-[360px]"
+      onTouchStart={(event) => {
+        const touch = event.touches[0];
+        touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+      }}
+      onTouchCancel={() => { touchStart.current = null; }}
+      onTouchEnd={(event) => {
+        const start = touchStart.current;
+        touchStart.current = null;
+        if (!start || slides.length < 2) return;
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+        setI((p) => (p + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
+      }}
+    >
       {slides.map((s, idx) => (
         <div
           key={idx}
@@ -98,14 +116,8 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
 
       {slides.length > 1 && (
         <div className="absolute bottom-1 left-2 z-20 flex rounded-lg bg-black/60 text-white">
-          <button type="button" className="grid size-11 place-items-center hover:bg-white/20" aria-label={tt("carousel.previous")} title={tt("carousel.previous")} onClick={() => setI((p) => (p + slides.length - 1) % slides.length)}>
-            <ChevronLeft className="size-4" aria-hidden="true" />
-          </button>
           <button type="button" className="grid size-11 place-items-center hover:bg-white/20" aria-label={tt(paused ? "carousel.play" : "carousel.pause")} title={tt(paused ? "carousel.play" : "carousel.pause")} onClick={() => setPaused((value) => !value)}>
             {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
-          </button>
-          <button type="button" className="grid size-11 place-items-center hover:bg-white/20" aria-label={tt("carousel.next")} title={tt("carousel.next")} onClick={() => setI((p) => (p + 1) % slides.length)}>
-            <ChevronRight className="size-4" aria-hidden="true" />
           </button>
         </div>
       )}
