@@ -44,7 +44,11 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
   }, [i, slides.length]);
 
   return (
-    <section className="hero-carousel-frame relative mx-auto mt-3 flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[28px] shadow-elegant md:block md:min-h-[230px] md:max-h-[360px]">
+    <>
+    <div className="mx-auto mt-3 flex w-[calc(100%-1.5rem)] max-w-[1520px] justify-end">
+      <HeroWeatherBadge lat={location.lat} lon={location.lon} />
+    </div>
+    <section className="hero-carousel-frame relative mx-auto mt-1.5 flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[28px] shadow-elegant md:block md:min-h-[230px] md:max-h-[360px]">
       {slides.map((s, idx) => (
         <div
           key={idx}
@@ -65,7 +69,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
         </div>
       ))}
 
-      <div className="relative z-10 container mx-auto flex flex-col items-start px-5 pb-24 pt-8 sm:px-6 md:pt-5">
+      <div className="relative z-10 container mx-auto flex flex-col items-start px-5 pb-12 pt-8 sm:px-6 md:pt-5">
         <div key={`${location.key}-${i}`} className="max-w-2xl animate-fade-up [text-shadow:_0_2px_12px_rgb(0_0_0_/_0.55)]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white sm:text-xs">
@@ -90,7 +94,6 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
           </p>
         </div>
       </div>
-      <HeroWeatherBadge lat={location.lat} lon={location.lon} />
 
       <div className="absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 md:left-auto md:right-8 md:translate-x-0">
         {slides.map((_, idx) => (
@@ -107,6 +110,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
         ))}
       </div>
     </section>
+    </>
   );
 }
 
@@ -142,7 +146,7 @@ function HeroWeatherBadge({ lat, lon }: { lat: number; lon: number }) {
   const WeatherIcon = getWeatherIcon(w?.weatherCode);
 
   return (
-    <div className="absolute bottom-12 left-3 z-20 flex max-w-[calc(100%-1.5rem)] flex-wrap items-baseline gap-x-2 rounded-lg bg-black/55 px-2 py-1.5 text-white backdrop-blur-sm md:bottom-3">
+    <div className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-foreground sm:gap-2">
       <p className="text-[10px] font-semibold uppercase leading-tight">
         {t("hero.live")} · {date} · {time}
       </p>
@@ -152,7 +156,7 @@ function HeroWeatherBadge({ lat, lon }: { lat: number; lon: number }) {
           {w ? w.temp : "--"}°
         </span>
       </div>
-      <p className="basis-full text-[10px] leading-tight opacity-90">
+      <p className="min-w-0 truncate text-[10px] leading-tight text-muted-foreground">
         {w ? codeToLabel(w.weatherCode, t) : t("hero.loading")}
       </p>
     </div>
