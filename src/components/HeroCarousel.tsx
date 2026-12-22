@@ -65,7 +65,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
         </div>
       ))}
 
-      <div className="relative z-10 container mx-auto flex flex-col items-start px-5 pb-10 pt-20 sm:px-6 md:pr-52 md:pt-5">
+      <div className="relative z-10 container mx-auto flex flex-col items-start px-5 pb-24 pt-8 sm:px-6 md:pt-5">
         <div key={`${location.key}-${i}`} className="max-w-2xl animate-fade-up [text-shadow:_0_2px_12px_rgb(0_0_0_/_0.55)]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white sm:text-xs">
@@ -142,17 +142,17 @@ function HeroWeatherBadge({ lat, lon }: { lat: number; lon: number }) {
   const WeatherIcon = getWeatherIcon(w?.weatherCode);
 
   return (
-    <div className="absolute right-3 top-3 z-20 flex flex-col items-center gap-0.5 rounded-lg bg-black/55 px-2 py-1.5 text-center text-white backdrop-blur-sm md:gap-1 md:px-3 md:py-2">
-      <p className="text-[9px] font-bold uppercase leading-tight md:text-[10px]">
+    <div className="absolute bottom-12 left-3 z-20 flex max-w-[calc(100%-1.5rem)] flex-wrap items-baseline gap-x-2 rounded-lg bg-black/55 px-2 py-1.5 text-white backdrop-blur-sm md:bottom-3">
+      <p className="text-[10px] font-semibold uppercase leading-tight">
         {t("hero.live")} · {date} · {time}
       </p>
       <div className="flex items-center gap-1.5">
         <WeatherIcon className="size-3 text-coral" />
-        <span className="font-display text-lg font-extrabold leading-none tabular-nums md:text-xl">
+        <span className="font-display text-sm font-extrabold leading-none tabular-nums">
           {w ? w.temp : "--"}°
         </span>
       </div>
-      <p className="text-[10px] font-semibold leading-tight opacity-90">
+      <p className="basis-full text-[10px] leading-tight opacity-90">
         {w ? codeToLabel(w.weatherCode, t) : t("hero.loading")}
       </p>
     </div>
