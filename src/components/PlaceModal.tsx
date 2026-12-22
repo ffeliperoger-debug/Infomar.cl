@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import {
   Carousel,
@@ -177,6 +178,7 @@ export function PlaceModal({ place, onClose }: Props) {
               <div className="grid grid-cols-2 gap-3">
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${place.mapsQuery}`}
+                  onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "directions" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-br from-primary to-ocean-deep text-primary-foreground font-bold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
@@ -187,6 +189,7 @@ export function PlaceModal({ place, onClose }: Props) {
                 {phoneHref && (
                   <a
                     href={phoneHref}
+                    onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "call" })}
                     className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-br from-primary to-ocean-deep text-primary-foreground font-bold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
                   >
                     <Phone className="w-4 h-4" />
@@ -196,6 +199,7 @@ export function PlaceModal({ place, onClose }: Props) {
                 {waHref && (
                   <a
                     href={waHref}
+                    onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "whatsapp" })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#25D366] text-white font-bold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"

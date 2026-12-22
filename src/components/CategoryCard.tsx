@@ -4,6 +4,7 @@ import type { Category, CategoryItem } from "@/data/categories";
 import { useI18n } from "@/store/i18n";
 import { useLocation } from "@/store/location";
 import { DailyWeatherSummary } from "./DailyWeatherSummary";
+import { trackEvent } from "@/lib/analytics";
 
 interface Props {
   category: Category;
@@ -31,7 +32,12 @@ export function CategoryCard({ category, onItemOpen }: Props) {
   const listItems = category.key === "info-dia" ? visibleItems.slice(1) : visibleItems;
 
   const renderItem = (it: CategoryItem, i: number) => (
-    <li key={`${it.name}-${i}`}>
+    <li key={`${it.name}-${i}`} onClick={() => trackEvent("directory_click", {
+      category_key: category.key,
+      item_name: it.name,
+      location_name: location.label,
+      action_type: getEmergencyPhone(category, it) ? "call" : it.url ? "external_link" : "open_item",
+    })}>
       {getEmergencyPhone(category, it) ? (
         <a
           href={`tel:${getEmergencyPhone(category, it)}`}
@@ -106,7 +112,10 @@ export function CategoryCard({ category, onItemOpen }: Props) {
       {hasMore && (
         <button
           type="button"
-          onClick={() => setExpanded((v) => !v)}
+          onClick={() => {
+            if (!expanded) trackEvent("category_expand", { category_key: category.key, location_name: location.label });
+            setExpanded((v) => !v);
+          }}
           className="mt-2 w-full flex items-center justify-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors py-1.5 rounded-md hover:bg-primary/5"
         >
           {expanded ? (
