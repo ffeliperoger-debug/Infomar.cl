@@ -43,10 +43,10 @@ function CompassRose({ className }: { className?: string }) {
         <text x="-7" y="32">O</text>
       </g>
       <g fill="currentColor" fontSize="8" fontWeight="700" textAnchor="middle" dominantBaseline="central">
-        <text x="3" y="3">NO</text>
-        <text x="61" y="3">NE</text>
-        <text x="3" y="61">SO</text>
-        <text x="61" y="61">SE</text>
+        <text x="10" y="10">NO</text>
+        <text x="54" y="10">NE</text>
+        <text x="10" y="54">SO</text>
+        <text x="54" y="54">SE</text>
       </g>
     </svg>
   );
