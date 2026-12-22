@@ -1,7 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
-const whatsappNumber = import.meta.env.VITE_ADVERTISING_WHATSAPP || "56900000000";
+const whatsappNumber = "56971742698";
 const message = encodeURIComponent("Hola, me interesa publicitar mi negocio en Infomar. ¿Me pueden enviar más información?");
 
 export function AdvertisingWhatsApp() {

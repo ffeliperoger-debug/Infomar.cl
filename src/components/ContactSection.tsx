@@ -66,7 +66,7 @@ export function ContactSection() {
                 <MessageCircle className="w-4 h-4" />
               </span>
               <a
-                href="https://wa.me/56900000000"
+                href="https://wa.me/56971742698"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] text-white font-semibold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
