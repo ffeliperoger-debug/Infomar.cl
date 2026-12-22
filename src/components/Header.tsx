@@ -63,10 +63,10 @@ export function Header() {
             <CompassRose className="size-full text-primary" />
           </span>
           <div className="flex flex-col leading-none">
-            <span className="font-display text-[27px] font-extrabold text-foreground">
+            <span className="font-display text-xl font-extrabold text-foreground">
               INFO<span className="text-primary">MAR</span>
             </span>
-            <span className="mt-0.5 text-[11px] font-semibold leading-tight text-[#006f8f] sm:text-[13px]">
+            <span className="mt-0.5 text-[8px] font-semibold leading-tight text-[#006f8f] sm:text-[10px]">
               {lang === "EN" ? "Your local guide · Coast · Mountains · Chile" : "Tu gu\u00eda local · Costa · Monta\u00f1a · Chile"}
             </span>
           </div>
