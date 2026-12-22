@@ -35,13 +35,13 @@ export function HeroCarousel() {
 function LocationCarousel({ location }: { location: ReturnType<typeof useLocation>["location"] }) {
   const { t: tt, tx } = useI18n();
   const slides = location.photos;
-  const [i, setI] = useState(0);
+  const [{ i, previous, direction }, setSlide] = useState({ i: 0, previous: -1, direction: 1 });
   const [paused, setPaused] = useState(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (paused || slides.length < 2) return;
-    const timer = setTimeout(() => setI((p) => (p + 1) % slides.length), 6000);
+    const timer = setTimeout(() => setSlide({ i: (i + 1) % slides.length, previous: i, direction: 1 }), 6000);
     return () => clearTimeout(timer);
   }, [i, paused, slides.length]);
 
@@ -65,16 +65,20 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
         const dx = touch.clientX - start.x;
         const dy = touch.clientY - start.y;
         if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
-        setI((p) => (p + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
+        const step = dx < 0 ? 1 : -1;
+        setSlide({ i: (i + step + slides.length) % slides.length, previous: i, direction: step });
       }}
     >
       {slides.map((s, idx) => (
         <div
-          key={idx}
+          key={`${idx}-${idx === i ? "active" : idx === previous ? "outgoing" : "idle"}`}
           aria-hidden={i !== idx}
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-[800ms] ease-in-out ${
-            i === idx ? "opacity-100" : "opacity-0"
-          }`}
+          className={`pointer-events-none absolute inset-0 ${i === idx ? "z-[1]" : idx !== previous ? "invisible" : ""}`}
+          style={previous < 0 ? undefined : {
+            animationName: i === idx ? (direction > 0 ? "photo-enter-right" : "photo-enter-left")
+              : previous === idx ? (direction > 0 ? "photo-exit-left" : "photo-exit-right") : undefined,
+          }}
+          data-hero-slide
         >
           <img
             src={s.src}
@@ -126,7 +130,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
           <button
             key={idx}
             type="button"
-            onClick={() => setI(idx)}
+            onClick={() => { if (idx !== i) setSlide({ i: idx, previous: i, direction: idx > i ? 1 : -1 }); }}
             aria-label={`${slides[idx].title} (${idx + 1}/${slides.length})`}
             aria-pressed={i === idx}
             className="grid size-11 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-white"

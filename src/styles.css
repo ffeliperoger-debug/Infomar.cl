@@ -155,6 +155,21 @@
 }
 .animate-kenburns { animation: kenburns 8s ease-out both; }
 
+[data-hero-slide] {
+  animation-duration: 420ms;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+@keyframes photo-enter-right { from { transform: translateX(100%); } }
+@keyframes photo-enter-left { from { transform: translateX(-100%); } }
+@keyframes photo-exit-left { to { transform: translateX(-100%); } }
+@keyframes photo-exit-right { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-slide] { animation-duration: 1ms; }
+}
+
 .hero-carousel-frame {
   width: 1520px;
   max-width: none;
