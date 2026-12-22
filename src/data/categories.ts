@@ -9,7 +9,7 @@ export type CategoryKey =
   | "info-dia" | "mareas" | "seguridad" | "hospedajes" | "restaurantes"
   | "arriendo-cabanas" | "arriendo-ano"
   | "servicios" | "turismo" | "eventos" | "emergencias" | "tiendas" | "surf"
-  | "transporte" | "directorio-local" | "conectividad" | "arriendo-autos"
+  | "transporte" | "directorio-local" | "servicios-hogar" | "conectividad" | "arriendo-autos"
   | "viajes" | "vida-nocturna" | "deportes" | "educacion"
   | "salud" | "bancos" | "iglesias" | "naturaleza";
 
@@ -332,6 +332,22 @@ export const categories: Category[] = [
       { name: "Aeropuerto de Concepción" },
       { name: "Directorio de aerolíneas" },
       { name: "Mapa Metro Santiago" },
+    ],
+  },
+  {
+    key: "servicios-hogar",
+    title: "Servicios para el hogar",
+    icon: Home,
+    accent: "from-teal-500 to-emerald-600",
+    items: [
+      { name: "Gas a domicilio" },
+      { name: "Gásfiter y plomería" },
+      { name: "Electricistas certificados SEC" },
+      { name: "Cerrajería" },
+      { name: "Aseo a domicilio" },
+      { name: "Jardinería" },
+      { name: "Reparación de electrodomésticos" },
+      { name: "Pintura y reparaciones del hogar" },
     ],
   },
   {

@@ -13,6 +13,7 @@ import { Footer } from "@/components/Footer";
 import { PlatformSection } from "@/components/PlatformSection";
 import { QuienesSomosSection } from "@/components/QuienesSomosSection";
 import { ContactSection } from "@/components/ContactSection";
+import { AdvertisingWhatsApp } from "@/components/AdvertisingWhatsApp";
 import { LocationProvider, useLocation } from "@/store/location";
 import { I18nProvider } from "@/store/i18n";
 import { places, type Place } from "@/data/places";
@@ -243,6 +244,7 @@ function IndexInner() {
         <ContactSection />
       </main>
       <Footer />
+      <AdvertisingWhatsApp />
       <PlaceModal place={place} onClose={() => setPlace(null)} />
       <UVIndexModal open={uvOpen} location={location} onClose={() => setUvOpen(false)} />
       <MoonPhaseModal open={moonOpen} location={location} onClose={() => setMoonOpen(false)} />
