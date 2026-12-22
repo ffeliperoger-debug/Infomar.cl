@@ -24,11 +24,10 @@ export function SearchBar() {
 
   return (
     <div className="relative mt-3 z-20 px-3 sm:px-6 text-center">
-      <div className="mx-auto w-full max-w-sm md:max-w-md bg-white backdrop-blur-2xl border border-border/50 rounded-2xl shadow-elegant p-3 font-semibold">
-        <p className="text-[10px] uppercase tracking-[0.22em] font-bold text-black mb-2">{t("search.label")}</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 items-stretch">
+      <div aria-label={t("search.label")} role="group" className="mx-auto w-full max-w-xs bg-white border border-border/50 rounded-xl shadow-elegant px-2 font-semibold">
+        <div className="grid grid-cols-[1.15fr_1fr] gap-1 items-stretch [&_button]:h-11 [&_button]:w-full [&_button>span]:truncate">
           {/* Ubicación */}
-          <div className="flex items-center gap-2 px-2 py-1 rounded-xl bg-white">
+          <div className="flex min-w-0 items-center gap-1 px-1">
             <MapPin className="w-4 h-4 text-black shrink-0" />
             <Select
               value={location.key}
@@ -50,7 +49,7 @@ export function SearchBar() {
           </div>
 
           {/* Categoría */}
-          <div className="flex items-center gap-2 px-2 py-1 rounded-xl bg-white">
+          <div className="flex min-w-0 items-center gap-1 border-l border-border/50 pl-2 pr-1">
             <Tag className="w-4 h-4 text-black shrink-0" />
             <Select value={cat} onValueChange={(v) => { setCat(v); setTimeout(scrollToCategories, 300); }}>
               <SelectTrigger className="border-0 bg-transparent shadow-none focus:ring-0 px-0 h-8 text-xs flex-1 text-black min-w-0">
