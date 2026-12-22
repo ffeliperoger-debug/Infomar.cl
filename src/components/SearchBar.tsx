@@ -27,8 +27,11 @@ export function SearchBar() {
       <div aria-label={t("search.label")} role="group" className="mx-auto w-full max-w-xs bg-white border border-border/50 rounded-xl shadow-elegant px-2 font-semibold">
         <div className="grid grid-cols-[1.15fr_1fr] gap-1 items-stretch [&_button]:h-11 [&_button]:w-full [&_button>span]:truncate">
           {/* Ubicación */}
-          <div className="flex min-w-0 items-center gap-1 px-1">
-            <MapPin className="w-4 h-4 text-black shrink-0" />
+          <div className="min-w-0 px-2 pt-2 text-left ">
+            <div className="flex items-center gap-1.5 text-xs font-bold leading-tight text-foreground">
+              <MapPin className="size-3 shrink-0" aria-hidden="true" />
+              <span id="search-location-title">{t("search.location").replace(/:$/, "")}</span>
+            </div>
             <Select
               value={location.key}
               onValueChange={(v) => {
@@ -37,11 +40,8 @@ export function SearchBar() {
                 setTimeout(scrollToCategories, 300);
               }}
             >
-              <SelectTrigger className="border-0 bg-transparent shadow-none focus:ring-0 px-0 text-xs flex-1 text-black min-w-0">
-                <span className="flex min-w-0 flex-col items-start text-left leading-tight">
-                  <span className="text-[10px] text-muted-foreground">{t("search.location").replace(/:$/, "")}</span>
-                  <span className="w-full truncate"><SelectValue /></span>
-                </span>
+              <SelectTrigger aria-labelledby="search-location-title" className="min-w-0 border-0 bg-transparent px-0 text-xs text-black shadow-none">
+                <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 {locationList.map((l) => (
@@ -52,14 +52,14 @@ export function SearchBar() {
           </div>
 
           {/* Categoría */}
-          <div className="flex min-w-0 items-center gap-1 border-l border-border/50 pl-2 pr-1">
-            <Tag className="w-4 h-4 text-black shrink-0" />
+          <div className="min-w-0 px-2 pt-2 text-left border-l border-border/50">
+            <div className="flex items-center gap-1.5 text-xs font-bold leading-tight text-foreground">
+              <Tag className="size-3 shrink-0" aria-hidden="true" />
+              <span id="search-category-title">{t("search.category").replace(/:$/, "")}</span>
+            </div>
             <Select value={cat} onValueChange={(v) => { setCat(v); setTimeout(scrollToCategories, 300); }}>
-              <SelectTrigger className="border-0 bg-transparent shadow-none focus:ring-0 px-0 text-xs flex-1 text-black min-w-0">
-                <span className="flex min-w-0 flex-col items-start text-left leading-tight">
-                  <span className="text-[10px] text-muted-foreground">{t("search.category").replace(/:$/, "")}</span>
-                  <span className="w-full truncate"><SelectValue /></span>
-                </span>
+              <SelectTrigger aria-labelledby="search-category-title" className="min-w-0 border-0 bg-transparent px-0 text-xs text-black shadow-none">
+                <SelectValue />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">{t("search.all")}</SelectItem>
