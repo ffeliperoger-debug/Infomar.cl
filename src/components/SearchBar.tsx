@@ -37,8 +37,11 @@ export function SearchBar() {
                 setTimeout(scrollToCategories, 300);
               }}
             >
-              <SelectTrigger className="border-0 bg-transparent shadow-none focus:ring-0 px-0 h-8 text-xs flex-1 text-black min-w-0">
-                <SelectValue placeholder={t("search.location")} />
+              <SelectTrigger className="border-0 bg-transparent shadow-none focus:ring-0 px-0 text-xs flex-1 text-black min-w-0">
+                <span className="flex min-w-0 flex-col items-start text-left leading-tight">
+                  <span className="text-[10px] text-muted-foreground">{t("search.location").replace(/:$/, "")}</span>
+                  <span className="w-full truncate"><SelectValue /></span>
+                </span>
               </SelectTrigger>
               <SelectContent>
                 {locationList.map((l) => (
@@ -52,8 +55,11 @@ export function SearchBar() {
           <div className="flex min-w-0 items-center gap-1 border-l border-border/50 pl-2 pr-1">
             <Tag className="w-4 h-4 text-black shrink-0" />
             <Select value={cat} onValueChange={(v) => { setCat(v); setTimeout(scrollToCategories, 300); }}>
-              <SelectTrigger className="border-0 bg-transparent shadow-none focus:ring-0 px-0 h-8 text-xs flex-1 text-black min-w-0">
-                <SelectValue placeholder={t("search.category")} />
+              <SelectTrigger className="border-0 bg-transparent shadow-none focus:ring-0 px-0 text-xs flex-1 text-black min-w-0">
+                <span className="flex min-w-0 flex-col items-start text-left leading-tight">
+                  <span className="text-[10px] text-muted-foreground">{t("search.category").replace(/:$/, "")}</span>
+                  <span className="w-full truncate"><SelectValue /></span>
+                </span>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">{t("search.all")}</SelectItem>
