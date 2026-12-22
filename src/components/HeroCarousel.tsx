@@ -48,7 +48,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
     <div className="mx-auto mt-3 flex w-[calc(100%-1.5rem)] max-w-[1520px] justify-end">
       <HeroWeatherBadge lat={location.lat} lon={location.lon} />
     </div>
-    <section className="hero-carousel-frame relative mx-auto mt-1.5 flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[28px] shadow-elegant md:block md:min-h-[230px] md:max-h-[360px]">
+    <section className="hero-carousel-frame relative mx-auto mt-1.5 min-h-[280px] overflow-hidden rounded-[28px] shadow-elegant md:min-h-[230px] md:max-h-[360px]">
       {slides.map((s, idx) => (
         <div
           key={idx}
@@ -69,7 +69,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
         </div>
       ))}
 
-      <div className="relative z-10 container mx-auto flex flex-col items-start px-5 pb-12 pt-8 sm:px-6 md:pt-5">
+      <div className="relative z-10 container mx-auto flex flex-col items-start px-5 pb-12 pt-4 sm:px-6 md:pt-5">
         <div key={`${location.key}-${i}`} className="max-w-2xl animate-fade-up [text-shadow:_0_2px_12px_rgb(0_0_0_/_0.55)]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.22em] text-white sm:text-xs">
@@ -82,14 +82,14 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
             </span>
           </div>
 
-          <h1 className="mt-2 font-display text-2xl font-extrabold leading-tight text-white text-balance sm:text-3xl md:text-4xl">
+          <h1 className="mt-1 font-display text-lg font-extrabold leading-tight text-white text-balance sm:text-2xl md:text-3xl">
             {tx(slides[i].title)}
           </h1>
-          <p className="mt-0.5 max-w-lg text-xs text-white sm:text-sm">
+          <p className="mt-0.5 max-w-lg text-[11px] leading-snug text-white sm:text-xs">
             {tx(slides[i].subtitle)}
           </p>
 
-          <p className="mt-1 max-w-lg text-xs font-semibold text-white sm:text-sm">
+          <p className="mt-1 max-w-lg text-[11px] font-medium leading-snug text-white sm:text-xs">
             <span className="font-extrabold tracking-wider">INFOMAR</span>, {tt("hero.tagline")}
           </p>
         </div>
