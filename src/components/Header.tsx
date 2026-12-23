@@ -10,7 +10,7 @@ export function Header() {
       <div className="container mx-auto flex min-h-16 items-center justify-between px-4 sm:min-h-20 sm:px-6">
         <a href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-3">
           <span className="grid size-12 shrink-0 place-items-center sm:size-16">
-            <img src="/infomar-rosa.webp" alt="" width={192} height={192} className="size-full scale-[1.2] object-contain mix-blend-multiply" />
+            <img src="/infomar-rosa.webp" alt="" width={192} height={192} className="size-full scale-[1.35] object-contain mix-blend-multiply sm:scale-[1.45]" />
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-display text-xl font-extrabold text-foreground">
