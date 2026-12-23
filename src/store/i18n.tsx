@@ -124,6 +124,8 @@ const dict = {
 type Key = keyof (typeof dict)["ES"];
 
 // Free-text translations (ES source → EN). Unknown strings pass through.
+import { english } from "./english";
+
 const enMap: Record<string, string> = {
   // Category titles
   "Información del día": "Today's info",
@@ -345,8 +347,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     if (typeof window !== "undefined") localStorage.setItem("lang", l);
   };
 
+  useEffect(() => {
+    document.documentElement.lang = lang.toLowerCase();
+  }, [lang]);
+
   const t = (<K extends Key>(key: K) => dict[lang][key]) as Ctx["t"];
-  const tx = (es: string) => (lang === "EN" ? enMap[es] ?? es : es);
+  const tx = (es: string) => (lang === "EN" ? english[es] ?? enMap[es] ?? es : es);
 
   return <I18nContext.Provider value={{ lang, setLang, t, tx }}>{children}</I18nContext.Provider>;
 }

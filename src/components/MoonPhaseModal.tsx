@@ -94,10 +94,11 @@ function Moon3D({ phase, size = "h-56 w-56" }: { phase: number; size?: string })
 }
 
 export function MoonPhaseModal({ open, location, onClose }: Props) {
+  const { lang, tx } = useI18n();
   const phase = getMoonPhase(new Date());
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const currentPhaseIndex = Math.round(phase.phase * 8) % 8;
-  const today = new Date().toLocaleDateString("es-CL", {
+  const today = new Date().toLocaleDateString(lang === "EN" ? "en-US" : "es-CL", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -113,6 +114,7 @@ export function MoonPhaseModal({ open, location, onClose }: Props) {
       <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[92vh] overflow-y-auto">
         <button
           onClick={onClose}
+          aria-label={tx("Cerrar")}
           className="absolute top-4 right-4 z-30 w-10 h-10 grid place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border hover:bg-background shadow-soft"
         >
           <X className="w-4 h-4" />
@@ -122,13 +124,13 @@ export function MoonPhaseModal({ open, location, onClose }: Props) {
           <div className="pr-12">
             <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-primary">
               <Moon className="w-4 h-4" />
-              Información del día
+              {tx("Información del día")}
             </span>
             <h2 className="font-display text-2xl md:text-3xl font-extrabold mt-2 leading-tight text-foreground">
-              Fase lunar en {location.label}
+              {tx("Fase lunar en")} {tx(location.label)}
             </h2>
             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
-              Vista referencial de la fase actual de la luna para orientar actividades al aire libre, pesca, fotografía y observación nocturna.
+              {tx("Vista referencial de la fase actual de la luna para orientar actividades al aire libre, pesca, fotografía y observación nocturna.")}
             </p>
           </div>
 
@@ -136,15 +138,15 @@ export function MoonPhaseModal({ open, location, onClose }: Props) {
             <Carousel setApi={setCarouselApi} opts={{ align: "center", loop: true }} className="relative px-8">
               <CarouselContent>
                 {phaseSlides.map((slide, index) => (
-                  <CarouselItem key={slide.name}>
+                  <CarouselItem key={tx(slide.name)}>
                     <div className="text-center">
                       <Moon3D phase={slide.phase} />
                       <div className="mt-4">
                         <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${index === currentPhaseIndex ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
-                          {index === currentPhaseIndex ? "Fase actual" : "Fase lunar"}
+                          {tx(index === currentPhaseIndex ? "Fase actual" : "Fase lunar")}
                         </span>
-                        <h3 className="mt-2 font-display text-xl font-extrabold text-foreground">{slide.name}</h3>
-                        <p className="mt-1 text-xs text-foreground/70 leading-relaxed">{slide.text}</p>
+                        <h3 className="mt-2 font-display text-xl font-extrabold text-foreground">{tx(slide.name)}</h3>
+                        <p className="mt-1 text-xs text-foreground/70 leading-relaxed">{tx(slide.text)}</p>
                       </div>
                     </div>
                   </CarouselItem>
@@ -157,35 +159,35 @@ export function MoonPhaseModal({ open, location, onClose }: Props) {
             <div className="space-y-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.16em] font-bold text-muted-foreground">{today}</p>
-                <h3 className="font-display text-3xl font-extrabold text-foreground mt-1">{phase.name}</h3>
+                <h3 className="font-display text-3xl font-extrabold text-foreground mt-1">{tx(phase.name)}</h3>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div className="rounded-xl border border-border bg-muted/40 p-3">
-                  <p className="text-[10px] uppercase tracking-[0.12em] font-bold text-muted-foreground">Iluminación</p>
+                  <p className="text-[10px] uppercase tracking-[0.12em] font-bold text-muted-foreground">{tx("Iluminación")}</p>
                   <p className="mt-1 font-display text-2xl font-extrabold">{phase.illumination}%</p>
                 </div>
                 <div className="rounded-xl border border-border bg-muted/40 p-3">
-                  <p className="text-[10px] uppercase tracking-[0.12em] font-bold text-muted-foreground">Edad</p>
+                  <p className="text-[10px] uppercase tracking-[0.12em] font-bold text-muted-foreground">{tx("Edad")}</p>
                   <p className="mt-1 font-display text-2xl font-extrabold">{phase.age.toFixed(1)}d</p>
                 </div>
                 <div className="rounded-xl border border-border bg-muted/40 p-3">
-                  <p className="text-[10px] uppercase tracking-[0.12em] font-bold text-muted-foreground">Luna llena</p>
+                  <p className="text-[10px] uppercase tracking-[0.12em] font-bold text-muted-foreground">{tx("Luna llena")}</p>
                   <p className="mt-1 font-display text-2xl font-extrabold">{phase.daysToFull}d</p>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-border bg-background p-4">
-                <h4 className="font-display font-bold text-sm text-foreground">Qué significa</h4>
+                <h4 className="font-display font-bold text-sm text-foreground">{tx("Qué significa")}</h4>
                 <p className="mt-1 text-sm text-foreground/75 leading-relaxed">
-                  La fase lunar indica cuánto de la cara visible de la luna está iluminada por el sol. En luna llena hay más luz nocturna; en luna nueva el cielo queda más oscuro para ver estrellas.
+                  {tx("La fase lunar indica cuánto de la cara visible de la luna está iluminada por el sol. En luna llena hay más luz nocturna; en luna nueva el cielo queda más oscuro para ver estrellas.")}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-border bg-background p-4">
-                <h4 className="font-display font-bold text-sm text-foreground">Dato práctico</h4>
+                <h4 className="font-display font-bold text-sm text-foreground">{tx("Dato práctico")}</h4>
                 <p className="mt-1 text-sm text-foreground/75 leading-relaxed">
-                  Para pesca y observación del mar, muchas personas miran la fase lunar junto con mareas, viento y oleaje. Para fotografía nocturna, luna nueva suele favorecer cielos más oscuros.
+                  {tx("Para pesca y observación del mar, muchas personas miran la fase lunar junto con mareas, viento y oleaje. Para fotografía nocturna, luna nueva suele favorecer cielos más oscuros.")}
                 </p>
               </div>
             </div>
@@ -195,3 +197,4 @@ export function MoonPhaseModal({ open, location, onClose }: Props) {
     </Dialog>
   );
 }
+import { useI18n } from "@/store/i18n";

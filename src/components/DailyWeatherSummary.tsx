@@ -35,7 +35,7 @@ function getDaysToFullMoon(date: Date) {
 }
 
 export function DailyWeatherSummary({ location }: { location: LocationData }) {
-  const { t, lang } = useI18n();
+  const { t, lang, tx } = useI18n();
   const [w, setW] = useState<{ apparent: number; wind: number; humidity: number; uv: number; sunrise: string; sunset: string } | null>(null);
   const [now, setNow] = useState<Date | null>(null);
 
@@ -69,15 +69,15 @@ export function DailyWeatherSummary({ location }: { location: LocationData }) {
   const daysToFullMoon = now ? getDaysToFullMoon(now) : null;
   const tideTimes = getTideTimes(location.key);
   const rows = [
-    { label: "Velocidad del viento", value: w ? `${w.wind} km/h` : "--" },
+    { label: tx("Velocidad del viento"), value: w ? `${w.wind} km/h` : "--" },
     { label: t("hero.humidity"), value: w ? `${w.humidity}%` : "--" },
-    { label: t("hero.uv"), value: w ? `${w.uv} · ${getUVRisk(w.uv)}` : "--" },
+    { label: t("hero.uv"), value: w ? `${w.uv} · ${tx(getUVRisk(w.uv))}` : "--" },
     { label: t("hero.sunrise"), value: w ? w.sunrise : "--" },
     { label: t("hero.sunset"), value: w ? w.sunset : "--" },
     { label: t("hero.moon"), value: moonPhase, icon: getMoonSymbol(moonPhase) },
-    { label: "Luna llena faltan", value: daysToFullMoon !== null ? `${daysToFullMoon} ${lang === "EN" ? "days" : "días"}` : "--" },
-    { label: "Marea alta", value: tideTimes.high },
-    { label: "Marea baja", value: tideTimes.low },
+    { label: tx("Luna llena faltan"), value: daysToFullMoon !== null ? `${daysToFullMoon} ${lang === "EN" ? "days" : "días"}` : "--" },
+    { label: tx("Marea alta"), value: tideTimes.high },
+    { label: tx("Marea baja"), value: tideTimes.low },
   ];
 
   return (

@@ -42,12 +42,12 @@ export function CategoryCard({ category, onItemOpen }: Props) {
         <a
           href={`tel:${getEmergencyPhone(category, it)}`}
           className="w-full flex items-center justify-between gap-2 text-sm text-foreground/80 py-1.5 px-1 rounded-md hover:bg-primary/5 hover:text-primary transition-colors border-b border-border/50 last:border-0 text-left"
-          aria-label={`Llamar a ${tx(it.name)} al ${it.meta}`}
+          aria-label={lang === "EN" ? `Call ${tx(it.name)} at ${tx(it.meta)}` : `Llamar a ${tx(it.name)} al ${it.meta}`}
         >
           <span className="truncate">{tx(it.name)}</span>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary tabular-nums shrink-0 ml-2">
             <Phone className="h-3 w-3" />
-            {it.meta}
+            {tx(it.meta)}
           </span>
         </a>
       ) : it.url ? (
@@ -60,7 +60,7 @@ export function CategoryCard({ category, onItemOpen }: Props) {
           <span className="truncate">{tx(it.name)}</span>
           {it.meta && (
             <span className="text-xs font-semibold text-primary tabular-nums shrink-0 ml-2">
-              {it.meta}
+              {tx(it.meta)}
             </span>
           )}
         </a>
@@ -73,7 +73,7 @@ export function CategoryCard({ category, onItemOpen }: Props) {
           <span className="truncate">{tx(it.name)}</span>
           {it.meta && (
             <span className="text-xs font-semibold text-primary tabular-nums shrink-0 ml-2">
-              {it.meta}
+              {tx(it.meta)}
             </span>
           )}
         </button>
@@ -126,7 +126,7 @@ export function CategoryCard({ category, onItemOpen }: Props) {
           ) : (
             <>
               <ChevronDown className="w-4 h-4" />
-              <span>Ver todo ({category.items.length - visibleLimit}+)</span>
+              <span>{tx("Ver todo")} ({category.items.length - visibleLimit}+)</span>
             </>
           )}
         </button>

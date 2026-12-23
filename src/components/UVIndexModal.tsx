@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import type { LocationData } from "@/data/locations";
 import { AlertTriangle, Sun, X } from "lucide-react";
+import { useI18n } from "@/store/i18n";
 
 interface Props {
   open: boolean;
@@ -31,6 +32,7 @@ function getUVLevel(value: number) {
 }
 
 export function UVIndexModal({ open, location, onClose }: Props) {
+  const { lang, tx } = useI18n();
   const [hours, setHours] = useState<UVHour[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -77,6 +79,7 @@ export function UVIndexModal({ open, location, onClose }: Props) {
       <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[92vh] overflow-y-auto">
         <button
           onClick={onClose}
+          aria-label={tx("Cerrar")}
           className="absolute top-4 right-4 z-30 w-10 h-10 grid place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border hover:bg-background shadow-soft"
         >
           <X className="w-4 h-4" />
@@ -86,26 +89,26 @@ export function UVIndexModal({ open, location, onClose }: Props) {
           <div className="pr-12">
             <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-primary">
               <Sun className="w-4 h-4" />
-              Información del día
+              {tx("Información del día")}
             </span>
             <h2 className="font-display text-2xl md:text-3xl font-extrabold mt-2 leading-tight text-foreground">
-              Radiación UV en {location.label}
+              {tx("Radiación UV en")} {tx(location.label)}
             </h2>
             <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
-              El índice UV mide la intensidad de la radiación solar. Mientras más alto es el número, mayor es el riesgo para la piel y los ojos.
+              {tx("El índice UV mide la intensidad de la radiación solar. Mientras más alto es el número, mayor es el riesgo para la piel y los ojos.")}
             </p>
           </div>
 
           {loading && (
             <div className="rounded-2xl border border-border bg-muted/40 p-5 text-sm text-muted-foreground">
-              Cargando índice UV del día...
+              {tx("Cargando índice UV del día...")}
             </div>
           )}
 
           {error && (
             <div className="flex items-start gap-3 rounded-2xl border border-destructive/30 bg-destructive/10 p-5 text-sm">
               <AlertTriangle className="w-5 h-5 text-destructive shrink-0" />
-              <p>No se pudo cargar el índice UV en este momento. Intenta nuevamente en unos minutos.</p>
+              <p>{tx("No se pudo cargar el índice UV en este momento. Intenta nuevamente en unos minutos.")}</p>
             </div>
           )}
 
@@ -113,27 +116,27 @@ export function UVIndexModal({ open, location, onClose }: Props) {
             <div className="rounded-2xl border border-border bg-muted/40 p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.16em] font-bold text-muted-foreground">Máximo estimado hoy</p>
+                  <p className="text-xs uppercase tracking-[0.16em] font-bold text-muted-foreground">{tx("Máximo estimado hoy")}</p>
                   <p className="mt-1 font-display text-3xl font-extrabold text-foreground">
                     UV {peak.value}
                   </p>
                 </div>
                 <div className="text-right">
                   <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold text-white ${peakLevel.color}`}>
-                    {peakLevel.label}
+                    {tx(peakLevel.label)}
                   </span>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {new Date(peak.time).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })}
+                    {new Date(peak.time).toLocaleTimeString(lang === "EN" ? "en-US" : "es-CL", { hour: "2-digit", minute: "2-digit" })}
                   </p>
                 </div>
               </div>
-              <p className="mt-3 text-sm text-foreground/80">{peakLevel.text}</p>
+              <p className="mt-3 text-sm text-foreground/80">{tx(peakLevel.text)}</p>
             </div>
           )}
 
           {!loading && !error && daylightHours.length > 0 && (
             <div>
-              <h3 className="font-display font-bold text-sm text-foreground mb-3">Horarios de hoy</h3>
+              <h3 className="font-display font-bold text-sm text-foreground mb-3">{tx("Horarios de hoy")}</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {daylightHours.map((hour) => {
                   const level = getUVLevel(hour.value);
@@ -141,12 +144,12 @@ export function UVIndexModal({ open, location, onClose }: Props) {
                     <div key={hour.time} className="rounded-xl border border-border bg-background p-3">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-muted-foreground">
-                          {new Date(hour.time).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })}
+                          {new Date(hour.time).toLocaleTimeString(lang === "EN" ? "en-US" : "es-CL", { hour: "2-digit", minute: "2-digit" })}
                         </span>
                         <span className={`h-2.5 w-2.5 rounded-full ${level.color}`} />
                       </div>
                       <div className="mt-1 font-display text-xl font-extrabold text-foreground">UV {hour.value}</div>
-                      <div className="text-xs text-muted-foreground">{level.label}</div>
+                      <div className="text-xs text-muted-foreground">{tx(level.label)}</div>
                     </div>
                   );
                 })}
@@ -155,7 +158,7 @@ export function UVIndexModal({ open, location, onClose }: Props) {
           )}
 
           <div>
-            <h3 className="font-display font-bold text-sm text-foreground mb-3">Qué significa cada índice</h3>
+            <h3 className="font-display font-bold text-sm text-foreground mb-3">{tx("Qué significa cada índice")}</h3>
             <div className="grid gap-2">
               {levels.map((level) => (
                 <div key={level.range} className="grid grid-cols-[72px_1fr] gap-3 rounded-xl border border-border bg-background p-3">
@@ -165,8 +168,8 @@ export function UVIndexModal({ open, location, onClose }: Props) {
                     </span>
                   </div>
                   <div>
-                    <p className="font-bold text-sm text-foreground">{level.label}</p>
-                    <p className="text-xs text-foreground/75 mt-0.5">{level.text}</p>
+                    <p className="font-bold text-sm text-foreground">{tx(level.label)}</p>
+                    <p className="text-xs text-foreground/75 mt-0.5">{tx(level.text)}</p>
                   </div>
                 </div>
               ))}

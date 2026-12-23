@@ -129,7 +129,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
             key={idx}
             type="button"
             onClick={() => { if (idx !== i) setSlide({ i: idx, previous: i, direction: idx > i ? 1 : -1 }); }}
-            aria-label={`${slides[idx].title} (${idx + 1}/${slides.length})`}
+            aria-label={`${tx(slides[idx].title)} (${idx + 1}/${slides.length})`}
             aria-pressed={i === idx}
             className="grid size-11 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-white"
           >

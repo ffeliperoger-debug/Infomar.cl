@@ -23,7 +23,7 @@ interface Props {
 export function PlaceModal({ place, onClose }: Props) {
   const [activeImg, setActiveImg] = useState(0);
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
-  const { t, tx } = useI18n();
+  const { t, tx, lang } = useI18n();
 
   useEffect(() => {
     if (!place) return;
@@ -121,7 +121,7 @@ export function PlaceModal({ place, onClose }: Props) {
                         key={i}
                         type="button"
                         onClick={() => carouselApi?.scrollTo(i)}
-                        aria-label={`Ver foto ${i + 1}`}
+                        aria-label={lang === "EN" ? `View photo ${i + 1}` : `Ver foto ${i + 1}`}
                         className={`h-1.5 rounded-full transition-all ${
                           activeImg === i ? "w-5 bg-primary" : "w-1.5 bg-muted-foreground/35 hover:bg-muted-foreground/60"
                         }`}
@@ -149,7 +149,7 @@ export function PlaceModal({ place, onClose }: Props) {
           <div className="flex items-start gap-3 p-4 rounded-xl bg-muted/50 border border-border">
             <Clock className="w-5 h-5 text-primary mt-0.5 shrink-0" />
             <div>
-              <h4 className="font-display font-bold text-sm text-foreground">Horario de atención</h4>
+              <h4 className="font-display font-bold text-sm text-foreground">{tx("Horario de atención")}</h4>
               <p className="text-sm text-foreground/80 mt-0.5">{tx(place.hours)}</p>
             </div>
           </div>
