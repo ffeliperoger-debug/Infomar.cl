@@ -108,10 +108,6 @@ function getMoonSymbol(phase: string) {
 }
 
 function getTideTimes(locationKey: LocationData["key"]) {
-  if (locationKey === "termas-de-chillan") {
-    return { high: "No aplica", low: "No aplica" };
-  }
-
   const schedules: Record<string, { high: string; low: string }> = {
     cobquecura: { high: "06:40 / 18:55", low: "00:28 / 12:46" },
     pichilemu: { high: "06:05 / 18:28", low: "00:12 / 12:18" },

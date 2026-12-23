@@ -85,7 +85,7 @@ export function PlaceModal({ place, onClose }: Props) {
                 )}
               </div>
 
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1" hidden={place.images.length === 0}>
                 <Carousel
                   setApi={setCarouselApi}
                   opts={{ align: "start", loop: place.images.length > 1 }}

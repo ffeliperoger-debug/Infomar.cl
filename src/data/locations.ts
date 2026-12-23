@@ -1,6 +1,6 @@
 import type { CategoryItem, CategoryKey } from "./categories";
 
-export type LocationKey = "cobquecura" | "termas-de-chillan" | "pichilemu" | "maitencillo";
+export type LocationKey = "cobquecura" | "curanipe" | "pichilemu" | "maitencillo";
 
 export interface LocationData {
   key: LocationKey;
@@ -9,7 +9,13 @@ export interface LocationData {
   lat: number;
   lon: number;
   tagline: string;
-  photos: { src: string; eyebrow: string; title: string; subtitle: string }[];
+  photos: {
+    src: string;
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    credit?: { author: string; source: string; license: string; label: string };
+  }[];
   /** Override items for some categories per location */
   categoryOverrides: Partial<Record<CategoryKey, CategoryItem[]>>;
 }
@@ -32,7 +38,15 @@ const dailyInfoServices = (
   { name: "Fase lunar", meta: "Vista 3D", action: "moon-phase" },
 ];
 
+const curanipeWeather = "https://www.meteored.cl/tiempo-en_Curanipe-America%2BSur-Chile-Maule--1-17975.html";
+const curanipeWeatherEn = "https://www.meteoblue.com/en/weather/14-days/curanipe_chile_3892888";
+
 const tideServices = {
+  curanipe: [
+    { name: "Pronóstico de surf", url: "https://surfheight.com/curanipe" },
+    { name: "Meteored", url: curanipeWeather, urlEn: curanipeWeatherEn },
+    { name: "Tabla de mareas para pesca", url: "https://tablademareas.com/cl/maule/curanipe" },
+  ],
   cobquecura: [
     { name: "Surf-Forecast", url: "https://es.surf-forecast.com/breaks/Buchupureo/forecasts/latest/six_day#forecast-table", urlEn: "https://www.surf-forecast.com/breaks/Buchupureo/forecasts/latest/six_day#forecast-table" },
     { name: "Windfinder", url: "https://es.windfinder.com/forecast/buchupureo_cobquecura", urlEn: "https://www.windfinder.com/forecast/buchupureo_cobquecura" },
@@ -54,7 +68,7 @@ const tideServices = {
     { name: "Tabla de mareas para pesca", url: "https://es.tideschart.com/Chile/Valparaiso/Playa-Maitencillo/Fishing/", urlEn: "https://www.tideschart.com/Chile/Valparaiso/Playa-Maitencillo/Fishing/" },
     { name: "Corrientes marinas", url: "https://www.windy.com/-Waves-waves?waves,-32.650,-71.430,10" },
   ],
-} satisfies Record<"cobquecura" | "pichilemu" | "maitencillo", CategoryItem[]>;
+} satisfies Record<LocationKey, CategoryItem[]>;
 
 export const locations: Record<LocationKey, LocationData> = {
   cobquecura: {
@@ -102,63 +116,30 @@ export const locations: Record<LocationKey, LocationData> = {
       mareas: tideServices.cobquecura,
     },
   },
-  "termas-de-chillan": {
-    key: "termas-de-chillan",
-    label: "Termas de Chillán",
-    region: "Ñuble · Cordillera",
-    lat: -36.905,
-    lon: -71.405,
-    tagline: "Nieve, termas y bosque andino",
+  curanipe: {
+    key: "curanipe",
+    label: "Curanipe",
+    region: "Maule · Costa",
+    lat: -35.8455,
+    lon: -72.6357,
+    tagline: "Playas, surf y caleta de pescadores",
     photos: [
-      { src: commons("Camino Hotel (1252811351).jpg"), eyebrow: "Montaña", title: "Termas de Chillán", subtitle: "Volcán, nieve y aguas termales" },
-      { src: commons("Canchas (1252931575).jpg"), eyebrow: "Ski", title: "Centro de esquí", subtitle: "Pistas reales de Termas de Chillán" },
-      { src: commons("Termas Chillan.jpg"), eyebrow: "Termas", title: "Aguas termales", subtitle: "Relax al pie de la cordillera" },
-      { src: commons("TermasChillan.JPG"), eyebrow: "Bosque", title: "Valle Hermoso", subtitle: "Montaña, senderos y paisaje andino" },
+      { src: commons("Curanipe.JPG", 1280), eyebrow: "Costa", title: "Vista de Curanipe", subtitle: "Paisajes del litoral del Maule", credit: { author: "Xarucoponce", source: "https://commons.wikimedia.org/wiki/File:Curanipe.JPG", license: "https://creativecommons.org/licenses/by-sa/3.0/", label: "CC BY-SA 3.0" } },
+      { src: commons("Puesta sol San Pedro2.jpg", 1280), eyebrow: "Playa", title: "Atardecer en Curanipe", subtitle: "Puesta de sol en la roca de San Pedro", credit: { author: "Cristian Silva Guerrero", source: "https://commons.wikimedia.org/wiki/File:Puesta_sol_San_Pedro2.jpg", license: "https://creativecommons.org/licenses/by/3.0/", label: "CC BY 3.0" } },
     ],
     categoryOverrides: {
       "info-dia": dailyInfoServices(
-        "https://www.meteored.cl/tiempo-en_Termas+de+Chillan-America%2BSur-Chile-Biobio--1-18179.html",
-        "https://www.theweather.com/termas-de-chillan.htm",
-        "https://www.meteochile.gob.cl/PortalDMC-web/?reg=16",
-        "Ñuble DMC",
+        curanipeWeather,
+        curanipeWeatherEn,
+        "https://www.meteochile.gob.cl/PortalDMC-web/?reg=7",
+        "Maule DMC",
       ),
-      hospedajes: [
-        { name: "Gran Hotel Termas" },
-        { name: "Hotel Pirimahuida" },
-        { name: "Cabañas Robles del Sol" },
-      ],
-      restaurantes: [
-        { name: "Restaurante Snow Pub" },
-        { name: "La Montaña · Parrilla" },
-        { name: "Café Pirigallo" },
-      ],
+      hospedajes: [{ name: "Hotel Boutique Punta Sirena" }],
       turismo: [
-        { name: "Centro de Ski" },
-        { name: "Valle Las Trancas" },
-        { name: "Volcán Chillán" },
+        { name: "Caleta de Curanipe", url: "https://vivepelluhue.cl/atractivos/" },
       ],
-      seguridad: [
-        { name: "Farmacia de turno" },
-        { name: "Ambulancia", meta: "131" },
-        { name: "Bomberos", meta: "133" },
-        { name: "PDI", meta: "134" },
-        { name: "CONAF", meta: "130" },
-        { name: "Rescate de montaña", meta: "136" },
-        { name: "Rescate aéreo", meta: "138" },
-        { name: "ONEMI", meta: "1432" },
-        { name: "Seguridad ciudadana" },
-        { name: "Plan de evacuación" },
-        { name: "Veterinario de emergencia" },
-      ],
-      surf: [
-        { name: "Sin oleaje" },
-        { name: "Actividad: ski/trekking" },
-        { name: "Reporte de nieve diario" },
-      ],
-      mareas: [
-        { name: "Reporte nieve · 1.2 m" },
-        { name: "Pistas abiertas · 18/22" },
-      ],
+      surf: [{ name: "Curanipe Surf", url: "https://vivepelluhue.cl/negocio/curanipe-surf/" }],
+      mareas: tideServices.curanipe,
     },
   },
   pichilemu: {
@@ -252,15 +233,7 @@ export const locations: Record<LocationKey, LocationData> = {
 };
 
 export function getTideServicesForLocation(location: LocationData): CategoryItem[] {
-  if (location.categoryOverrides.mareas) {
-    return location.categoryOverrides.mareas;
-  }
-
-  if (location.key === "cobquecura" || location.key === "pichilemu" || location.key === "maitencillo") {
-    return tideServices[location.key];
-  }
-
-  return [];
+  return location.categoryOverrides.mareas ?? tideServices[location.key];
 }
 
 export const locationList = Object.values(locations);

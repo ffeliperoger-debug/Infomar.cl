@@ -116,6 +116,13 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
         </div>
       </div>
 
+      {slides[i].credit && (
+        <div className="absolute bottom-2 left-14 z-20 rounded bg-black/70 px-2 py-1 text-[10px] text-white">
+          <a href={slides[i].credit.source} target="_blank" rel="noreferrer" className="underline">{slides[i].credit.author}</a>
+          {" · "}
+          <a href={slides[i].credit.license} target="_blank" rel="noreferrer" className="underline">{slides[i].credit.label}</a>
+        </div>
+      )}
       {slides.length > 1 && (
         <div className="absolute bottom-1 left-2 z-20 flex rounded-lg bg-black/60 text-white">
           <button type="button" className="grid size-11 place-items-center hover:bg-white/20" aria-label={tt(paused ? "carousel.play" : "carousel.pause")} title={tt(paused ? "carousel.play" : "carousel.pause")} onClick={() => setPaused((value) => !value)}>
