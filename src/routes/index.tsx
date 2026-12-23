@@ -22,6 +22,7 @@ import type { LocationData } from "@/data/locations";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.infomar.cl/" }],
     meta: [
       { title: "INFOMAR | Tu guia local de la costa de Chile" },
       {
