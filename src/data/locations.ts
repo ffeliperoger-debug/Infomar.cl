@@ -1,6 +1,6 @@
 import type { CategoryItem, CategoryKey } from "./categories";
 
-export type LocationKey = "cobquecura" | "curanipe" | "pichilemu" | "maitencillo";
+export type LocationKey = "cobquecura" | "curanipe" | "constitucion" | "pichilemu" | "maitencillo";
 
 export interface LocationData {
   key: LocationKey;
@@ -40,8 +40,13 @@ const dailyInfoServices = (
 
 const curanipeWeather = "https://www.meteored.cl/tiempo-en_Curanipe-America%2BSur-Chile-Maule--1-17975.html";
 const curanipeWeatherEn = "https://www.meteoblue.com/en/weather/14-days/curanipe_chile_3892888";
+const constitucionWeather = "https://www.meteored.cl/tiempo-en_Constitucion-America%2BSur-Chile-Maule--1-18210.html";
 
 const tideServices = {
+  constitucion: [
+    { name: "Meteored", url: constitucionWeather },
+    { name: "Tabla de mareas para pesca", url: "https://tablademareas.com/cl/maule/constitucion" },
+  ],
   curanipe: [
     { name: "Pronóstico de surf", url: "https://surfheight.com/curanipe" },
     { name: "Meteored", url: curanipeWeather, urlEn: curanipeWeatherEn },
@@ -142,6 +147,31 @@ export const locations: Record<LocationKey, LocationData> = {
       mareas: tideServices.curanipe,
     },
   },
+  constitucion: {
+    key: "constitucion",
+    label: "Constitución",
+    region: "Maule · Costa",
+    lat: -35.33,
+    lon: -72.42,
+    tagline: "Río Maule y roqueríos frente al Pacífico",
+    photos: [
+      { src: commons("Piedra de la Iglesia.jpg", 960), eyebrow: "Costa", title: "Piedra de la Iglesia", subtitle: "Formaciones rocosas del litoral de Constitución", credit: { author: "Tomás Jorquera Sepúlveda", source: "https://commons.wikimedia.org/wiki/File:Piedra_de_la_Iglesia.jpg", license: "https://creativecommons.org/licenses/by/2.0/", label: "CC BY 2.0" } },
+      { src: commons("Río Maule, costanera, El Maule, Constitución, Talca.jpg", 1280), eyebrow: "Naturaleza", title: "Costanera del río Maule", subtitle: "Paisajes junto al río en Constitución", credit: { author: "Paurba72", source: "https://commons.wikimedia.org/wiki/File:Río_Maule,_costanera,_El_Maule,_Constitución,_Talca.jpg", license: "https://creativecommons.org/licenses/by-sa/4.0/", label: "CC BY-SA 4.0" } },
+    ],
+    categoryOverrides: {
+      "info-dia": dailyInfoServices(
+        constitucionWeather,
+        undefined,
+        "https://www.meteochile.gob.cl/PortalDMC-web/?reg=7",
+        "Maule DMC",
+      ),
+      turismo: [
+        { name: "Piedra de la Iglesia" },
+        { name: "Costanera del río Maule" },
+      ],
+      mareas: tideServices.constitucion,
+    },
+  },
   pichilemu: {
     key: "pichilemu",
     label: "Pichilemu",
@@ -236,4 +266,4 @@ export function getTideServicesForLocation(location: LocationData): CategoryItem
   return location.categoryOverrides.mareas ?? tideServices[location.key];
 }
 
-export const locationList = Object.values(locations);
+export const locationList = Object.values(locations).sort((a, b) => a.lat - b.lat);

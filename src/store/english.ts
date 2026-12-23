@@ -1,4 +1,10 @@
 export const english: Record<string, string> = {
+  "Piedra de la Iglesia": "Church Rock",
+  "Formaciones rocosas del litoral de Constitución": "Rock formations along the Constitución coast",
+  "Costanera del río Maule": "Maule River waterfront",
+  "Paisajes junto al río en Constitución": "Riverside scenery in Constitución",
+  "Municipalidad de Constitución": "Constitución Municipality",
+  "Consulta los trámites y servicios de Constitución en el sitio municipal.": "Visit the municipal website for services and paperwork in Constitución.",
   "Consultar horario en el sitio municipal": "Check opening hours on the municipal website",
   "Maule · Costa": "Maule · Coast",
   "Vista de Curanipe": "View of Curanipe",
