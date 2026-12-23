@@ -40,7 +40,7 @@ export function SearchBar() {
                 setTimeout(scrollToCategories, 300);
               }}
             >
-              <SelectTrigger aria-labelledby="search-location-title" className="min-w-0 border-0 bg-transparent px-0 text-xs text-black shadow-none">
+              <SelectTrigger aria-labelledby="search-location-title" className="min-w-0 border-0 bg-transparent pl-[18px] pr-0 text-xs text-black shadow-none">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -58,7 +58,7 @@ export function SearchBar() {
               <span id="search-category-title">{t("search.category").replace(/:$/, "")}</span>
             </div>
             <Select value={cat} onValueChange={(v) => { setCat(v); setTimeout(scrollToCategories, 300); }}>
-              <SelectTrigger aria-labelledby="search-category-title" className="min-w-0 border-0 bg-transparent px-0 text-xs text-black shadow-none">
+              <SelectTrigger aria-labelledby="search-category-title" className="min-w-0 border-0 bg-transparent pl-[18px] pr-0 text-xs text-black shadow-none">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
