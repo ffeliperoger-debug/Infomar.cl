@@ -2,56 +2,6 @@ import { Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/store/i18n";
 
-function CompassRose({ className }: { className?: string }) {
-  return (
-    <svg viewBox="-14 -14 92 92" className={className} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g fill="currentColor">
-        {/* Cardinal points - filled diamonds */}
-        <polygon points="32,4 36,32 32,32" />
-        <polygon points="32,4 28,32 32,32" opacity="0.55" />
-
-        <polygon points="32,60 28,32 32,32" />
-        <polygon points="32,60 36,32 32,32" opacity="0.55" />
-
-        <polygon points="4,32 32,28 32,32" />
-        <polygon points="4,32 32,36 32,32" opacity="0.55" />
-
-        <polygon points="60,32 32,36 32,32" />
-        <polygon points="60,32 32,28 32,32" opacity="0.55" />
-
-        {/* Intercardinal points - smaller diamonds */}
-        <polygon points="12,12 32,32 30,30" />
-        <polygon points="12,12 32,32 34,30" opacity="0.55" />
-
-        <polygon points="52,12 32,32 34,30" />
-        <polygon points="52,12 32,32 30,30" opacity="0.55" />
-
-        <polygon points="12,52 32,32 30,34" />
-        <polygon points="12,52 32,32 34,34" opacity="0.55" />
-
-        <polygon points="52,52 32,32 34,34" />
-        <polygon points="52,52 32,32 30,34" opacity="0.55" />
-      </g>
-      {/* Outer ring */}
-      <circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.5" />
-      {/* Center */}
-      <circle cx="32" cy="32" r="2.5" fill="currentColor" />
-      <g fill="currentColor" fontSize="10" fontWeight="700" textAnchor="middle" dominantBaseline="central">
-        <text x="32" y="-7">N</text>
-        <text x="71" y="32">E</text>
-        <text x="32" y="71">S</text>
-        <text x="-7" y="32">O</text>
-      </g>
-      <g fill="currentColor" fontSize="6" fontWeight="700" textAnchor="middle" dominantBaseline="central">
-        <text x="9" y="9">NO</text>
-        <text x="55" y="9">NE</text>
-        <text x="9" y="55">SO</text>
-        <text x="55" y="55">SE</text>
-      </g>
-    </svg>
-  );
-}
-
 export function Header() {
   const { lang, setLang, t } = useI18n();
 
@@ -60,7 +10,7 @@ export function Header() {
       <div className="container mx-auto flex min-h-16 items-center justify-between px-4 sm:min-h-20 sm:px-6">
         <a href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-3">
           <span className="grid size-12 shrink-0 place-items-center sm:size-16">
-            <CompassRose className="size-full text-primary" />
+            <img src="/infomar-rosa.webp" alt="" width={192} height={192} className="size-full object-contain mix-blend-multiply" />
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-display text-xl font-extrabold text-foreground">
