@@ -80,7 +80,7 @@ export function ContactSection() {
                 <MapPin className="w-4 h-4" />
               </span>
               <span className="text-muted-foreground">
-                {es ? "Costa y Montaña, Chile" : "Coast & Mountain, Chile"}
+                {es ? "Costa de Chile" : "Chilean coast"}
               </span>
             </li>
           </ul>

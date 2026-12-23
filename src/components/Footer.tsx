@@ -2,7 +2,7 @@ import { Waves, Facebook, Instagram, Mail, Phone, MessageCircle } from "lucide-r
 import { useI18n } from "@/store/i18n";
 
 export function Footer() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <footer className="mt-24 border-t border-border bg-gradient-ocean">
       <div className="container mx-auto px-4 sm:px-6 py-14 grid md:grid-cols-4 gap-10">
@@ -61,7 +61,7 @@ export function Footer() {
                 WhatsApp
               </a>
             </li>
-            <li>Costa & Montaña, Chile</li>
+            <li>{lang === "EN" ? "Chilean coast" : "Costa de Chile"}</li>
           </ul>
         </div>
       </div>

@@ -76,7 +76,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "INFOMAR" },
       {
         name: "description",
-        content: "Informacion local para destinos de costa y montana en Chile.",
+        content: "Informacion local para destinos de la costa de Chile.",
       },
       { name: "author", content: "INFOMAR" },
       { property: "og:title", content: "INFOMAR" },

@@ -23,15 +23,15 @@ import type { LocationData } from "@/data/locations";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "INFOMAR | Informacion local para costa y montana" },
+      { title: "INFOMAR | Tu guia local de la costa de Chile" },
       {
         name: "description",
         content:
-          "INFOMAR reune clima, mareas, turismo, servicios publicos, emergencias, comercios y datos utiles de destinos de costa y montana en Chile.",
+          "INFOMAR reune clima, mareas, turismo, servicios publicos, emergencias, comercios y datos utiles de destinos de la costa de Chile.",
       },
       {
         property: "og:title",
-        content: "INFOMAR | Tu guia local de costa y montana",
+        content: "INFOMAR | Tu guia local de la costa de Chile",
       },
       {
         property: "og:description",

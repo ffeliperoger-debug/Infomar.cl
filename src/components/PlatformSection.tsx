@@ -29,10 +29,10 @@ export function PlatformSection() {
     },
     {
       icon: Compass,
-      title: es ? "Costa y montaña" : "Coast and mountain",
+      title: es ? "Costa de Chile" : "Chilean coast",
       desc: es
-        ? "Cobertura especializada para destinos del litoral y la cordillera."
-        : "Specialized coverage for coastal and mountain destinations.",
+        ? "Cobertura especializada para destinos del litoral chileno."
+        : "Specialized coverage for destinations along the Chilean coast.",
     },
   ];
 

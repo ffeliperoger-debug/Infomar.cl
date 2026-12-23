@@ -67,8 +67,8 @@ export function QuienesSomosSection() {
           <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-foreground/85">
             <p>
               {es
-                ? "INFOMAR es una plataforma de información turística y utilidad pública, creada para acercar a quienes visitan, habitan y trabajan en los destinos de costa y montaña. Reunimos en un solo lugar el clima, las mareas, los servicios esenciales, la agenda local y la oferta de cada territorio."
-                : "INFOMAR is a tourism and public utility information platform, created to bring together visitors, residents and businesses in coast and mountain destinations. We gather weather, tides, essential services, local agenda and the offerings of each territory in one single place."}
+                ? "INFOMAR es una plataforma de información turística y utilidad pública, creada para acercar a quienes visitan, habitan y trabajan en los destinos de la costa de Chile. Reunimos en un solo lugar el clima, las mareas, los servicios esenciales, la agenda local y la oferta de cada territorio."
+                : "INFOMAR is a tourism and public utility information platform, created to bring together visitors, residents and businesses in destinations along the Chilean coast. We gather weather, tides, essential services, local agenda and the offerings of each territory in one single place."}
             </p>
             <p>
               {es

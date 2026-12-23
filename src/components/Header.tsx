@@ -67,7 +67,7 @@ export function Header() {
               INFO<span className="text-primary">MAR</span>
             </span>
             <span className="mt-0.5 text-[8px] font-semibold leading-tight text-[#006f8f] sm:text-[10px]">
-              {lang === "EN" ? "Your local guide · Coast · Mountains · Chile" : "Tu gu\u00eda local · Costa · Monta\u00f1a · Chile"}
+              {lang === "EN" ? "Your local guide to the Chilean coast" : "Tu gu\u00eda local de la costa de Chile"}
             </span>
           </div>
         </a>
