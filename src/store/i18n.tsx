@@ -238,10 +238,10 @@ const enMap: Record<string, string> = {
   "Termas de Chillán": "Chillán Hot Springs",
   "Pichilemu": "Pichilemu",
   "Maitencillo": "Maitencillo",
-  "Ñuble · Costa": "Ñuble · Coast",
+  "Costa · Ñuble": "Coast · Ñuble",
   "Ñuble · Cordillera": "Ñuble · Mountains",
-  "O'Higgins · Costa": "O'Higgins · Coast",
-  "Valparaíso · Litoral Norte": "Valparaíso · North Coast",
+  "Costa · O'Higgins": "Coast · O'Higgins",
+  "Costa norte · Valparaíso": "North Coast · Valparaíso",
 
   // Hero photos
   "Costa": "Coast",

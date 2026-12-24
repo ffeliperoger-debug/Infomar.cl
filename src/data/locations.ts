@@ -74,7 +74,7 @@ export const locations: Record<LocationKey, LocationData> = {
   cobquecura: {
     key: "cobquecura",
     label: "Cobquecura",
-    region: "Ñuble · Costa",
+    region: "Costa · Ñuble",
     lat: -36.135,
     lon: -72.79,
     tagline: "Lobería, iglesia de piedra y playas extensas",
@@ -119,7 +119,7 @@ export const locations: Record<LocationKey, LocationData> = {
   curanipe: {
     key: "curanipe",
     label: "Curanipe",
-    region: "Maule · Costa",
+    region: "Costa · Maule",
     lat: -35.8455,
     lon: -72.6357,
     tagline: "Playas, surf y caleta de pescadores",
@@ -145,7 +145,7 @@ export const locations: Record<LocationKey, LocationData> = {
   pichilemu: {
     key: "pichilemu",
     label: "Pichilemu",
-    region: "O'Higgins · Costa",
+    region: "Costa · O'Higgins",
     lat: -34.39,
     lon: -72.0,
     tagline: "Capital nacional del surf",
@@ -189,7 +189,7 @@ export const locations: Record<LocationKey, LocationData> = {
   maitencillo: {
     key: "maitencillo",
     label: "Maitencillo",
-    region: "Valparaíso · Litoral Norte",
+    region: "Costa norte · Valparaíso",
     lat: -32.65,
     lon: -71.43,
     tagline: "Playas familiares y bohemia costera",

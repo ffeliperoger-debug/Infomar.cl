@@ -1,6 +1,6 @@
 export const english: Record<string, string> = {
   "Consultar horario en el sitio municipal": "Check opening hours on the municipal website",
-  "Maule · Costa": "Maule · Coast",
+  "Costa · Maule": "Coast · Maule",
   "Vista de Curanipe": "View of Curanipe",
   "Paisajes del litoral del Maule": "Maule coastline",
   "Atardecer en Curanipe": "Sunset in Curanipe",
