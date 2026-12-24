@@ -104,11 +104,11 @@ export function CategoryGrid({ onOpenItem }: Props) {
 
   return (
     <section id="categorias" className="container mx-auto px-4 sm:px-6 mt-4 md:mt-6">
-      <div className="mb-4 flex items-center justify-center gap-1.5 text-[11px] sm:text-sm">
+      <div className="mb-4 flex items-center justify-center gap-1 text-[9px] sm:gap-1.5 sm:text-sm">
         <MapPin className="size-3 shrink-0 text-primary sm:size-4" aria-hidden="true" />
-        <p className="min-w-0 truncate text-muted-foreground">
+        <p className="whitespace-nowrap text-muted-foreground">
           {t("grid.showing")} <strong className="text-foreground">{tx(location.label)}</strong>
-          <span className="hidden sm:inline"> · {tx(location.region)}</span>
+          <span> · {tx(location.region)}</span>
         </p>
       </div>
 
