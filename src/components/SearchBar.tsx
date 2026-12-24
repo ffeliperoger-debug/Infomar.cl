@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapPin, Tag } from "lucide-react";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { categories } from "@/data/categories";
-import { locationList } from "@/data/locations";
+import { locationList, type LocationData } from "@/data/locations";
 import { useLocation } from "@/store/location";
 import { useI18n } from "@/store/i18n";
 import { toast } from "sonner";
@@ -14,13 +14,20 @@ export function SearchBar() {
   const { t, tx } = useI18n();
   const [cat, setCat] = useState("all");
 
-  const scrollToCategories = () => {
-    const catLabel = cat === "all" ? t("search.allCats") : tx(categories.find((c) => c.key === cat)?.title ?? "");
-    toast.success(t("search.searching"), { description: t("search.inLoc")(catLabel ?? "", tx(location.label)) });
-    document.getElementById("categorias")?.scrollIntoView({ behavior: "smooth" });
+  const scrollTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(scrollTimer.current), []);
+
+  const showResults = (nextLocation: LocationData, nextCategory: string) => {
+    const catLabel = nextCategory === "all" ? t("search.allCats") : tx(categories.find((c) => c.key === nextCategory)?.title ?? "");
+    toast.success(t("search.searching"), {
+      id: "directory-search",
+      description: t("search.inLoc")(catLabel, tx(nextLocation.label)),
+    });
+    clearTimeout(scrollTimer.current);
+    scrollTimer.current = setTimeout(() => {
+      document.getElementById("categorias")?.scrollIntoView({ behavior: "smooth" });
+    }, 300);
   };
-
-
 
   return (
     <div className="relative mt-3 z-20 px-3 sm:px-6 text-center">
@@ -35,9 +42,10 @@ export function SearchBar() {
             <Select
               value={location.key}
               onValueChange={(v) => {
-                setLocation(v as typeof location.key);
-                toast.success(t("search.locationUpdated"), { description: tx(locationList.find((l) => l.key === v)?.label ?? "") });
-                setTimeout(scrollToCategories, 300);
+                const nextLocation = locationList.find((l) => l.key === v);
+                if (!nextLocation) return;
+                setLocation(nextLocation.key);
+                showResults(nextLocation, cat);
               }}
             >
               <SelectTrigger aria-labelledby="search-location-title" className="min-w-0 border-0 bg-transparent pl-[18px] pr-0 text-xs text-black shadow-none">
@@ -57,7 +65,7 @@ export function SearchBar() {
               <Tag className="size-3 shrink-0" aria-hidden="true" />
               <span id="search-category-title">{t("search.category").replace(/:$/, "")}</span>
             </div>
-            <Select value={cat} onValueChange={(v) => { setCat(v); setTimeout(scrollToCategories, 300); }}>
+            <Select value={cat} onValueChange={(v) => { setCat(v); showResults(location, v); }}>
               <SelectTrigger aria-labelledby="search-category-title" className="min-w-0 border-0 bg-transparent pl-[18px] pr-0 text-xs text-black shadow-none">
                 <SelectValue />
               </SelectTrigger>
