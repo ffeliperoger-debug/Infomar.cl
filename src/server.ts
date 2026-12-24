@@ -68,6 +68,13 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
+    if (url.hostname === "infomar.cl" && (request.method === "GET" || request.method === "HEAD")) {
+      url.hostname = "www.infomar.cl";
+      url.protocol = "https:";
+      return Response.redirect(url, 301);
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
