@@ -135,9 +135,7 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
             aria-pressed={i === idx}
             className="grid h-11 w-10 min-w-0 place-items-center rounded-md px-1 focus-visible:outline-2 focus-visible:outline-white"
           >
-            <span className="h-1.5 w-full overflow-hidden rounded-sm bg-white/40 ring-1 ring-black/20" aria-hidden="true">
-              {i === idx && <span className="hero-photo-progress block h-full bg-white" style={{ animationDuration: `${slideDuration}ms` }} />}
-            </span>
+            <span className={`h-1.5 w-full rounded-sm ring-1 ring-black/20 ${i === idx ? "bg-white" : "bg-white/40"}`} aria-hidden="true" />
           </button>
         ))}
       </div>
