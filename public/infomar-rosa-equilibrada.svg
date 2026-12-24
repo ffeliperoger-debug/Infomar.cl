@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <circle cx="96" cy="96" r="50" fill="none" stroke="#72abc4" stroke-width="7"/>
+  <path fill="#72abc4" d="M51 51 96 83 141 51 109 96 141 141 96 109 51 141 83 96Z"/>
+  <path fill="#005e85" d="M96 24 108 84 168 96 108 108 96 168 84 108 24 96 84 84Z"/>
+  <path fill="#2187a8" d="M96 24v72H24l60-12ZM168 96H96v72l12-60Z"/>
+  <defs>
+    <path id="n" d="M0 14V0h3l6 9V0h3v14H9L3 5v9z"/>
+    <path id="e" d="M0 0h12v3H3v2.5h7v3H3V11h9v3H0z"/>
+    <path id="s" d="M11 1v3a10 10 0 0 0-5-1q-2.5 0-2.5 1T7 5.5q5 1 5 4.5 0 4-6 4a12 12 0 0 1-6-1.5v-3A12 12 0 0 0 6 11q2.5 0 2.5-1T5 8.5Q0 7.5 0 4q0-4 6-4a13 13 0 0 1 5 1z"/>
+    <path id="o" fill-rule="evenodd" d="M6 0C2 0 0 2.6 0 7s2 7 6 7 6-2.6 6-7-2-7-6-7zm0 3c2 0 3 1.4 3 4s-1 4-3 4-3-1.4-3-4 1-4 3-4z"/>
+  </defs>
+  <g fill="#006797">
+    <use href="#n" x="90" y="5"/>
+    <use href="#e" x="173" y="89"/>
+    <use href="#s" x="90" y="173"/>
+    <use href="#o" x="7" y="89"/>
+    <g transform="translate(33.215 37.115) scale(.6)">
+      <use href="#n"/><use href="#o" x="15"/>
+    </g>
+    <g transform="translate(142.585 37.115) scale(.6)">
+      <use href="#n"/><use href="#e" x="15"/>
+    </g>
+    <g transform="translate(33.215 146.485) scale(.6)">
+      <use href="#s"/><use href="#o" x="15"/>
+    </g>
+    <g transform="translate(142.585 146.485) scale(.6)">
+      <use href="#s"/><use href="#e" x="15"/>
+    </g>
+  </g>
+</svg>
