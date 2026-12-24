@@ -105,16 +105,6 @@ function buildPlaceFromItem(
         website: "https://munipelluhue.cl/contacto/",
         mapsQuery: encodeURIComponent("Municipalidad de Pelluhue, Curanipe"),
       },
-      constitucion: {
-        id: "municipalidad-constitucion",
-        name: "Municipalidad de Constitución",
-        description: "Consulta los trámites y servicios de Constitución en el sitio municipal.",
-        hours: "Consultar horario en el sitio municipal",
-        images: [],
-        address: "Constitución, Región del Maule",
-        website: "https://www.constitucion.cl/",
-        mapsQuery: encodeURIComponent("Municipalidad de Constitución, Maule"),
-      },
       pichilemu: {
         id: "municipalidad-pichilemu",
         name: "Municipalidad de Pichilemu",
