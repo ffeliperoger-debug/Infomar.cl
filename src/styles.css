@@ -162,6 +162,18 @@
 }
 
 @keyframes photo-enter-right { from { transform: translateX(100%); } }
+
+@keyframes hero-photo-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo-progress {
+    transform-origin: left;
+    animation: hero-photo-progress 6s linear both;
+  }
+}
 @keyframes photo-enter-left { from { transform: translateX(-100%); } }
 @keyframes photo-exit-left { to { transform: translateX(-100%); } }
 @keyframes photo-exit-right { to { transform: translateX(100%); } }

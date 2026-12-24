@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CloudFog, CloudRain, CloudSun, Cloudy, MapPin, Pause, Play, Snowflake, Sun, Zap } from "lucide-react";
+import { CloudFog, CloudRain, CloudSun, Cloudy, MapPin, Snowflake, Sun, Zap } from "lucide-react";
 
 import { useLocation } from "@/store/location";
 import { useI18n } from "@/store/i18n";
@@ -32,18 +32,19 @@ export function HeroCarousel() {
   return <LocationCarousel key={location.key} location={location} />;
 }
 
+const slideDuration = 6000;
+
 function LocationCarousel({ location }: { location: ReturnType<typeof useLocation>["location"] }) {
   const { t: tt, tx } = useI18n();
   const slides = location.photos;
   const [{ i, previous, direction }, setSlide] = useState({ i: 0, previous: -1, direction: 1 });
-  const [paused, setPaused] = useState(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
-    if (paused || slides.length < 2) return;
-    const timer = setTimeout(() => setSlide({ i: (i + 1) % slides.length, previous: i, direction: 1 }), 6000);
+    if (slides.length < 2) return;
+    const timer = setTimeout(() => setSlide({ i: (i + 1) % slides.length, previous: i, direction: 1 }), slideDuration);
     return () => clearTimeout(timer);
-  }, [i, paused, slides.length]);
+  }, [i, slides.length]);
 
   return (
     <>
@@ -117,20 +118,14 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
       </div>
 
       {slides[i].credit && (
-        <div className="absolute bottom-2 left-14 z-20 rounded bg-black/70 px-2 py-1 text-[10px] text-white">
+        <div className="absolute bottom-11 left-3 z-20 rounded bg-black/70 px-2 py-1 text-[10px] text-white">
           <a href={slides[i].credit.source} target="_blank" rel="noreferrer" className="underline">{slides[i].credit.author}</a>
           {" · "}
           <a href={slides[i].credit.license} target="_blank" rel="noreferrer" className="underline">{slides[i].credit.label}</a>
         </div>
       )}
       {slides.length > 1 && (
-        <div className="absolute bottom-1 left-2 z-20 flex rounded-lg bg-black/60 text-white">
-          <button type="button" className="grid size-11 place-items-center hover:bg-white/20" aria-label={tt(paused ? "carousel.play" : "carousel.pause")} title={tt(paused ? "carousel.play" : "carousel.pause")} onClick={() => setPaused((value) => !value)}>
-            {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
-          </button>
-        </div>
-      )}
-      <div className="absolute bottom-0 right-2 z-20 hidden sm:flex md:right-8">
+      <div className="absolute inset-x-3 bottom-0 z-20 mx-auto flex w-fit max-w-[calc(100%-1.5rem)]">
         {slides.map((_, idx) => (
           <button
             key={idx}
@@ -138,12 +133,15 @@ function LocationCarousel({ location }: { location: ReturnType<typeof useLocatio
             onClick={() => { if (idx !== i) setSlide({ i: idx, previous: i, direction: idx > i ? 1 : -1 }); }}
             aria-label={`${tx(slides[idx].title)} (${idx + 1}/${slides.length})`}
             aria-pressed={i === idx}
-            className="grid size-11 place-items-center rounded-md focus-visible:outline-2 focus-visible:outline-white"
+            className="grid h-11 w-10 min-w-0 place-items-center rounded-md px-1 focus-visible:outline-2 focus-visible:outline-white"
           >
-            <span className={`h-1.5 rounded-full transition-all ${i === idx ? "w-8 bg-white" : "w-4 bg-white/60"}`} />
+            <span className="h-1.5 w-full overflow-hidden rounded-sm bg-white/40 ring-1 ring-black/20" aria-hidden="true">
+              {i === idx && <span className="hero-photo-progress block h-full bg-white" style={{ animationDuration: `${slideDuration}ms` }} />}
+            </span>
           </button>
         ))}
       </div>
+      )}
     </section>
     </>
   );
