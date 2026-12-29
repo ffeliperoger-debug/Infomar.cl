@@ -91,7 +91,7 @@ export function CategoryCard({ category, onItemOpen }: Props) {
           <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-gradient-to-br ${category.accent} grid place-items-center shadow-soft shrink-0`}>
             <Icon className="w-3 h-3 text-white" strokeWidth={2.25} />
           </div>
-          <h3 className="font-display text-[11px] sm:text-xs font-bold text-foreground leading-tight">{tx(category.title)}</h3>
+          <h3 className="font-display text-sm font-bold text-foreground leading-tight">{tx(category.title)}</h3>
         </div>
         <ArrowUpRight className="w-4 h-4 text-muted-foreground shrink-0" />
       </div>
