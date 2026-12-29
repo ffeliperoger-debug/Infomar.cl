@@ -44,7 +44,10 @@ export function CategoryCard({ category, onItemOpen }: Props) {
           className="w-full flex items-center justify-between gap-2 text-sm text-foreground/80 py-1.5 px-1 rounded-md hover:bg-primary/5 hover:text-primary transition-colors border-b border-border/50 last:border-0 text-left"
           aria-label={lang === "EN" ? `Call ${tx(it.name)} at ${tx(it.meta)}` : `Llamar a ${tx(it.name)} al ${it.meta}`}
         >
-          <span className="truncate">{tx(it.name)}</span>
+          <span className="min-w-0">
+            <span className="block truncate">{tx(it.name)}</span>
+            {it.note && <span className="block text-xs text-muted-foreground">{tx(it.note)}</span>}
+          </span>
           <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary tabular-nums shrink-0 ml-2">
             <Phone className="h-3 w-3" />
             {tx(it.meta)}

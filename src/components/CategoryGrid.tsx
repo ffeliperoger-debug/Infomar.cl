@@ -118,7 +118,8 @@ export function CategoryGrid({ onOpenItem }: Props) {
           const cat = layoutCategories[b.idx];
           const override = location.categoryOverrides[cat.key];
           const title = cat.key === "mareas" ? "Tabla de mareas" : cat.title;
-          const merged = { ...cat, title, ...(override ? { items: override } : {}) };
+          const items = (override ?? cat.items).filter((item) => !item.locations || item.locations.includes(location.key));
+          const merged = { ...cat, title, items };
           return (
             <Fragment key={`${location.key}-${i}`}>
               <CategoryCard category={merged} onItemOpen={onOpenItem} />

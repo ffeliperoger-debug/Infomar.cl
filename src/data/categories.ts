@@ -5,6 +5,8 @@ import {
   Stethoscope, Banknote, Church, Trees, Home, CalendarClock, type LucideIcon,
 } from "lucide-react";
 
+import type { LocationKey } from "./locations";
+
 export type CategoryKey =
   | "info-dia" | "mareas" | "seguridad" | "hospedajes" | "restaurantes"
   | "arriendo-cabanas" | "arriendo-ano"
@@ -16,8 +18,11 @@ export type CategoryKey =
 export interface CategoryItem {
   name: string;
   meta?: string;
+  note?: string;
   url?: string;
   urlEn?: string;
+  /** Si se indica, solo aparece en estas localidades. */
+  locations?: LocationKey[];
   action?: "uv-index" | "moon-phase" | "tide-options" | "bus-schedule";
 }
 
@@ -70,10 +75,15 @@ export const categories: Category[] = [
       { name: "CONAF", meta: "130" },
       { name: "Emerg. marítima", meta: "137" },
       { name: "Rescate aéreo", meta: "138" },
-      { name: "ONEMI", meta: "1432" },
-      { name: "Seguridad ciudadana" },
-      { name: "Plan de evacuación" },
-      { name: "Veterinario de emergencia" },
+      { name: "SENAPRED (informaciones)", meta: "600 586 7700" },
+      { name: "Seguridad Municipal", meta: "+56 9 5872 0192", note: "Por confirmar", locations: ["cobquecura"] },
+      { name: "Seguridad Municipal", meta: "+56 9 5748 1230", note: "Por confirmar", locations: ["curanipe"] },
+      { name: "Seguridad Municipal", meta: "1450", locations: ["pichilemu"] },
+      { name: "Emergencias municipales", meta: "1519", note: "Las 24 horas", locations: ["maitencillo"] },
+      { name: "Plan de evacuación", meta: "Tsunami", url: "https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/9141/PL_EVAC_TS_COBQUECURA.pdf", locations: ["cobquecura"] },
+      { name: "Plan de evacuación", meta: "Tsunami", url: "https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/9123/PL_EVAC_TS_PELLUHUE.pdf", locations: ["curanipe"] },
+      { name: "Plan de evacuación", meta: "Tsunami", url: "https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/9115/PL_EVAC_TS_PICHILEMU.pdf", locations: ["pichilemu"] },
+      { name: "Plan de evacuación", meta: "Tsunami", url: "https://bibliogrd.senapred.gob.cl/bitstream/handle/1671/9099/PL_EVAC_TS_PUCHUNCAVI.pdf", locations: ["maitencillo"] },
     ],
   },
   {
@@ -306,7 +316,7 @@ export const categories: Category[] = [
       { name: "Ambulancia · 131" },
       { name: "Bomberos · 132" },
       { name: "Rescate marítimo · 137" },
-      { name: "ONEMI · 1432" },
+      { name: "SENAPRED" },
       { name: "SAMU" },
       { name: "Rescate de montaña" },
       { name: "Defensa civil" },

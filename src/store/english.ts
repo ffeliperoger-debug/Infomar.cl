@@ -1,4 +1,9 @@
 export const english: Record<string, string> = {
+  "Emergencias municipales": "Municipal emergency line",
+  "Las 24 horas": "24 hours",
+  "Carabineros": "Carabineros (police)",
+  "Por confirmar": "To be confirmed",
+  "Seguridad Municipal": "Municipal security",
   "Línea de buses": "Bus company",
   "Horarios en línea": "Schedules online",
   "Elige tu viaje": "Choose your trip",
@@ -13,6 +18,7 @@ export const english: Record<string, string> = {
   "Horario por confirmar": "Schedule to be confirmed",
   "Salida de la tarde por confirmar con la línea.": "Afternoon departure to be confirmed with the company.",
   "Eme Bus publica sus salidas en su propia página. Busca ahí tu viaje para ver los horarios disponibles.": "Eme Bus publishes departures on its own website. Search for your trip there to see available times.",
+  "SENAPRED (informaciones)": "SENAPRED (information line)",
   "Ver horarios y pasajes": "See schedules and tickets",
   "Se abre en otra pestaña. Para volver a Infomar, ciérrala.": "Opens in a new tab. Close it to return to Infomar.",
   "Actualizado el": "Updated",
