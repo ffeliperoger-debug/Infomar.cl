@@ -18,7 +18,7 @@ export interface CategoryItem {
   meta?: string;
   url?: string;
   urlEn?: string;
-  action?: "uv-index" | "moon-phase" | "tide-options";
+  action?: "uv-index" | "moon-phase" | "tide-options" | "bus-schedule";
 }
 
 export interface Category {
@@ -64,7 +64,7 @@ export const categories: Category[] = [
     items: [
       { name: "Farmacia de turno" },
       { name: "Ambulancia", meta: "131" },
-      { name: "Bomberos", meta: "133" },
+      { name: "Bomberos", meta: "132" },
       { name: "PDI", meta: "134" },
       { name: "CONAF", meta: "130" },
       { name: "Emerg. marítima", meta: "137" },
@@ -320,7 +320,7 @@ export const categories: Category[] = [
     icon: Bus,
     accent: "from-yellow-500 to-amber-600",
     items: [
-      { name: "Horario de los buses" },
+      { name: "Horario de los buses", action: "bus-schedule" },
       { name: "Terminal de buses" },
       { name: "Taxis" },
       { name: "Grúas" },

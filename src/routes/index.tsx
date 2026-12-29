@@ -9,6 +9,7 @@ import { PlaceModal } from "@/components/PlaceModal";
 import { UVIndexModal } from "@/components/UVIndexModal";
 import { MoonPhaseModal } from "@/components/MoonPhaseModal";
 import { TideOptionsModal } from "@/components/TideOptionsModal";
+import { BusScheduleModal } from "@/components/BusScheduleModal";
 import { Footer } from "@/components/Footer";
 import { PlatformSection } from "@/components/PlatformSection";
 import { QuienesSomosSection } from "@/components/QuienesSomosSection";
@@ -206,6 +207,7 @@ function IndexInner() {
   const [uvOpen, setUvOpen] = useState(false);
   const [moonOpen, setMoonOpen] = useState(false);
   const [tideOpen, setTideOpen] = useState(false);
+  const [busOpen, setBusOpen] = useState(false);
   const { location } = useLocation();
 
   const handleOpenItem = (item: CategoryItem, category: Category) => {
@@ -221,6 +223,11 @@ function IndexInner() {
 
     if (item.action === "tide-options") {
       setTideOpen(true);
+      return;
+    }
+
+    if (item.action === "bus-schedule") {
+      setBusOpen(true);
       return;
     }
 
@@ -244,6 +251,7 @@ function IndexInner() {
       <UVIndexModal open={uvOpen} location={location} onClose={() => setUvOpen(false)} />
       <MoonPhaseModal open={moonOpen} location={location} onClose={() => setMoonOpen(false)} />
       <TideOptionsModal open={tideOpen} location={location} onClose={() => setTideOpen(false)} />
+      <BusScheduleModal open={busOpen} location={location} onClose={() => setBusOpen(false)} />
       <Toaster position="top-center" richColors />
     </div>
   );
