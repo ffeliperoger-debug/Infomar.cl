@@ -65,6 +65,7 @@ export const categories: Category[] = [
       { name: "Farmacia de turno" },
       { name: "Ambulancia", meta: "131" },
       { name: "Bomberos", meta: "132" },
+      { name: "Carabineros", meta: "133" },
       { name: "PDI", meta: "134" },
       { name: "CONAF", meta: "130" },
       { name: "Emerg. marítima", meta: "137" },

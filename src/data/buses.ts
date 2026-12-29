@@ -172,10 +172,9 @@ const magabus: BusCompany = {
       boarding: "Calle Independencia",
       days: {
         week: [dep("06:00", "Concepción"), dep("15:15", "Concepción")],
-        saturday: [dep("06:00", "Concepción")],
+        saturday: [dep("06:00", "Concepción"), dep("15:15", "Concepción")],
         sunday: [dep("15:15", "Concepción")],
       },
-      notes: { saturday: "Salida de la tarde por confirmar con la línea." },
     },
     {
       id: "concepcion-cobquecura",
