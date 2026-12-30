@@ -40,10 +40,9 @@ export function Footer() {
         <div>
           <h4 className="font-display font-bold mb-3">{t("footer.contact")}</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>hola@infomar.cl</li>
             <li>
               <a
-                href="tel:+56900000000"
+                href="tel:+56971742698"
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gradient-to-br from-primary to-ocean-deep text-primary-foreground font-semibold text-xs shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
               >
                 <Phone className="w-3 h-3" />

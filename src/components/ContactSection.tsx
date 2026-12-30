@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
+import { Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,16 +8,21 @@ import { useI18n } from "@/store/i18n";
 export function ContactSection() {
   const { lang } = useI18n();
   const es = lang === "ES";
-  const [sending, setSending] = useState(false);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSending(true);
-    setTimeout(() => {
-      setSending(false);
-      (e.target as HTMLFormElement).reset();
-      toast.success(es ? "Mensaje enviado. ¡Gracias!" : "Message sent. Thanks!");
-    }, 700);
+    const data = new FormData(e.currentTarget);
+    const value = (name: string) => String(data.get(name) ?? "").trim();
+    const subject = value("subject");
+    const message = [
+      `Hola, soy ${value("name")}.`,
+      ...(subject ? [`Asunto: ${subject}`] : []),
+      "",
+      value("message"),
+    ].join("\n");
+
+    window.open(`https://wa.me/56971742698?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    toast.info(es ? "Se abrió WhatsApp. Envía el mensaje desde ahí." : "WhatsApp opened. Send the message from there.");
   };
 
   return (
@@ -43,18 +47,10 @@ export function ContactSection() {
           <ul className="mt-8 space-y-4 text-sm">
             <li className="flex items-center gap-3">
               <span className="grid place-items-center w-10 h-10 rounded-xl bg-card border border-border text-primary">
-                <Mail className="w-4 h-4" />
-              </span>
-              <a href="mailto:hola@infomar.cl" className="hover:text-primary transition-colors">
-                hola@infomar.cl
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="grid place-items-center w-10 h-10 rounded-xl bg-card border border-border text-primary">
                 <Phone className="w-4 h-4" />
               </span>
               <a
-                href="tel:+56900000000"
+                href="tel:+56971742698"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-br from-primary to-ocean-deep text-primary-foreground font-semibold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
               >
                 <Phone className="w-3.5 h-3.5" />
@@ -90,19 +86,11 @@ export function ContactSection() {
           onSubmit={onSubmit}
           className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-soft"
         >
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                {es ? "Nombre" : "Name"}
-              </label>
-              <Input required name="name" className="mt-1.5" placeholder={es ? "Tu nombre" : "Your name"} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Email
-              </label>
-              <Input required type="email" name="email" className="mt-1.5" placeholder="tu@correo.cl" />
-            </div>
+          <div>
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {es ? "Nombre" : "Name"}
+            </label>
+            <Input required name="name" className="mt-1.5" placeholder={es ? "Tu nombre" : "Your name"} />
           </div>
           <div className="mt-4">
             <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -124,11 +112,10 @@ export function ContactSection() {
           </div>
           <Button
             type="submit"
-            disabled={sending}
             className="mt-6 w-full sm:w-auto bg-gradient-primary border-0 shadow-soft hover:shadow-glow"
           >
             <Send className="w-4 h-4 mr-2" />
-            {sending ? (es ? "Enviando..." : "Sending...") : es ? "Enviar mensaje" : "Send message"}
+            {es ? "Enviar por WhatsApp" : "Send via WhatsApp"}
           </Button>
         </form>
       </div>
