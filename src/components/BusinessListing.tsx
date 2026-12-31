@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Camera, ChevronLeft, ChevronRight, Clock, MapPin, Pause, Phone, Play } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { Camera, ChevronLeft, ChevronRight, Clock, MapPin, Phone } from "lucide-react";
 import type { BusinessData } from "@/data/categories";
 import { useI18n } from "@/store/i18n";
 
 const photoDuration = 4000;
+const minSwipe = 40;
 
 /** Mismo orden de fotos para todos los negocios. */
 const examplePhotos = [
@@ -17,70 +19,67 @@ const examplePhotos = [
 export function PhotoGallery({ slides }: { slides: { label: string; content: ReactNode }[] }) {
   const { lang } = useI18n();
   const l = (es: string, en: string) => (lang === "EN" ? en : es);
-  const [{ i, previous, direction }, setSlide] = useState({ i: 0, previous: -1, direction: 1 });
-  const [playing, setPlaying] = useState(true);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [viewport, embla] = useEmblaCarousel({ loop: slides.length > 1 });
+  const [i, setI] = useState(0);
 
+  // Avanza sola; mientras el dedo está sobre la foto espera, y después sigue.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
-  }, []);
+    if (!embla) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const still = slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stop = () => clearTimeout(timer);
+    const restart = () => {
+      stop();
+      if (!still) timer = setTimeout(() => embla.scrollNext(), photoDuration);
+    };
+    const onSelect = () => {
+      setI(embla.selectedScrollSnap());
+      restart();
+    };
+    // Basta mover la foto un poco, aunque sea lento, para pasar a la siguiente.
+    let start = { index: 0, x: 0 };
+    const onDown = () => {
+      stop();
+      start = { index: embla.selectedScrollSnap(), x: embla.internalEngine().location.get() };
+    };
+    const onUp = () => {
+      const contentSize = embla.rootNode().offsetWidth * slides.length;
+      let moved = embla.internalEngine().location.get() - start.x;
+      if (Math.abs(moved) > contentSize / 2) moved -= Math.sign(moved) * contentSize;
+      if (Math.abs(moved) >= minSwipe && embla.selectedScrollSnap() === start.index) {
+        if (moved < 0) embla.scrollNext();
+        else embla.scrollPrev();
+      }
+      restart();
+    };
+    restart();
+    embla.on("select", onSelect).on("reInit", onSelect).on("pointerDown", onDown).on("pointerUp", onUp);
+    return () => {
+      stop();
+      embla.off("select", onSelect).off("reInit", onSelect).off("pointerDown", onDown).off("pointerUp", onUp);
+    };
+  }, [embla, slides.length]);
 
-  const move = (step: number) =>
-    setSlide((slide) => ({ i: (slide.i + step + slides.length) % slides.length, previous: slide.i, direction: step }));
-
-  useEffect(() => {
-    if (!playing || slides.length < 2) return;
-    const timer = setTimeout(() => move(1), photoDuration);
-    return () => clearTimeout(timer);
-  });
-
-  const buttonClass = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 text-base font-semibold text-foreground hover:bg-primary/5";
+  const buttonClass = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-card px-3 text-foreground hover:bg-primary/5";
 
   return (
     <div role="group" aria-label={l("Galería de fotos", "Photo gallery")}>
-      <div
-        data-gallery
-        className="relative aspect-[4/3] overflow-hidden bg-muted"
-        onTouchStart={(event) => {
-          touchStart.current = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
-        }}
-        onTouchCancel={() => { touchStart.current = null; }}
-        onTouchEnd={(event) => {
-          const start = touchStart.current;
-          touchStart.current = null;
-          if (!start || slides.length < 2) return;
-          const dx = event.changedTouches[0].clientX - start.x;
-          const dy = event.changedTouches[0].clientY - start.y;
-          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
-        }}
-        onClick={() => setPlaying(false)}
-      >
-        {slides.map((slide, idx) => (
-          <div
-            key={`${idx}-${idx === i ? "active" : idx === previous ? "outgoing" : "idle"}`}
-            data-hero-slide
-            aria-hidden={idx !== i}
-            className={`absolute inset-0 ${idx === i ? "z-[1]" : idx !== previous ? "invisible" : ""}`}
-            style={previous < 0 ? undefined : {
-              animationName: idx === i ? (direction > 0 ? "photo-enter-right" : "photo-enter-left")
-                : idx === previous ? (direction > 0 ? "photo-exit-left" : "photo-exit-right") : undefined,
-            }}
-          >
-            {slide.content}
-          </div>
-        ))}
+      <div ref={viewport} data-gallery className="aspect-[4/3] cursor-grab overflow-hidden bg-muted active:cursor-grabbing">
+        <div className="flex h-full touch-pan-y">
+          {slides.map((slide, idx) => (
+            <div key={idx} aria-hidden={idx !== i} className="h-full min-w-0 shrink-0 grow-0 basis-full select-none">
+              {slide.content}
+            </div>
+          ))}
+        </div>
       </div>
       {slides.length > 1 && (
         <div className="flex items-center justify-between gap-2 px-4 pt-3">
-          <button type="button" className={buttonClass} onClick={() => move(-1)} aria-label={l("Foto anterior", "Previous photo")}>
+          <button type="button" className={buttonClass} onClick={() => embla?.scrollPrev()} aria-label={l("Foto anterior", "Previous photo")}>
             <ChevronLeft className="size-6" aria-hidden="true" />
           </button>
           <span className="text-base font-semibold tabular-nums text-foreground">{i + 1} {l("de", "of")} {slides.length}</span>
-          <button type="button" className={buttonClass} onClick={() => setPlaying((value) => !value)}>
-            {playing ? <Pause className="size-5" aria-hidden="true" /> : <Play className="size-5" aria-hidden="true" />}
-            {playing ? l("Pausar", "Pause") : l("Seguir", "Play")}
-          </button>
-          <button type="button" className={buttonClass} onClick={() => move(1)} aria-label={l("Foto siguiente", "Next photo")}>
+          <button type="button" className={buttonClass} onClick={() => embla?.scrollNext()} aria-label={l("Foto siguiente", "Next photo")}>
             <ChevronRight className="size-6" aria-hidden="true" />
           </button>
         </div>

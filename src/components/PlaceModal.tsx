@@ -38,27 +38,22 @@ export function PlaceModal({ place, onClose }: Props) {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="min-h-0 flex-1 overflow-y-auto bg-card p-6 md:p-8 space-y-6">
-          <div className="space-y-4">
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-muted to-background border-2 border-dashed border-border grid place-items-center overflow-hidden shadow-soft shrink-0">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-card px-6 pb-6 pt-4 md:px-8 md:pb-8 space-y-5">
+          <div className="space-y-2">
+            <div className="flex items-center gap-3 pr-12">
+              <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white">
                 {place.logo ? (
-                  <img src={place.logo} alt={place.name} className="h-full w-full rounded-xl bg-white object-contain p-1.5" />
+                  <img src={place.logo} alt={place.name} className="h-full w-full object-contain p-1" />
                 ) : (
                   <div className="flex flex-col items-center text-muted-foreground">
-                    <ImagePlus className="w-6 h-6" />
+                    <ImagePlus className="w-5 h-5" />
                     <span className="text-[10px] mt-1">Logo</span>
                   </div>
                 )}
               </div>
-
-            <div>
-              <span className="inline-block text-xs uppercase tracking-[0.18em] font-bold text-primary">
-                {tx(place.category)}
-              </span>
-              <h2 className="font-display text-2xl md:text-3xl font-extrabold mt-1 leading-tight text-foreground">
-                {tx(place.name)}
-              </h2>
+              <span className="text-xs uppercase tracking-[0.18em] font-bold text-primary">{tx(place.category)}</span>
             </div>
+            <h2 className="font-display text-lg md:text-2xl font-extrabold leading-tight text-foreground">{tx(place.name)}</h2>
           </div>
 
           {place.images.length > 0 && (
