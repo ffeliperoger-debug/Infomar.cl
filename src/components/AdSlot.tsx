@@ -1,39 +1,28 @@
 import { Megaphone } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
+import type { CategoryGroup } from "@/data/categoryGroups";
 import { useI18n } from "@/store/i18n";
+import { useLocation } from "@/store/location";
 
 interface Props {
   index: number;
   compact?: boolean;
+  /** Categoría que está justo antes del aviso. */
+  near?: CategoryGroup;
 }
 
-const ads = [
-  {
-    title: "Tu negocio aquí",
-    text: "Llega a miles de turistas cada semana. Espacios desde $20.000/mes.",
-    cta: "Quiero anunciar",
-    bg: "from-coral to-amber-500",
-  },
-  {
-    title: "Surf Shop Pacífico",
-    text: "Tablas, trajes y clases para todos los niveles. 15% off esta semana.",
-    cta: "Ver tienda",
-    bg: "from-cyan-500 to-blue-700",
-  },
-  {
-    title: "Hotel Bahía Azul",
-    text: "Vista al mar, desayuno incluido y piscina infinita. Reserva directa.",
-    cta: "Reservar",
-    bg: "from-emerald-500 to-teal-700",
-  },
-];
+const backgrounds = ["from-coral to-amber-500", "from-cyan-500 to-blue-700", "from-emerald-500 to-teal-700"];
 
-export function AdSlot({ index, compact = false }: Props) {
-  const ad = ads[index % ads.length];
-  const { t, tx } = useI18n();
+export function AdSlot({ index, compact = false, near }: Props) {
+  const background = backgrounds[index % backgrounds.length];
+  const { location } = useLocation();
+  const { lang, t, tx } = useI18n();
   return (
-    <div
+    <a
+      href={`/tu-negocio?aviso=${near?.key ?? 1}&localidad=${location.key}`}
+      onClick={() => trackEvent("advertising_click", { action_type: "contact" })}
       id={index === 0 ? "publicidad" : undefined}
-      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${ad.bg} text-white shadow-elegant flex flex-col justify-between group cursor-pointer hover:shadow-glow transition-shadow ${
+      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${background} text-white shadow-elegant flex flex-col justify-between group cursor-pointer hover:shadow-glow transition-shadow ${
         compact ? "min-h-[180px] p-5 md:p-6" : "min-h-[320px] p-8 md:p-10"
       }`}
     >
@@ -49,10 +38,11 @@ export function AdSlot({ index, compact = false }: Props) {
             compact ? "text-xl md:text-2xl" : "text-3xl md:text-4xl"
           }`}
         >
-          {tx(ad.title)}
+          {tx("Tu negocio aquí")}
+          {near && <span className="block text-lg font-bold">{lang === "EN" ? "next to" : "junto a"} {tx(near.title)}</span>}
         </h3>
         <p className={`${compact ? "text-xs" : "text-sm md:text-base"} opacity-90 mt-2 max-w-xs`}>
-          {tx(ad.text)}
+          {tx("Este espacio está disponible. $19.990 + IVA al mes. IVA $3.798, total $23.788.")}
         </p>
       </div>
 
@@ -62,9 +52,9 @@ export function AdSlot({ index, compact = false }: Props) {
             compact ? "px-4 py-2 text-xs" : "px-5 py-3 text-sm"
           }`}
         >
-          {tx(ad.cta)} →
+          {t("header.advertise")} →
         </span>
       </div>
-    </div>
+    </a>
   );
 }

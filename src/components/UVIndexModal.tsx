@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import type { LocationData } from "@/data/locations";
 import { AlertTriangle, Sun, X } from "lucide-react";
+import { getSunSpans, getUVLevel, uvLevels, type UVLevel } from "@/lib/sun";
 import { useI18n } from "@/store/i18n";
 
 interface Props {
@@ -15,21 +16,7 @@ type UVHour = {
   value: number;
 };
 
-const levels = [
-  { range: "0-2", label: "Bajo", color: "bg-emerald-500", text: "Riesgo bajo. Protección básica si estarás mucho rato al sol." },
-  { range: "3-5", label: "Moderado", color: "bg-yellow-400", text: "Usar bloqueador, lentes y gorro. Buscar sombra al mediodía." },
-  { range: "6-7", label: "Alto", color: "bg-orange-500", text: "Protección necesaria. Evitar exposición prolongada." },
-  { range: "8-10", label: "Muy alto", color: "bg-red-500", text: "Riesgo fuerte. Evitar sol directo entre media mañana y tarde." },
-  { range: "11+", label: "Extremo", color: "bg-fuchsia-700", text: "Riesgo extremo. Permanecer a la sombra y proteger piel y ojos." },
-];
-
-function getUVLevel(value: number) {
-  if (value <= 2) return levels[0];
-  if (value <= 5) return levels[1];
-  if (value <= 7) return levels[2];
-  if (value <= 10) return levels[3];
-  return levels[4];
-}
+const formatHour = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
 
 export function UVIndexModal({ open, location, onClose }: Props) {
   const { lang, tx } = useI18n();
@@ -67,12 +54,13 @@ export function UVIndexModal({ open, location, onClose }: Props) {
     });
   }, [hours]);
 
-  const peak = useMemo(() => {
-    if (daylightHours.length === 0) return null;
-    return daylightHours.reduce((max, hour) => hour.value > max.value ? hour : max, daylightHours[0]);
-  }, [daylightHours]);
-
-  const peakLevel = peak ? getUVLevel(peak.value) : null;
+  const l = (es: string, en: string) => (lang === "EN" ? en : es);
+  const spans = getSunSpans(daylightHours.map(({ time, value }) => ({ hour: Number(time.slice(11, 13)), value })));
+  const range = (from: number, to: number) => `${formatHour(from)} ${l("a", "to")} ${formatHour(to)}`;
+  const hoursOf = (level: UVLevel) =>
+    spans.filter((span) => span.level === level).map((span) => range(span.from, span.to)).join(l(" y ", " and "));
+  const todayLevels = uvLevels.filter((level) => spans.some((span) => span.level === level)).reverse();
+  const highest = todayLevels[0];
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
@@ -92,9 +80,9 @@ export function UVIndexModal({ open, location, onClose }: Props) {
               {tx("Información del día")}
             </span>
             <h2 className="font-display text-2xl md:text-3xl font-extrabold mt-2 leading-tight text-foreground">
-              {tx("Radiación UV en")} {tx(location.label)}
+              {l("El sol hoy en", "The sun today in")} {tx(location.label)}
             </h2>
-            <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
+            <p className="mt-2 text-base text-foreground/75 leading-relaxed">
               {tx("El índice UV mide la intensidad de la radiación solar. Mientras más alto es el número, mayor es el riesgo para la piel y los ojos.")}
             </p>
           </div>
@@ -112,69 +100,80 @@ export function UVIndexModal({ open, location, onClose }: Props) {
             </div>
           )}
 
-          {!loading && !error && peak && peakLevel && (
-            <div className="rounded-2xl border border-border bg-muted/40 p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.16em] font-bold text-muted-foreground">{tx("Máximo estimado hoy")}</p>
-                  <p className="mt-1 font-display text-3xl font-extrabold text-foreground">
-                    UV {peak.value}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold text-white ${peakLevel.color}`}>
-                    {tx(peakLevel.label)}
-                  </span>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {new Date(peak.time).toLocaleTimeString(lang === "EN" ? "en-US" : "es-CL", { hour: "2-digit", minute: "2-digit" })}
-                  </p>
-                </div>
+          {!loading && !error && spans.length > 0 && (
+            <div data-sun>
+              <p className="font-display text-xl font-bold leading-snug text-foreground">
+                {highest !== uvLevels[0]
+                  ? `${l("El sol pega más fuerte de", "The sun is strongest from")} ${hoursOf(highest)}`
+                  : l("Hoy la radiación es baja todo el día", "UV radiation is low all day today")}
+              </p>
+              <div className="mt-4 flex overflow-hidden rounded-full" aria-hidden="true">
+                {spans.map((span) => <span key={span.from} className={`h-4 ${span.level.color}`} style={{ flex: span.to - span.from }} />)}
               </div>
-              <p className="mt-3 text-sm text-foreground/80">{tx(peakLevel.text)}</p>
-            </div>
-          )}
-
-          {!loading && !error && daylightHours.length > 0 && (
-            <div>
-              <h3 className="font-display font-bold text-sm text-foreground mb-3">{tx("Horarios de hoy")}</h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {daylightHours.map((hour) => {
-                  const level = getUVLevel(hour.value);
-                  return (
-                    <div key={hour.time} className="rounded-xl border border-border bg-background p-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-muted-foreground">
-                          {new Date(hour.time).toLocaleTimeString(lang === "EN" ? "en-US" : "es-CL", { hour: "2-digit", minute: "2-digit" })}
-                        </span>
-                        <span className={`h-2.5 w-2.5 rounded-full ${level.color}`} />
-                      </div>
-                      <div className="mt-1 font-display text-xl font-extrabold text-foreground">UV {hour.value}</div>
-                      <div className="text-xs text-muted-foreground">{tx(level.label)}</div>
+              <div className="mt-1 flex text-sm tabular-nums text-muted-foreground" aria-hidden="true">
+                {spans.map((span) => <span key={span.from} style={{ flex: span.to - span.from }} className="min-w-0">{span.from}</span>)}
+              </div>
+              <ul className="mt-4 space-y-2">
+                {todayLevels.map((level) => (
+                  <li key={level.range} className={`rounded-2xl p-4 ${level.box}`}>
+                    <div className="flex items-baseline justify-between gap-3 text-base font-bold">
+                      <span>{tx(level.label)}</span>
+                      <span className="shrink-0">UV {level.range}</span>
                     </div>
-                  );
-                })}
-              </div>
+                    <p className="mt-1 text-base font-semibold tabular-nums">{hoursOf(level)}</p>
+                    <p className="mt-1 text-base">{tx(level.text)}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
-          <div>
-            <h3 className="font-display font-bold text-sm text-foreground mb-3">{tx("Qué significa cada índice")}</h3>
-            <div className="grid gap-2">
-              {levels.map((level) => (
-                <div key={level.range} className="grid grid-cols-[72px_1fr] gap-3 rounded-xl border border-border bg-background p-3">
-                  <div>
-                    <span className={`inline-flex min-w-14 justify-center rounded-full px-2 py-1 text-xs font-bold text-white ${level.color}`}>
-                      {level.range}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="font-bold text-sm text-foreground">{tx(level.label)}</p>
-                    <p className="text-xs text-foreground/75 mt-0.5">{tx(level.text)}</p>
+          <details className="rounded-2xl border border-border p-4">
+            <summary className="min-h-8 cursor-pointer text-base font-bold text-primary">{l("Ver hora por hora", "See hour by hour")}</summary>
+            <div className="mt-4 space-y-6">
+              {!loading && !error && daylightHours.length > 0 && (
+                <div>
+                  <h3 className="font-display font-bold text-sm text-foreground mb-3">{tx("Horarios de hoy")}</h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {daylightHours.map((hour) => {
+                      const level = getUVLevel(hour.value);
+                      return (
+                        <div key={hour.time} className="rounded-xl border border-border bg-background p-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-muted-foreground">
+                              {new Date(hour.time).toLocaleTimeString(lang === "EN" ? "en-US" : "es-CL", { hour: "2-digit", minute: "2-digit" })}
+                            </span>
+                            <span className={`h-2.5 w-2.5 rounded-full ${level.color}`} />
+                          </div>
+                          <div className="mt-1 font-display text-xl font-extrabold text-foreground">UV {hour.value}</div>
+                          <div className="text-xs text-muted-foreground">{tx(level.label)}</div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-              ))}
+              )}
+
+              <div>
+                <h3 className="font-display font-bold text-sm text-foreground mb-3">{tx("Qué significa cada índice")}</h3>
+                <div className="grid gap-2">
+                  {uvLevels.map((level) => (
+                    <div key={level.range} className="grid grid-cols-[72px_1fr] gap-3 rounded-xl border border-border bg-background p-3">
+                      <div>
+                        <span className={`inline-flex min-w-14 justify-center rounded-full px-2 py-1 text-xs font-bold text-white ${level.color}`}>
+                          {level.range}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="font-bold text-sm text-foreground">{tx(level.label)}</p>
+                        <p className="text-xs text-foreground/75 mt-0.5">{tx(level.text)}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
         </div>
       </DialogContent>
     </Dialog>

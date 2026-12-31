@@ -24,13 +24,13 @@ export function Header() {
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-muted-foreground">
           <button
-            onClick={() => { window.scrollTo({ top: 0, behavior: "auto" }); if (window.location.hash) window.history.pushState(null, "", "/"); }}
+            onClick={() => { if (window.location.pathname !== "/") { window.location.href = "/"; return; } window.scrollTo({ top: 0, behavior: "auto" }); if (window.location.hash) window.history.pushState(null, "", "/"); }}
             className="hover:text-foreground transition-colors"
           >
             {t("nav.home")}
           </button>
-          <a href="#quienes-somos" className="hover:text-foreground transition-colors">{t("nav.platform")}</a>
-          <a href="#contacto" className="hover:text-foreground transition-colors">{t("nav.contact")}</a>
+          <a href="/#quienes-somos" className="hover:text-foreground transition-colors">{t("nav.platform")}</a>
+          <a href="/#contacto" className="hover:text-foreground transition-colors">{t("nav.contact")}</a>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -48,8 +48,8 @@ export function Header() {
               </button>
             ))}
           </div>
-          <Button size="sm" variant="default" className="hidden sm:inline-flex bg-gradient-primary border-0 shadow-soft hover:shadow-glow transition-shadow">
-            {t("header.advertise")}
+          <Button asChild size="sm" variant="default" className="hidden sm:inline-flex md:hidden lg:inline-flex bg-gradient-primary border-0 shadow-soft hover:shadow-glow transition-shadow">
+            <a href="/tu-negocio">{t("header.advertise")}</a>
           </Button>
         </div>
       </div>

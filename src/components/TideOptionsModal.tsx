@@ -2,14 +2,16 @@ import { ArrowUpRight, Waves, X } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { getTideServicesForLocation, type LocationData } from "@/data/locations";
 import { useI18n } from "@/store/i18n";
+import { SeaNow } from "./SeaNow";
 
 interface Props {
   open: boolean;
   location: LocationData;
   onClose: () => void;
+  onOpenUV: () => void;
 }
 
-export function TideOptionsModal({ open, location, onClose }: Props) {
+export function TideOptionsModal({ open, location, onClose, onOpenUV }: Props) {
   const { lang, tx } = useI18n();
   const services = getTideServicesForLocation(location);
 
@@ -38,7 +40,9 @@ export function TideOptionsModal({ open, location, onClose }: Props) {
             </p>
           </div>
 
-          <div className="mt-6 grid gap-2">
+          <SeaNow location={location} onOpenUV={onOpenUV} />
+
+          <div className="mt-5 grid gap-2">
             {services.map((service) => {
               const url = lang === "EN" ? service.urlEn ?? service.url : service.url;
 

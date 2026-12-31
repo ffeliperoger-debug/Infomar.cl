@@ -9,8 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TuNegocioRouteImport } from './routes/tu-negocio'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TuNegocioRoute = TuNegocioRouteImport.update({
+  id: '/tu-negocio',
+  path: '/tu-negocio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +25,39 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/tu-negocio': typeof TuNegocioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/tu-negocio': typeof TuNegocioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/tu-negocio': typeof TuNegocioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/tu-negocio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/tu-negocio'
+  id: '__root__' | '/' | '/tu-negocio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TuNegocioRoute: typeof TuNegocioRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tu-negocio': {
+      id: '/tu-negocio'
+      path: '/tu-negocio'
+      fullPath: '/tu-negocio'
+      preLoaderRoute: typeof TuNegocioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +70,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TuNegocioRoute: TuNegocioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

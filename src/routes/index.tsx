@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/Header";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { SearchBar } from "@/components/SearchBar";
+import { QuickAccess } from "@/components/QuickAccess";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { PlaceModal } from "@/components/PlaceModal";
 import { UVIndexModal } from "@/components/UVIndexModal";
@@ -14,7 +15,6 @@ import { Footer } from "@/components/Footer";
 import { PlatformSection } from "@/components/PlatformSection";
 import { QuienesSomosSection } from "@/components/QuienesSomosSection";
 import { ContactSection } from "@/components/ContactSection";
-import { AdvertisingWhatsApp } from "@/components/AdvertisingWhatsApp";
 import { LocationProvider, useLocation } from "@/store/location";
 import { I18nProvider } from "@/store/i18n";
 import { places, type Place } from "@/data/places";
@@ -240,17 +240,17 @@ function IndexInner() {
       <main className="flex-1">
         <HeroCarousel />
         <SearchBar />
+        <QuickAccess onOpenTides={() => setTideOpen(true)} onOpenBuses={() => setBusOpen(true)} />
         <CategoryGrid onOpenItem={handleOpenItem} />
         <QuienesSomosSection />
         <PlatformSection />
         <ContactSection />
       </main>
       <Footer />
-      <AdvertisingWhatsApp />
       <PlaceModal place={place} onClose={() => setPlace(null)} />
-      <UVIndexModal open={uvOpen} location={location} onClose={() => setUvOpen(false)} />
       <MoonPhaseModal open={moonOpen} location={location} onClose={() => setMoonOpen(false)} />
-      <TideOptionsModal open={tideOpen} location={location} onClose={() => setTideOpen(false)} />
+      <TideOptionsModal open={tideOpen} location={location} onClose={() => setTideOpen(false)} onOpenUV={() => setUvOpen(true)} />
+      <UVIndexModal open={uvOpen} location={location} onClose={() => setUvOpen(false)} />
       <BusScheduleModal open={busOpen} location={location} onClose={() => setBusOpen(false)} />
       <Toaster position="top-center" richColors />
     </div>

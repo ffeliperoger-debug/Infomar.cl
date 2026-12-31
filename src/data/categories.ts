@@ -15,10 +15,23 @@ export type CategoryKey =
   | "viajes" | "vida-nocturna" | "deportes" | "educacion"
   | "salud" | "bancos" | "iglesias" | "naturaleza";
 
+/** Datos de un negocio publicado. Se muestran siempre con el mismo formato. */
+export interface BusinessData {
+  type: string;
+  logo?: string;
+  photos: string[];
+  phone?: string;
+  address?: string;
+  hours?: string;
+}
+
 export interface CategoryItem {
   name: string;
   meta?: string;
   note?: string;
+  /** Sin datos reales todavía: espacio libre para un negocio, o información pública por completar. */
+  status?: "available" | "soon";
+  business?: BusinessData;
   url?: string;
   urlEn?: string;
   /** Si se indica, solo aparece en estas localidades. */

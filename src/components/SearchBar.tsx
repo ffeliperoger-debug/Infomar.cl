@@ -3,7 +3,7 @@ import { MapPin, Tag } from "lucide-react";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { categories } from "@/data/categories";
+import { categoryGroups } from "@/data/categoryGroups";
 import { locationList, type LocationData } from "@/data/locations";
 import { useLocation } from "@/store/location";
 import { useI18n } from "@/store/i18n";
@@ -18,7 +18,7 @@ export function SearchBar() {
   useEffect(() => () => clearTimeout(scrollTimer.current), []);
 
   const showResults = (nextLocation: LocationData, nextCategory: string) => {
-    const catLabel = nextCategory === "all" ? t("search.allCats") : tx(categories.find((c) => c.key === nextCategory)?.title ?? "");
+    const catLabel = nextCategory === "all" ? t("search.allCats") : tx(categoryGroups.find((c) => c.key === nextCategory)?.title ?? "");
     toast.success(t("search.searching"), {
       id: "directory-search",
       description: t("search.inLoc")(catLabel, tx(nextLocation.label)),
@@ -71,7 +71,7 @@ export function SearchBar() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">{t("search.all")}</SelectItem>
-                {categories.map((c) => (
+                {categoryGroups.map((c) => (
                   <SelectItem key={c.key} value={c.key}>{tx(c.title)}</SelectItem>
                 ))}
               </SelectContent>

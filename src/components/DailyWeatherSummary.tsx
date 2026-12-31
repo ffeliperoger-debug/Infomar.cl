@@ -1,14 +1,8 @@
 import { useEffect, useState } from "react";
 import type { LocationData } from "@/data/locations";
+import { getUVLevel } from "@/lib/sun";
+import { getChileTime, getDayTides, useTides } from "@/lib/tides";
 import { useI18n } from "@/store/i18n";
-
-function getUVRisk(uv: number) {
-  if (uv < 3) return "Bajo";
-  if (uv < 6) return "Moderado";
-  if (uv < 8) return "Alto";
-  if (uv < 11) return "Muy alto";
-  return "Extremo";
-}
 
 function getMoonPhaseLabel(date: Date, lang: "ES" | "EN") {
   const phases = lang === "EN"
@@ -38,6 +32,8 @@ export function DailyWeatherSummary({ location }: { location: LocationData }) {
   const { t, lang, tx } = useI18n();
   const [w, setW] = useState<{ apparent: number; wind: number; humidity: number; uv: number; sunrise: string; sunset: string } | null>(null);
   const [now, setNow] = useState<Date | null>(null);
+  const today = now ? getChileTime(now).slice(0, 10) : null;
+  const tides = useTides(location, today);
 
   useEffect(() => {
     setNow(new Date());
@@ -67,17 +63,18 @@ export function DailyWeatherSummary({ location }: { location: LocationData }) {
 
   const moonPhase = now ? getMoonPhaseLabel(now, lang) : "--";
   const daysToFullMoon = now ? getDaysToFullMoon(now) : null;
-  const tideTimes = getTideTimes(location.key);
+  const tideValue = (high: boolean) =>
+    tides === "loading" || !today ? "--" : (tides && getDayTides(tides, today, high)) || tx("No disponible");
   const rows = [
     { label: tx("Velocidad del viento"), value: w ? `${w.wind} km/h` : "--" },
     { label: t("hero.humidity"), value: w ? `${w.humidity}%` : "--" },
-    { label: t("hero.uv"), value: w ? `${w.uv} · ${tx(getUVRisk(w.uv))}` : "--" },
+    { label: t("hero.uv"), value: w ? `${w.uv} · ${tx(getUVLevel(w.uv).label)}` : "--" },
     { label: t("hero.sunrise"), value: w ? w.sunrise : "--" },
     { label: t("hero.sunset"), value: w ? w.sunset : "--" },
     { label: t("hero.moon"), value: moonPhase, icon: getMoonSymbol(moonPhase) },
     { label: tx("Luna llena faltan"), value: daysToFullMoon !== null ? `${daysToFullMoon} ${lang === "EN" ? "days" : "días"}` : "--" },
-    { label: tx("Marea alta"), value: tideTimes.high },
-    { label: tx("Marea baja"), value: tideTimes.low },
+    { label: tx("Marea alta"), value: tideValue(true) },
+    { label: tx("Marea baja"), value: tideValue(false) },
   ];
 
   return (
@@ -85,10 +82,10 @@ export function DailyWeatherSummary({ location }: { location: LocationData }) {
       {rows.map((row) => (
         <div
           key={row.label}
-          className="flex items-center justify-between gap-2 border-b border-border/50 px-1 py-1.5 text-sm text-foreground/80"
+          className="flex min-h-12 items-center justify-between gap-3 border-b border-border/60 px-1 py-2 text-base text-foreground"
         >
-          <span className="truncate">{row.label}</span>
-          <span className="ml-2 inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary tabular-nums">
+          <span className="min-w-0">{row.label}</span>
+          <span className="ml-2 inline-flex shrink-0 items-center gap-1 text-base font-semibold text-primary tabular-nums">
             {"icon" in row && row.icon && <span className="text-sm leading-none">{row.icon}</span>}
             {row.value}
           </span>
@@ -105,14 +102,4 @@ function getMoonSymbol(phase: string) {
   if (normalized.includes("llena") || normalized.includes("full")) return "○";
   if (normalized.includes("menguante") || normalized.includes("waning")) return "◑";
   return "○";
-}
-
-function getTideTimes(locationKey: LocationData["key"]) {
-  const schedules: Record<string, { high: string; low: string }> = {
-    cobquecura: { high: "06:40 / 18:55", low: "00:28 / 12:46" },
-    pichilemu: { high: "06:05 / 18:28", low: "00:12 / 12:18" },
-    maitencillo: { high: "06:18 / 18:41", low: "00:20 / 12:31" },
-  };
-
-  return schedules[locationKey] ?? { high: "--", low: "--" };
 }
