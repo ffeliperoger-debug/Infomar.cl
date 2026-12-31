@@ -1,5 +1,6 @@
 import { Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { whatsAppLink } from "@/lib/business";
 import { useI18n } from "@/store/i18n";
 
 export function Header() {
@@ -49,7 +50,7 @@ export function Header() {
             ))}
           </div>
           <Button asChild size="sm" variant="default" className="hidden sm:inline-flex md:hidden lg:inline-flex bg-gradient-primary border-0 shadow-soft hover:shadow-glow transition-shadow">
-            <a href="/tu-negocio">{t("header.advertise")}</a>
+            <a href={whatsAppLink(["Hola, quiero publicar mi negocio en Infomar.", "", "Localidad: ", "Mi negocio es: "])} target="_blank" rel="noopener noreferrer">{t("header.advertise")}</a>
           </Button>
         </div>
       </div>

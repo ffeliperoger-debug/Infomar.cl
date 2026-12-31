@@ -7,8 +7,10 @@ export const whatsappNumber = "56971742698";
 /** Categorías en las que puede aparecer un negocio. */
 export const businessGroups = categoryGroups.filter((group) => !group.publicInfo && !group.jobs);
 
+export const whatsAppLink = (lines: string[]) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+
 export function openWhatsApp(lines: string[]) {
-  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+  const url = whatsAppLink(lines);
   window.open(url, "_blank", "noopener,noreferrer");
   return url;
 }

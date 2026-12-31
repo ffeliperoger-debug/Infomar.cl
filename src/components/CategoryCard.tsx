@@ -6,6 +6,8 @@ import { useI18n } from "@/store/i18n";
 import { useLocation } from "@/store/location";
 import { BusinessListing } from "./BusinessListing";
 import { JobPost } from "./JobPost";
+import { plans } from "./PlanPicker";
+import { whatsAppLink } from "@/lib/business";
 import { DailyWeatherSummary } from "./DailyWeatherSummary";
 import { trackEvent } from "@/lib/analytics";
 
@@ -87,7 +89,10 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
               {name}
               {it.business && <span className="block text-sm text-muted-foreground">{tx(it.business.type)}</span>}
             </span>
-            {open ? <ChevronUp className="size-5 shrink-0 text-primary" aria-hidden="true" /> : <ChevronDown className="size-5 shrink-0 text-primary" aria-hidden="true" />}
+            <span className="flex shrink-0 items-center gap-2">
+              {!it.business && !jobs && <span className="rounded-md bg-primary/10 px-2 py-0.5 text-sm font-bold text-primary">{tx("Ejemplo")}</span>}
+              {open ? <ChevronUp className="size-5 text-primary" aria-hidden="true" /> : <ChevronDown className="size-5 text-primary" aria-hidden="true" />}
+            </span>
           </button>
           {open && jobs && <JobPost area={it.name} place={location.label} />}
           {open && !jobs && (
@@ -96,7 +101,16 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
               place={location.label}
               business={it.business}
               name={it.business && it.name}
-              contactHref={`/tu-negocio?rubro=${groupKey}&localidad=${location.key}`}
+              contactHref={whatsAppLink([
+                "Hola, quiero publicar mi negocio en Infomar.",
+                "",
+                `Categoría: ${category.title}`,
+                `Servicio: ${it.name}`,
+                `Localidad: ${location.label}`,
+                `Precio: ${plans[0].price.es}`,
+                "",
+                "Mi negocio es: ",
+              ])}
             />
           )}
         </li>

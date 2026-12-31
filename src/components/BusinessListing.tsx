@@ -164,7 +164,7 @@ export function BusinessListing({ type, place, business, name, contactHref }: Pr
         </a>
       )}
       {!business && contactHref && (
-        <a href={contactHref} className="mx-4 mb-4 flex min-h-12 items-center justify-center rounded-lg border-2 border-primary px-4 text-center text-base font-bold text-primary hover:bg-primary/5">
+        <a href={contactHref} target="_blank" rel="noopener noreferrer" className="mx-4 mb-4 flex min-h-12 items-center justify-center rounded-lg border-2 border-primary px-4 text-center text-base font-bold text-primary hover:bg-primary/5">
           {l("¿Tienes un negocio así? Cuéntanos", "Have a business like this? Tell us")}
         </a>
       )}

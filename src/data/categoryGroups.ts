@@ -79,7 +79,7 @@ export const categoryGroups: CategoryGroup[] = [
     ],
   },
   { key: "transporte", title: "Transporte", icon: Bus, accent: "from-yellow-500 to-amber-600", sections: [{ category: "transporte" }] },
-  { key: "restaurantes", title: "Restaurantes y comida rápida", icon: UtensilsCrossed, accent: "from-orange-400 to-red-500", sections: [{ category: "restaurantes", trades: ["Mariscos y pescados", "Parrilla", "Pizzería", "Sushi", "Empanadas", "Comida rápida", "Comida vegetariana", "Heladería"] }] },
+  { key: "restaurantes", title: "Restaurantes y comida rápida", icon: UtensilsCrossed, accent: "from-orange-400 to-red-500", sections: [{ category: "restaurantes", trades: ["Restaurantes", "Comida rápida y delivery"] }] },
   { key: "cafeterias", title: "Cafeterías y pastelerías", icon: Coffee, accent: "from-amber-500 to-orange-700", sections: [{ category: "vida-nocturna", trades: ["Cafetería", "Pastelería", "Panadería", "Tostaduría de café"] }] },
   { key: "tiendas", title: "Supermercados y tiendas", icon: Store, accent: "from-fuchsia-500 to-purple-600", sections: [{ category: "tiendas", filter: except("Farmacias 24h") }] },
   { key: "hoteles", title: "Hoteles y hostales", icon: BedDouble, accent: "from-rose-400 to-pink-500", sections: [{ category: "hospedajes", trades: ["Hotel", "Hostal", "Residencial", "Casa de huéspedes", "Camping", "Glamping y domos"] }] },
