@@ -4,7 +4,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/Header";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { SearchBar } from "@/components/SearchBar";
-import { QuickAccess } from "@/components/QuickAccess";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { PlaceModal } from "@/components/PlaceModal";
 import { UVIndexModal } from "@/components/UVIndexModal";
@@ -240,7 +239,6 @@ function IndexInner() {
       <main className="flex-1">
         <HeroCarousel />
         <SearchBar />
-        <QuickAccess onOpenTides={() => setTideOpen(true)} onOpenBuses={() => setBusOpen(true)} />
         <CategoryGrid onOpenItem={handleOpenItem} />
         <QuienesSomosSection />
         <PlatformSection />

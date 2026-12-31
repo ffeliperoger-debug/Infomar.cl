@@ -28,18 +28,6 @@ export function CategoryGrid({ onOpenItem }: Props) {
         </p>
       </div>
 
-      <p className="mx-auto mb-4 max-w-xl rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-center text-base text-foreground">
-        <strong>{tx("Infomar está comenzando.")}</strong>{" "}
-        {tx("Los negocios que ves son ejemplos. Si falta tu categoría, la creamos.")}{" "}
-        <a href={`/tu-negocio?localidad=${location.key}`} className="font-bold text-primary underline underline-offset-4">
-          {t("header.advertise")}
-        </a>{" "}
-        {tx("o")}{" "}
-        <a href={`/tu-negocio?sugerencia=1&localidad=${location.key}#conversemos`} className="font-bold text-primary underline underline-offset-4">
-          {tx("haz una sugerencia")}
-        </a>
-      </p>
-
       <div id="servicios" className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {categoryGroups.map((group, i) => {
           const position = i + 1;

@@ -1,9 +1,6 @@
 export const english: Record<string, string> = {
   "No disponible": "Not available",
   "o": "or",
-  "haz una sugerencia": "make a suggestion",
-  "Infomar está comenzando.": "Infomar is just getting started.",
-  "Los negocios que ves son ejemplos. Si falta tu categoría, la creamos.": "The businesses you see are examples. If your category is missing, we'll create it.",
   "Cuéntanos de tu negocio": "Tell us about your business",
   "Mejor ubicación": "Best spot",
   "Este lugar está disponible. $29.990 + IVA al mes por localidad. IVA $5.698, total $35.688.": "This spot is available. $29,990 CLP + VAT per month per town. VAT $5,698, total $35,688.",
