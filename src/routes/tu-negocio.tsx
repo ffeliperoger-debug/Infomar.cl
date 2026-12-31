@@ -5,6 +5,7 @@ import { BusinessListing } from "@/components/BusinessListing";
 import { FormField, fieldClass } from "@/components/FormField";
 import { Header } from "@/components/Header";
 import { PlanPicker, planForAd, plans, subscriptionsOpen, type PlanKey } from "@/components/PlanPicker";
+import { mission } from "@/data/mission";
 import { locationList } from "@/data/locations";
 import { trackEvent } from "@/lib/analytics";
 import { businessGroups, newCategoryText, openWhatsApp, saveBusinessDraft, useBusinessChoice } from "@/lib/business";
@@ -129,12 +130,12 @@ function BusinessContent() {
         <h1 className="mt-2 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
           {l("Conoce Infomar", "Meet Infomar")}
         </h1>
-        <p className="mt-2 text-base text-foreground/80">
-          {l(
-            "Infomar es una guía local de la costa de Chile. Reúne el clima, las mareas, las emergencias, el transporte, los servicios y los negocios de cada localidad.",
-            "Infomar is a local guide to the Chilean coast. It brings together weather, tides, emergency numbers, transport, services and businesses for each town.",
-          )}
-        </p>
+        <p className="mt-3 font-display text-xl font-bold leading-snug text-primary">{l(mission.title.es, mission.title.en)}</p>
+        <div className="mt-3 space-y-3 text-base text-foreground/80">
+          <p>{l(mission.problem.es, mission.problem.en)}</p>
+          <p className="font-bold text-foreground">{l(mission.idea.es, mission.idea.en)}</p>
+          <p>{l(mission.purpose.es, mission.purpose.en)}</p>
+        </div>
 
         <h2 className="mt-7 font-display text-lg font-bold text-foreground">{l("Qué queremos lograr", "What we want to achieve")}</h2>
         <ul className="mt-3 space-y-2 text-sm text-foreground/80">

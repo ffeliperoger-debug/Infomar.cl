@@ -1,4 +1,5 @@
 import { Users, MapPin, Building2 } from "lucide-react";
+import { mission } from "@/data/mission";
 import { useI18n } from "@/store/i18n";
 import coastBg from "@/assets/quienes-somos-coast.jpg";
 
@@ -65,16 +66,9 @@ export function QuienesSomosSection() {
             )}
           </h2>
           <div className="mt-6 space-y-4 text-base sm:text-lg leading-relaxed text-foreground/85">
-            <p>
-              {es
-                ? "INFOMAR es una plataforma de información turística y utilidad pública, creada para acercar a quienes visitan, habitan y trabajan en los destinos de la costa de Chile. Reunimos en un solo lugar el clima, las mareas, los servicios esenciales, la agenda local y la oferta de cada territorio."
-                : "INFOMAR is a tourism and public utility information platform, created to bring together visitors, residents and businesses in destinations along the Chilean coast. We gather weather, tides, essential services, local agenda and the offerings of each territory in one single place."}
-            </p>
-            <p>
-              {es
-                ? "Nuestro propósito es conectar a los visitantes con experiencias auténticas, entregar a la comunidad herramientas claras de información cotidiana y dar visibilidad a los negocios locales que dan vida a cada lugar."
-                : "Our purpose is to connect visitors with authentic experiences, provide the community with clear everyday information tools, and give visibility to the local businesses that bring each place to life."}
-            </p>
+            <p>{es ? mission.problem.es : mission.problem.en}</p>
+            <p className="font-bold text-foreground">{es ? mission.idea.es : mission.idea.en}</p>
+            <p>{es ? mission.purpose.es : mission.purpose.en}</p>
           </div>
         </div>
 
