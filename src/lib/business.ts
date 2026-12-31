@@ -18,7 +18,7 @@ export function useBusinessChoice() {
   const [trade, setTrade] = useState("");
   const [locationLabel, setLocationLabel] = useState("Cobquecura");
   const [wantsAd, setWantsAd] = useState(false);
-  const [adPlace, setAdPlace] = useState("");
+  const [adKey, setAdKey] = useState("");
   const [isSuggestion, setIsSuggestion] = useState(false);
 
   useEffect(() => {
@@ -28,11 +28,13 @@ export function useBusinessChoice() {
     if (group) setTrade(group.title);
     if (place) setLocationLabel(place.label);
     setWantsAd(params.has("aviso"));
-    setAdPlace(categoryGroups.find((item) => item.key === params.get("aviso"))?.title ?? "");
+    setAdKey(params.get("aviso") ?? "");
     setIsSuggestion(params.has("sugerencia"));
   }, []);
 
-  return { trade, setTrade, locationLabel, setLocationLabel, wantsAd, adPlace, isSuggestion, setIsSuggestion };
+  const adPlace = categoryGroups.find((item) => item.key === adKey)?.title ?? "";
+
+  return { trade, setTrade, locationLabel, setLocationLabel, wantsAd, adKey, adPlace, isSuggestion, setIsSuggestion };
 }
 
 export interface BusinessDraft {

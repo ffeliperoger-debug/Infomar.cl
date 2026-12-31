@@ -1,5 +1,6 @@
-import { Megaphone } from "lucide-react";
+import { Megaphone, Star } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { planForAd } from "./PlanPicker";
 import type { CategoryGroup } from "@/data/categoryGroups";
 import { useI18n } from "@/store/i18n";
 import { useLocation } from "@/store/location";
@@ -17,12 +18,13 @@ export function AdSlot({ index, compact = false, near }: Props) {
   const background = backgrounds[index % backgrounds.length];
   const { location } = useLocation();
   const { lang, t, tx } = useI18n();
+  const preferred = near ? planForAd(near.key) === "preferente" : false;
   return (
     <a
       href={`/tu-negocio?aviso=${near?.key ?? 1}&localidad=${location.key}`}
       onClick={() => trackEvent("advertising_click", { action_type: "contact" })}
       id={index === 0 ? "publicidad" : undefined}
-      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${background} text-white shadow-elegant flex flex-col justify-between group cursor-pointer hover:shadow-glow transition-shadow ${
+      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${background} text-white shadow-elegant flex flex-col justify-between gap-6 group cursor-pointer hover:shadow-glow transition-shadow ${
         compact ? "min-h-[180px] p-5 md:p-6" : "min-h-[320px] p-8 md:p-10"
       }`}
     >
@@ -33,6 +35,11 @@ export function AdSlot({ index, compact = false, near }: Props) {
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] uppercase tracking-[0.18em] font-bold">
           <Megaphone className="w-3 h-3" /> {t("ad.label")}
         </div>
+        {preferred && (
+          <p className="mt-3 flex items-center gap-1.5 text-base font-bold">
+            <Star className="size-4 fill-current" aria-hidden="true" /> {tx("Lugar preferente")}
+          </p>
+        )}
         <h3
           className={`font-display font-extrabold mt-4 text-balance leading-tight ${
             compact ? "text-xl md:text-2xl" : "text-3xl md:text-4xl"
@@ -42,7 +49,9 @@ export function AdSlot({ index, compact = false, near }: Props) {
           {near && <span className="block text-lg font-bold">{lang === "EN" ? "next to" : "junto a"} {tx(near.title)}</span>}
         </h3>
         <p className={`${compact ? "text-xs" : "text-sm md:text-base"} opacity-90 mt-2 max-w-xs`}>
-          {tx("Este espacio está disponible. $19.990 + IVA al mes. IVA $3.798, total $23.788.")}
+          {preferred
+            ? tx("Este lugar está disponible. $29.990 + IVA al mes por localidad. IVA $5.698, total $35.688.")
+            : tx("Este espacio está disponible. $19.990 + IVA al mes por localidad. IVA $3.798, total $23.788.")}
         </p>
       </div>
 

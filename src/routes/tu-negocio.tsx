@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
 import { BusinessListing } from "@/components/BusinessListing";
 import { FormField, fieldClass } from "@/components/FormField";
 import { Header } from "@/components/Header";
-import { PlanPicker, plans, subscriptionsOpen, type PlanKey } from "@/components/PlanPicker";
+import { PlanPicker, planForAd, plans, subscriptionsOpen, type PlanKey } from "@/components/PlanPicker";
 import { locationList } from "@/data/locations";
 import { trackEvent } from "@/lib/analytics";
 import { businessGroups, newCategoryText, openWhatsApp, saveBusinessDraft, useBusinessChoice } from "@/lib/business";
@@ -48,13 +48,23 @@ function BusinessPage() {
 function BusinessContent() {
   const { lang, tx } = useI18n();
   const l = (es: string, en: string) => (lang === "EN" ? en : es);
-  const { trade, setTrade, locationLabel, setLocationLabel, wantsAd, adPlace, isSuggestion, setIsSuggestion } = useBusinessChoice();
+  const { trade, setTrade, locationLabel, setLocationLabel, wantsAd, adKey, adPlace, isSuggestion, setIsSuggestion } = useBusinessChoice();
   const [planKey, setPlanKey] = useState<PlanKey>("categoria");
+  const [places, setPlaces] = useState<string[]>([]);
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    if (wantsAd) setPlanKey("entre-categorias");
-  }, [wantsAd]);
+    if (wantsAd) setPlanKey(planForAd(adKey));
+  }, [wantsAd, adKey]);
+
+  useEffect(() => setPlaces([locationLabel]), [locationLabel]);
+
+  const selectedPlan = plans.find((item) => item.key === planKey) ?? plans[0];
+  const formatPrice = (amount: number) => `$${String(amount).replace(/\B(?=(\d{3})+$)/g, lang === "EN" ? "," : ".")}`;
+  const togglePlace = (label: string) =>
+    setPlaces((current) =>
+      locationList.map((item) => item.label).filter((item) => (item === label ? !current.includes(item) : current.includes(item))),
+    );
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -76,14 +86,15 @@ function BusinessContent() {
     }
 
     const isNew = trade === NEW_CATEGORY;
-    const isAd = planKey === "entre-categorias";
-    const plan = plans.find((item) => item.key === planKey) ?? plans[0];
+    const isAd = planKey !== "categoria";
+    // El lugar que tocó vale solo si mantiene el plan de ese aviso.
+    const keepsPlace = isAd && planForAd(adKey) === planKey;
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
 
     if (submitter?.value !== "whatsapp") {
       saveBusinessDraft({ nombre: value("nombre"), negocio: value("negocio"), descripcion: value("descripcion"), rubro: isNew ? "Otro" : trade });
       const params = new URLSearchParams({ localidad: locationList.find((item) => item.label === locationLabel)?.key ?? "" });
-      if (isAd) params.set("aviso", new URLSearchParams(window.location.search).get("aviso") ?? "1");
+      if (isAd) params.set("aviso", (keepsPlace && adKey) || (planKey === "preferente" ? "preferente" : "1"));
       trackEvent("subscription_start", { plan: planKey });
       window.location.href = `/suscribete?${params}`;
       return;
@@ -98,8 +109,10 @@ function BusinessContent() {
         `Negocio: ${value("negocio")}`,
         `Servicio que ofrece: ${value("descripcion")}`,
         `Categoría: ${isNew ? newCategoryText : trade}`,
-        `Localidad: ${locationLabel}`,
-        `Me interesa: ${plan.name.es}${isAd && adPlace ? ` (junto a ${adPlace})` : ""}, ${plan.price.es}`,
+        `${places.length > 1 ? "Localidades" : "Localidad"}: ${places.join(", ")}`,
+        `Me interesa: ${selectedPlan.name.es}${keepsPlace && adPlace ? ` (junto a ${adPlace})` : ""}, ${selectedPlan.price.es} por localidad`,
+        ...(isAd ? ["Incluye aparecer también dentro de mi categoría"] : []),
+        `Total: ${formatPrice(selectedPlan.amount * places.length)} al mes, IVA incluido`,
       ]),
     );
   };
@@ -220,13 +233,50 @@ function BusinessContent() {
               )}
             </>
           )}
-          <FormField label={l("Localidad", "Location")}>
-            <select name="localidad" required value={locationLabel} onChange={(event) => setLocationLabel(event.target.value)} className={fieldClass}>
-              {locationList.map((location) => (
-                <option key={location.key} value={location.label}>{location.label}</option>
-              ))}
-            </select>
-          </FormField>
+          {isSuggestion ? (
+            <FormField label={l("Localidad", "Location")}>
+              <select name="localidad" required value={locationLabel} onChange={(event) => setLocationLabel(event.target.value)} className={fieldClass}>
+                {locationList.map((location) => (
+                  <option key={location.key} value={location.label}>{location.label}</option>
+                ))}
+              </select>
+            </FormField>
+          ) : (
+            <fieldset>
+              <legend className="text-sm font-semibold text-foreground">{l("¿En qué localidades quieres aparecer?", "Which towns do you want to appear in?")}</legend>
+              <p className="mt-1 text-sm text-foreground/80">{l("El precio es por cada localidad.", "The price is per town.")}</p>
+              <div className="mt-2 grid grid-cols-2 gap-3">
+                {locationList.map((location) => (
+                  <label
+                    key={location.key}
+                    className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border bg-card p-3 text-base font-semibold transition-colors ${
+                      places.includes(location.label) ? "border-primary ring-1 ring-primary" : "border-border"
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      name="localidades"
+                      value={location.key}
+                      required={places.length === 0}
+                      checked={places.includes(location.label)}
+                      onChange={() => togglePlace(location.label)}
+                      className="size-5 shrink-0 accent-primary"
+                    />
+                    {location.label}
+                  </label>
+                ))}
+              </div>
+              {places.length > 0 && (
+                <p role="status" data-total className="mt-3 rounded-xl bg-primary/5 px-4 py-3 text-base text-foreground">
+                  {places.length > 1 && `${places.length} ${l("localidades", "towns")} × ${formatPrice(selectedPlan.amount)} = `}
+                  <strong>
+                    Total {formatPrice(selectedPlan.amount * places.length)}
+                    {lang === "EN" ? " CLP" : ""} {l("al mes, IVA incluido", "per month, VAT included")}
+                  </strong>
+                </p>
+              )}
+            </fieldset>
+          )}
 
           {!isSuggestion && subscriptionsOpen && (
             <button

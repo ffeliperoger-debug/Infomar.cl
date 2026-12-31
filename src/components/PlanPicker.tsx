@@ -1,13 +1,15 @@
 import { Check } from "lucide-react";
 import { useI18n } from "@/store/i18n";
 
-export type PlanKey = "categoria" | "entre-categorias";
+export type PlanKey = "categoria" | "entre-categorias" | "preferente";
 
 interface Plan {
   key: PlanKey;
   name: { es: string; en: string };
   price: { es: string; en: string };
   total: { es: string; en: string };
+  /** Total mensual con IVA, por localidad. */
+  amount: number;
   detail: { es: string; en: string };
   features: { es: string; en: string }[];
 }
@@ -19,7 +21,8 @@ export const plans: Plan[] = [
     key: "categoria",
     name: { es: "Dentro de tu categoría", en: "Inside your category" },
     price: { es: "$6.990 + IVA al mes", en: "$6,990 CLP + VAT per month" },
-    total: { es: "IVA $1.328 · Total $8.318 al mes", en: "VAT $1,328 · Total $8,318 CLP per month" },
+    total: { es: "IVA $1.328 · Total $8.318 al mes por localidad", en: "VAT $1,328 · Total $8,318 CLP per month per town" },
+    amount: 8318,
     detail: billing,
     features: [
       { es: "Tu negocio aparece en la lista de su rubro", en: "Your business appears in its category list" },
@@ -28,24 +31,48 @@ export const plans: Plan[] = [
   },
   {
     key: "entre-categorias",
-    name: { es: "Aviso entre categorías", en: "Ad between categories" },
+    name: { es: "Aviso grande", en: "Large ad" },
     price: { es: "$19.990 + IVA al mes", en: "$19,990 CLP + VAT per month" },
-    total: { es: "IVA $3.798 · Total $23.788 al mes", en: "VAT $3,798 · Total $23,788 CLP per month" },
+    total: { es: "IVA $3.798 · Total $23.788 al mes por localidad", en: "VAT $3,798 · Total $23,788 CLP per month per town" },
+    amount: 23788,
     detail: billing,
     features: [
-      { es: "Un aviso grande, a la vista al recorrer la página", en: "A large ad, visible while browsing the page" },
+      { es: "Un aviso grande entre categorías, a la vista al recorrer la página", en: "A large ad between categories, visible while browsing the page" },
+      { es: "Garantía: también apareces dentro de tu categoría, sin pagar aparte", en: "Guaranteed: you also appear inside your category at no extra cost" },
       { es: "Cupos limitados", en: "Limited spaces" },
     ],
   },
+  {
+    key: "preferente",
+    name: { es: "Aviso grande en lugar preferente", en: "Large ad in a premium spot" },
+    price: { es: "$29.990 + IVA al mes", en: "$29,990 CLP + VAT per month" },
+    total: { es: "IVA $5.698 · Total $35.688 al mes por localidad", en: "VAT $5,698 · Total $35,688 CLP per month per town" },
+    amount: 35688,
+    detail: billing,
+    features: [
+      { es: "El primer aviso de la página, o el que está junto a Cabañas por día", en: "The first ad on the page, or the one next to Cabins by the day" },
+      { es: "Garantía: también apareces dentro de tu categoría, sin pagar aparte", en: "Guaranteed: you also appear inside your category at no extra cost" },
+      { es: "Solo 2 por localidad", en: "Only 2 per town" },
+    ],
+  },
 ];
+
+/** Avisos en lugar preferente: el primero de la página y el que está junto a Cabañas. */
+const preferredAdKeys = ["salud", "cabanas", "preferente"];
+
+/** Plan que corresponde al aviso, según la categoría que tiene al lado. */
+export function planForAd(adKey: string): PlanKey {
+  return preferredAdKeys.includes(adKey) ? "preferente" : "entre-categorias";
+}
 
 /** Enlaces de suscripción de Mercado Pago. Mientras falten, la contratación se conversa por WhatsApp. */
 export const paymentLinks: Record<PlanKey, string | null> = {
   categoria: null,
   "entre-categorias": null,
+  preferente: null,
 };
 
-/** La suscripción en línea se abre cuando están los dos enlaces de pago. */
+/** La suscripción en línea se abre cuando están todos los enlaces de pago. */
 export const subscriptionsOpen = Object.values(paymentLinks).every(Boolean);
 
 interface Props {
@@ -53,7 +80,7 @@ interface Props {
   onChange: (plan: PlanKey) => void;
 }
 
-/** Las dos formas de aparecer en Infomar, con su precio. */
+/** Las formas de aparecer en Infomar, con su precio. */
 export function PlanPicker({ value, onChange }: Props) {
   const { lang } = useI18n();
   const l = (text: { es: string; en: string }) => (lang === "EN" ? text.en : text.es);
