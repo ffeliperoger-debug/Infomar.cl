@@ -37,7 +37,7 @@ export function AdSlot({ index, compact = false, near }: Props) {
         </div>
         {preferred && (
           <p className="mt-3 flex items-center gap-1.5 text-base font-bold">
-            <Star className="size-4 fill-current" aria-hidden="true" /> {tx("Lugar preferente")}
+            <Star className="size-4 fill-current" aria-hidden="true" /> {tx("Mejor ubicación")}
           </p>
         )}
         <h3

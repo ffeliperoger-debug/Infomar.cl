@@ -44,21 +44,21 @@ export const plans: Plan[] = [
   },
   {
     key: "preferente",
-    name: { es: "Aviso grande en lugar preferente", en: "Large ad in a premium spot" },
+    name: { es: "Aviso grande, mejor ubicación", en: "Large ad, best spot" },
     price: { es: "$29.990 + IVA al mes", en: "$29,990 CLP + VAT per month" },
     total: { es: "IVA $5.698 · Total $35.688 al mes por localidad", en: "VAT $5,698 · Total $35,688 CLP per month per town" },
     amount: 35688,
     detail: billing,
     features: [
-      { es: "El primer aviso de la página, o el que está junto a Cabañas por día", en: "The first ad on the page, or the one next to Cabins by the day" },
+      { es: "Uno de los dos primeros avisos de la página", en: "One of the first two ads on the page" },
       { es: "Garantía: también apareces dentro de tu categoría, sin pagar aparte", en: "Guaranteed: you also appear inside your category at no extra cost" },
       { es: "Solo 2 por localidad", en: "Only 2 per town" },
     ],
   },
 ];
 
-/** Avisos en lugar preferente: el primero de la página y el que está junto a Cabañas. */
-const preferredAdKeys = ["salud", "cabanas", "preferente"];
+/** Mejor ubicación: los dos primeros avisos de la página, según la categoría que tienen al lado. */
+const preferredAdKeys = ["salud", "cafeterias", "preferente"];
 
 /** Plan que corresponde al aviso, según la categoría que tiene al lado. */
 export function planForAd(adKey: string): PlanKey {
