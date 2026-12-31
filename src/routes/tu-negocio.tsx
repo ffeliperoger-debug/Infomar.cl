@@ -67,6 +67,9 @@ function BusinessContent() {
       locationList.map((item) => item.label).filter((item) => (item === label ? !current.includes(item) : current.includes(item))),
     );
 
+  // Cada suscripción cubre una localidad; si son varias, se coordina por WhatsApp.
+  const canSubscribe = subscriptionsOpen && places.length === 1;
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -94,7 +97,7 @@ function BusinessContent() {
 
     if (submitter?.value !== "whatsapp") {
       saveBusinessDraft({ nombre: value("nombre"), negocio: value("negocio"), descripcion: value("descripcion"), rubro: isNew ? "Otro" : trade });
-      const params = new URLSearchParams({ localidad: locationList.find((item) => item.label === locationLabel)?.key ?? "" });
+      const params = new URLSearchParams({ localidad: locationList.find((item) => item.label === places[0])?.key ?? "" });
       if (isAd) params.set("aviso", (keepsPlace && adKey) || (planKey === "preferente" ? "preferente" : "1"));
       trackEvent("subscription_start", { plan: planKey });
       window.location.href = `/suscribete?${params}`;
@@ -279,7 +282,7 @@ function BusinessContent() {
             </fieldset>
           )}
 
-          {!isSuggestion && subscriptionsOpen && (
+          {!isSuggestion && canSubscribe && (
             <button
               type="submit"
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-bold text-primary-foreground shadow-lg transition-opacity hover:opacity-90"
@@ -294,7 +297,7 @@ function BusinessContent() {
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-green-700 px-5 text-base font-bold text-white shadow-lg transition-colors hover:bg-green-800"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
-            {isSuggestion ? l("Enviar sugerencia por WhatsApp", "Send suggestion on WhatsApp") : subscriptionsOpen ? l("Tengo dudas, conversemos", "I have questions, let's talk") : l("Enviar por WhatsApp", "Send on WhatsApp")}
+            {isSuggestion ? l("Enviar sugerencia por WhatsApp", "Send suggestion on WhatsApp") : canSubscribe ? l("Tengo dudas, conversemos", "I have questions, let's talk") : l("Enviar por WhatsApp", "Send on WhatsApp")}
           </button>
         </form>
 

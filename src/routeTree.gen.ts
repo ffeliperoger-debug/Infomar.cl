@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TuNegocioRouteImport } from './routes/tu-negocio'
+import { Route as CompletaTusDatosRouteImport } from './routes/completa-tus-datos'
 import { Route as IndexRouteImport } from './routes/index'
 
 const TuNegocioRoute = TuNegocioRouteImport.update({
   id: '/tu-negocio',
   path: '/tu-negocio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompletaTusDatosRoute = CompletaTusDatosRouteImport.update({
+  id: '/completa-tus-datos',
+  path: '/completa-tus-datos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,27 +31,31 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/completa-tus-datos': typeof CompletaTusDatosRoute
   '/tu-negocio': typeof TuNegocioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/completa-tus-datos': typeof CompletaTusDatosRoute
   '/tu-negocio': typeof TuNegocioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/completa-tus-datos': typeof CompletaTusDatosRoute
   '/tu-negocio': typeof TuNegocioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/tu-negocio'
+  fullPaths: '/' | '/completa-tus-datos' | '/tu-negocio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tu-negocio'
-  id: '__root__' | '/' | '/tu-negocio'
+  to: '/' | '/completa-tus-datos' | '/tu-negocio'
+  id: '__root__' | '/' | '/completa-tus-datos' | '/tu-negocio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompletaTusDatosRoute: typeof CompletaTusDatosRoute
   TuNegocioRoute: typeof TuNegocioRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/tu-negocio'
       fullPath: '/tu-negocio'
       preLoaderRoute: typeof TuNegocioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/completa-tus-datos': {
+      id: '/completa-tus-datos'
+      path: '/completa-tus-datos'
+      fullPath: '/completa-tus-datos'
+      preLoaderRoute: typeof CompletaTusDatosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompletaTusDatosRoute: CompletaTusDatosRoute,
   TuNegocioRoute: TuNegocioRoute,
 }
 export const routeTree = rootRouteImport
