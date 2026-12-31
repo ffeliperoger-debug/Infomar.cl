@@ -1,6 +1,7 @@
 import { Megaphone, Star } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { planForAd } from "./PlanPicker";
+import { planForAd, plans } from "./PlanPicker";
+import { whatsappNumber } from "@/lib/business";
 import type { CategoryGroup } from "@/data/categoryGroups";
 import { useI18n } from "@/store/i18n";
 import { useLocation } from "@/store/location";
@@ -19,9 +20,21 @@ export function AdSlot({ index, compact = false, near }: Props) {
   const { location } = useLocation();
   const { lang, t, tx } = useI18n();
   const preferred = near ? planForAd(near.key) === "preferente" : false;
+  const plan = plans.find((item) => item.key === (preferred ? "preferente" : "entre-categorias"));
+  const message = [
+    "Hola, quiero publicar mi negocio en un aviso grande de Infomar.",
+    "",
+    `Lugar: ${near ? `junto a ${near.title}` : "aviso grande"}${preferred ? " (mejor ubicación)" : ""}`,
+    `Localidad: ${location.label}`,
+    ...(plan ? [`Precio: ${plan.price.es}`] : []),
+    "",
+    "Mi negocio es: ",
+  ].join("\n");
   return (
     <a
-      href={`/tu-negocio?aviso=${near?.key ?? 1}&localidad=${location.key}`}
+      href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`}
+      target="_blank"
+      rel="noopener noreferrer"
       onClick={() => trackEvent("advertising_click", { action_type: "contact" })}
       id={index === 0 ? "publicidad" : undefined}
       className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${background} text-white shadow-elegant flex flex-col justify-between gap-6 group cursor-pointer hover:shadow-glow transition-shadow ${

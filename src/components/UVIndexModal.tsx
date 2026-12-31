@@ -64,7 +64,7 @@ export function UVIndexModal({ open, location, onClose }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
-      <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[92vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[86dvh] w-[calc(100%-1.5rem)] overflow-y-auto [&>button:last-child]:hidden">
         <button
           onClick={onClose}
           aria-label={tx("Cerrar")}

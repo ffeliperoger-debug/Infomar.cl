@@ -61,7 +61,7 @@ export function BusScheduleModal({ open, location, onClose }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
-      <DialogContent className="max-w-xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[92vh] overflow-y-auto">
+      <DialogContent className="max-w-xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[86dvh] w-[calc(100%-1.5rem)] overflow-y-auto [&>button:last-child]:hidden">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 z-30 w-10 h-10 grid place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border hover:bg-background shadow-soft"

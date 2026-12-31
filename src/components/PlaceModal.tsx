@@ -1,14 +1,6 @@
-import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
+import { PhotoGallery } from "@/components/BusinessListing";
 import type { Place } from "@/data/places";
 import { useI18n } from "@/store/i18n";
 import {
@@ -21,33 +13,7 @@ interface Props {
 }
 
 export function PlaceModal({ place, onClose }: Props) {
-  const [activeImg, setActiveImg] = useState(0);
-  const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const { t, tx, lang } = useI18n();
-
-  useEffect(() => {
-    if (!place) return;
-
-    setActiveImg(0);
-    carouselApi?.scrollTo(0);
-  }, [place?.id, carouselApi]);
-
-  useEffect(() => {
-    if (!carouselApi) return;
-
-    const onSelect = () => {
-      setActiveImg(carouselApi.selectedScrollSnap());
-    };
-
-    onSelect();
-    carouselApi.on("select", onSelect);
-    carouselApi.on("reInit", onSelect);
-
-    return () => {
-      carouselApi.off("select", onSelect);
-      carouselApi.off("reInit", onSelect);
-    };
-  }, [carouselApi]);
 
   if (!place) return null;
 
@@ -63,17 +29,17 @@ export function PlaceModal({ place, onClose }: Props) {
 
   return (
     <Dialog open={!!place} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[92vh] overflow-y-auto">
+      <DialogContent className="flex max-h-[86dvh] w-[calc(100%-1.5rem)] max-w-xl flex-col gap-0 overflow-hidden rounded-3xl border-0 p-0 [&>button:last-child]:hidden">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-30 w-10 h-10 grid place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border hover:bg-background shadow-soft"
+          aria-label={lang === "EN" ? "Close" : "Cerrar"}
+          className="absolute top-4 right-4 z-30 w-11 h-11 grid place-items-center rounded-full bg-background/90 backdrop-blur-md border border-border hover:bg-background shadow-soft"
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
 
-        <div className="bg-card p-6 md:p-8 space-y-6">
+        <div className="min-h-0 flex-1 overflow-y-auto bg-card p-6 md:p-8 space-y-6">
           <div className="space-y-4">
-            <div className="flex items-start gap-4 pr-12 md:pr-14">
               <div className="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-muted to-background border-2 border-dashed border-border grid place-items-center overflow-hidden shadow-soft shrink-0">
                 {place.logo ? (
                   <img src={place.logo} alt={place.name} className="h-full w-full rounded-xl bg-white object-contain p-1.5" />
@@ -85,53 +51,6 @@ export function PlaceModal({ place, onClose }: Props) {
                 )}
               </div>
 
-              <div className="min-w-0 flex-1" hidden={place.images.length === 0}>
-                <Carousel
-                  setApi={setCarouselApi}
-                  opts={{ align: "start", loop: place.images.length > 1 }}
-                  className="relative"
-                >
-                  <CarouselContent className="-ml-2">
-                    {place.images.map((src, i) => (
-                      <CarouselItem key={i} className="basis-full pl-2">
-                        <div className="aspect-[16/10] overflow-hidden rounded-2xl border-2 border-primary/30 shadow-soft">
-                          <img
-                            src={src}
-                            alt={`${place.name} ${i + 1}`}
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                          />
-                        </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-
-                  {place.images.length > 1 && (
-                    <>
-                      <CarouselPrevious className="left-2 top-1/2 -translate-y-1/2 bg-background/90 backdrop-blur-md border-border shadow-soft hover:bg-background" />
-                      <CarouselNext className="right-2 top-1/2 -translate-y-1/2 bg-background/90 backdrop-blur-md border-border shadow-soft hover:bg-background" />
-                    </>
-                  )}
-                </Carousel>
-
-                {place.images.length > 1 && (
-                  <div className="mt-2 flex items-center justify-center gap-1.5">
-                    {place.images.map((_, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => carouselApi?.scrollTo(i)}
-                        aria-label={lang === "EN" ? `View photo ${i + 1}` : `Ver foto ${i + 1}`}
-                        className={`h-1.5 rounded-full transition-all ${
-                          activeImg === i ? "w-5 bg-primary" : "w-1.5 bg-muted-foreground/35 hover:bg-muted-foreground/60"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-
             <div>
               <span className="inline-block text-xs uppercase tracking-[0.18em] font-bold text-primary">
                 {tx(place.category)}
@@ -141,6 +60,18 @@ export function PlaceModal({ place, onClose }: Props) {
               </h2>
             </div>
           </div>
+
+          {place.images.length > 0 && (
+            <div className="-mx-6 md:-mx-8">
+              <PhotoGallery
+                key={place.id}
+                slides={place.images.map((src, i) => {
+                  const label = `${tx(place.name)}, ${lang === "EN" ? "photo" : "foto"} ${i + 1}`;
+                  return { label, content: <img src={src} alt={label} className="h-full w-full object-cover" /> };
+                })}
+              />
+            </div>
+          )}
 
           <p className="text-sm md:text-base text-foreground/85 leading-relaxed">
             {tx(place.description)}

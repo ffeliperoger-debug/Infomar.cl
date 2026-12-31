@@ -111,7 +111,7 @@ export function MoonPhaseModal({ open, location, onClose }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
-      <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[92vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl p-0 overflow-hidden gap-0 rounded-3xl border-0 max-h-[86dvh] w-[calc(100%-1.5rem)] overflow-y-auto [&>button:last-child]:hidden">
         <button
           onClick={onClose}
           aria-label={tx("Cerrar")}
@@ -134,7 +134,7 @@ export function MoonPhaseModal({ open, location, onClose }: Props) {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-[280px_1fr] gap-6 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 items-center">
             <Carousel setApi={setCarouselApi} opts={{ align: "center", loop: true }} className="relative px-8">
               <CarouselContent>
                 {phaseSlides.map((slide, index) => (

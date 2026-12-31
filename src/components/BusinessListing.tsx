@@ -14,7 +14,7 @@ const examplePhotos = [
   { es: "El entorno", en: "The surroundings", color: "from-sky-700 to-indigo-900" },
 ];
 
-function PhotoGallery({ slides }: { slides: { label: string; content: ReactNode }[] }) {
+export function PhotoGallery({ slides }: { slides: { label: string; content: ReactNode }[] }) {
   const { lang } = useI18n();
   const l = (es: string, en: string) => (lang === "EN" ? en : es);
   const [{ i, previous, direction }, setSlide] = useState({ i: 0, previous: -1, direction: 1 });
@@ -117,6 +117,7 @@ export function BusinessListing({ type, place, business, name, contactHref }: Pr
           content: (
             <div className={`flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br ${photo.color} text-white`}>
               <Camera className="size-9" aria-hidden="true" />
+              <span className="text-3xl font-extrabold uppercase tracking-wide">{l("Ejemplo", "Example")}</span>
               <span className="text-lg font-bold">{label}</span>
             </div>
           ),
@@ -131,9 +132,10 @@ export function BusinessListing({ type, place, business, name, contactHref }: Pr
   return (
     <div data-listing className="my-2 overflow-hidden rounded-xl border border-border bg-card">
       {!business && (
-        <p className="bg-primary px-4 py-2 text-base font-bold text-primary-foreground">
-          {l("Ejemplo: así se verá un negocio", "Example: how a business will look")}
-        </p>
+        <div className="bg-primary px-4 py-3 text-base text-primary-foreground">
+          <p className="text-lg font-extrabold">{l("Ejemplo", "Example")}</p>
+          <p className="font-semibold">{l("Espacio disponible, publica con nosotros", "Space available, advertise with us")}</p>
+        </div>
       )}
       <div className="flex items-center gap-3 p-4">
         <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-primary/10 text-base font-bold text-primary">
