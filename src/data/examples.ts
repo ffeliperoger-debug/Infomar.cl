@@ -44,19 +44,19 @@ export const examples: Record<string, Example> = {
   "Transfer aeropuerto": { icon: Bus, color: "from-sky-600 to-blue-800", photos: ["1787028331201-75a0abb8ab0e", "1617209680907-4f9b76218a4b", "1758539449328-1b4c0e8c287e"] },
 
   // restaurantes
-  "Restaurantes": { icon: UtensilsCrossed, color: "from-orange-500 to-red-600", photos: ["1625862692743-3f57873bb37c", "1710775694428-5f6e66ae6a4c", "1762922425398-00c2c6635dc5", "1562436261-d78cc04a8dd5"] },
-  "Comida rápida y delivery": { icon: Sandwich, color: "from-orange-500 to-red-600", photos: ["1594212699903-ec8a3eca50f5", "1629390411759-66d56e76705c", "1593759608142-e9b18c0dbe86", "1615996001375-c7ef13294436"] },
+  "Restaurantes": { icon: UtensilsCrossed, color: "from-orange-500 to-red-600", photos: ["1625862692743-3f57873bb37c", "1710775694428-5f6e66ae6a4c", "1762922425398-00c2c6635dc5", "1562436261-d78cc04a8dd5", "1710775694310-f6ba7ba8e4df"] },
+  "Comida rápida y delivery": { icon: Sandwich, color: "from-orange-500 to-red-600", photos: ["1594212699903-ec8a3eca50f5", "1629390411759-66d56e76705c", "1593759608142-e9b18c0dbe86", "1615996001375-c7ef13294436", "1477617722074-45613a51bf6d"] },
 
   // cafeterias
-  "Cafetería": { icon: Coffee, color: "from-amber-700 to-stone-800", photos: ["1453614512568-c4024d13c247", "1469631423273-6995642a6a40", "1521017432531-fbd92d768814", "1508766917616-d22f3f1eea14"] },
-  "Pastelería": { icon: Cake, color: "from-amber-700 to-stone-800", photos: ["1773578212047-f8f2051f0ff8", "1739132124985-6c9277e268b5", "1567941723610-db0bcb4cca67"] },
-  "Panadería": { icon: Croissant, color: "from-amber-700 to-stone-800", photos: ["1568254183919-78a4f43a2877", "1711672284661-bd70e38f31b2", "1730626649586-cd12ba5f6c02"] },
-  "Tostaduría de café": { icon: Coffee, color: "from-amber-700 to-stone-800", photos: ["1607681034540-2c46cc71896d", "1511537190424-bbbab87ac5eb", "1537130508299-46ab547b4be3"] },
+  "Cafetería": { icon: Coffee, color: "from-amber-700 to-stone-800", photos: ["1453614512568-c4024d13c247", "1469631423273-6995642a6a40", "1521017432531-fbd92d768814", "1508766917616-d22f3f1eea14", "1464979681340-bdd28a61699e"] },
+  "Pastelería": { icon: Cake, color: "from-amber-700 to-stone-800", photos: ["1773578212047-f8f2051f0ff8", "1739132124985-6c9277e268b5", "1567941723610-db0bcb4cca67", "1702770443047-22a2750a84dc", "1595144780677-6d0b5abbd089"] },
+  "Panadería": { icon: Croissant, color: "from-amber-700 to-stone-800", photos: ["1568254183919-78a4f43a2877", "1711672284661-bd70e38f31b2", "1730626649586-cd12ba5f6c02", "1545890671-8e782da19ba9", "1579697096985-41fe1430e5df"] },
+  "Tostaduría de café": { icon: Coffee, color: "from-amber-700 to-stone-800", photos: ["1607681034540-2c46cc71896d", "1511537190424-bbbab87ac5eb", "1537130508299-46ab547b4be3", "1525088553748-01d6e210e00b", "1561986810-4f3ba2f46ceb"] },
 
   // tiendas
   "Supermercados": { icon: ShoppingCart, color: "from-fuchsia-600 to-purple-800", photos: ["1578916171728-46686eac8d58", "1604719312566-8912e9227c6a", "1670684684445-a4504dca0bbc"] },
   "Surf shops": { icon: Waves, color: "from-fuchsia-600 to-purple-800", photos: ["1537519646099-335112f03225", "1586996292898-71f4036c4e07", "1621433213916-fde39d28e016"] },
-  "Ferreterías": { icon: Hammer, color: "from-fuchsia-600 to-purple-800", photos: ["1585406666850-82f7532fdae3", "1692091192613-20b1c3791677", "1519520104014-df63821cb6f9", "1607733067403-a0396fa4d3d0"] },
+  "Ferreterías": { icon: Hammer, color: "from-fuchsia-600 to-purple-800", photos: ["1585406666850-82f7532fdae3", "1692091192613-20b1c3791677", "1519520104014-df63821cb6f9"] },
   "Almacenes de barrio": { icon: ShoppingBasket, color: "from-fuchsia-600 to-purple-800", photos: ["1636057915164-0cc9d6a54975", "1764955307141-056b240923a1", "1739302750685-122e3b768b5a"] },
   "Panaderías": { icon: Croissant, color: "from-fuchsia-600 to-purple-800", photos: ["1568254183919-78a4f43a2877", "1711672284661-bd70e38f31b2", "1730626649586-cd12ba5f6c02"] },
   "Tiendas de ropa": { icon: Shirt, color: "from-fuchsia-600 to-purple-800", photos: ["1637228393246-c38a4b3d2011", "1596356453261-0d265ae2520a", "1777307224150-2d8535401a53"] },
@@ -65,22 +65,22 @@ export const examples: Record<string, Example> = {
   "Mercados locales": { icon: Apple, color: "from-fuchsia-600 to-purple-800", photos: ["1552825896-8059df63a1fb", "1552825898-09a497ef3aff", "1664112743031-4f6e87f53490"] },
 
   // hoteles
-  "Hotel": { icon: BedDouble, color: "from-rose-500 to-pink-700", photos: ["1631049307264-da0ec9d70304", "1731336478850-6bce7235e320", "1630660664869-c9d3cc676880"] },
-  "Hostal": { icon: BedSingle, color: "from-rose-500 to-pink-700", photos: ["1709805619372-40de3f158e83", "1555854877-bab0e564b8d5", "1787784543094-38d1ad52db3a"] },
-  "Residencial": { icon: BedDouble, color: "from-rose-500 to-pink-700", photos: ["1712940806345-ea8ce290956e", "1634207521799-5616b235ac74", "1721739232538-41f8551f66c4"] },
-  "Casa de huéspedes": { icon: House, color: "from-rose-500 to-pink-700", photos: ["1651344055321-d7e34751c943", "1613519627731-ab4595f7f1dc", "1621262331990-19861196e3ce"] },
-  "Camping": { icon: Tent, color: "from-rose-500 to-pink-700", photos: ["1631740694409-580a251e4ab8", "1562206513-6a81cfc73936", "1729183903419-78fc249ca211"] },
-  "Glamping y domos": { icon: Tent, color: "from-rose-500 to-pink-700", photos: ["1774013710036-982f187dfe38", "1769293633424-98f906e125e4", "1783696521772-e3ba2c4ef0b5"] },
+  "Hotel": { icon: BedDouble, color: "from-rose-500 to-pink-700", photos: ["1631049307264-da0ec9d70304", "1731336478850-6bce7235e320", "1630660664869-c9d3cc676880", "1621293954908-907159247fc8", "1540304453527-62f979142a17"] },
+  "Hostal": { icon: BedSingle, color: "from-rose-500 to-pink-700", photos: ["1709805619372-40de3f158e83", "1555854877-bab0e564b8d5", "1787784543094-38d1ad52db3a", "1718711621245-9c18514277cc", "1626265774643-f1943311a86b"] },
+  "Residencial": { icon: BedDouble, color: "from-rose-500 to-pink-700", photos: ["1712940806345-ea8ce290956e", "1634207521799-5616b235ac74", "1721739232538-41f8551f66c4", "1779078652926-2e390756bbb2", "1628746234641-28eb583a51b4"] },
+  "Casa de huéspedes": { icon: House, color: "from-rose-500 to-pink-700", photos: ["1651344055321-d7e34751c943", "1613519627731-ab4595f7f1dc", "1621262331990-19861196e3ce", "1778603485048-40732ec80dfe", "1757023374842-b25decc08e54"] },
+  "Camping": { icon: Tent, color: "from-rose-500 to-pink-700", photos: ["1631740694409-580a251e4ab8", "1562206513-6a81cfc73936", "1729183903419-78fc249ca211", "1684158870630-3c305cdd210b", "1782190508965-60d435f31985"] },
+  "Glamping y domos": { icon: Tent, color: "from-rose-500 to-pink-700", photos: ["1774013710036-982f187dfe38", "1769293633424-98f906e125e4", "1783696521772-e3ba2c4ef0b5", "1777768785762-9a6ad40618ae", "1717308086506-4cbc0f4624ed"] },
 
   // cabanas
-  "Cabañas familiares": { icon: House, color: "from-green-600 to-emerald-800", photos: ["1633830902223-727413dfad8f", "1631282715347-766ce1849088", "1703782997454-8eb0d4d94e9c"] },
-  "Cabañas frente al mar": { icon: Waves, color: "from-green-600 to-emerald-800", photos: ["1617715453642-648ecb782d0f", "1610532693607-61c8d3b8fded", "1616053445934-32ddcfda2dd6"] },
-  "Cabañas con tinaja": { icon: Bath, color: "from-green-600 to-emerald-800", photos: ["1798732875937-e4a626202ba6", "1792942375784-7f76fee3e50d", "1798732876019-27a6c116671c"] },
-  "Cabañas para parejas": { icon: Heart, color: "from-green-600 to-emerald-800", photos: ["1773423389979-b28b469967f8", "1680703008401-c5daa1789316", "1773423391716-04e278b07b1b"] },
-  "Cabañas pet friendly": { icon: PawPrint, color: "from-green-600 to-emerald-800", photos: ["1619999882198-6e88694f1e3a", "1777891687369-55324d81f458", "1619999311576-76fc4e1089c6"] },
-  "Cabañas para grupos": { icon: Users, color: "from-green-600 to-emerald-800", photos: ["1782226796423-8d72656a332c", "1779587990373-638d65ee4a85", "1798664891563-7780e6f9d674"] },
-  "Cabañas con vista": { icon: Mountain, color: "from-green-600 to-emerald-800", photos: ["1780607766505-7ca61ec61f01", "1786821964411-d4d0c5257345", "1798664891668-23d5a95317ab"] },
-  "Cabañas económicas": { icon: Wallet, color: "from-green-600 to-emerald-800", photos: ["1563076430-e532c761e99b", "1537197518227-a36efeafd477", "1586711696425-561bb5fd9f81"] },
+  "Cabañas familiares": { icon: House, color: "from-green-600 to-emerald-800", photos: ["1633830902223-727413dfad8f", "1631282715347-766ce1849088", "1703782997454-8eb0d4d94e9c", "1449158743715-0a90ebb6d2d8", "1601918774946-25832a4be0d6"] },
+  "Cabañas frente al mar": { icon: Waves, color: "from-green-600 to-emerald-800", photos: ["1617715453642-648ecb782d0f", "1610532693607-61c8d3b8fded", "1616053445934-32ddcfda2dd6", "1707059080876-09cf4871ec2f", "1656476702228-d04141360a26"] },
+  "Cabañas con tinaja": { icon: Bath, color: "from-green-600 to-emerald-800", photos: ["1798732875937-e4a626202ba6", "1792942375784-7f76fee3e50d", "1798732876019-27a6c116671c", "1797675595578-912fa0869234", "1798732796184-25b40a264c00"] },
+  "Cabañas para parejas": { icon: Heart, color: "from-green-600 to-emerald-800", photos: ["1773423389979-b28b469967f8", "1680703008401-c5daa1789316", "1773423391716-04e278b07b1b", "1680703103847-0404fe0d0a6e", "1680703261560-11c234762abe"] },
+  "Cabañas pet friendly": { icon: PawPrint, color: "from-green-600 to-emerald-800", photos: ["1619999882198-6e88694f1e3a", "1777891687369-55324d81f458", "1619999311576-76fc4e1089c6", "1668454426275-e980aa7de8ac", "1504968430878-8b4dc34be661"] },
+  "Cabañas para grupos": { icon: Users, color: "from-green-600 to-emerald-800", photos: ["1782226796423-8d72656a332c", "1779587990373-638d65ee4a85", "1798664891563-7780e6f9d674", "1761319914911-71b059a655d8", "1792379864204-fffc1221d736"] },
+  "Cabañas con vista": { icon: Mountain, color: "from-green-600 to-emerald-800", photos: ["1780607766505-7ca61ec61f01", "1786821964411-d4d0c5257345", "1798664891668-23d5a95317ab", "1523191339508-68905a77d5e7", "1632518741173-9c2d8e962704"] },
+  "Cabañas económicas": { icon: Wallet, color: "from-green-600 to-emerald-800", photos: ["1563076430-e532c761e99b", "1537197518227-a36efeafd477", "1586711696425-561bb5fd9f81", "1607582544644-f1da2a004994", "1610486870542-70d0062d150f"] },
 
   // arriendo-ano
   "Casas por año": { icon: House, color: "from-cyan-600 to-blue-800", photos: ["1777613074057-7ffc98c22961", "1787672358082-6d448df4f0a9", "1777118997177-94c0c60cb2af"] },
@@ -179,7 +179,7 @@ export const examples: Record<string, Example> = {
   "Profesores particulares": { icon: BookOpen, color: "from-slate-600 to-slate-800", photos: ["1758685733985-695e588224d5", "1758525861586-1c8c8e424dc8", "1758525861699-bde56139611f"] },
   "Mudanzas y fletes": { icon: Package, color: "from-slate-600 to-slate-800", photos: ["1714647211902-bb711d643a17", "1624137308703-e1da1ca881df", "1600725935160-f67ee4f6084a"] },
   "Bodegaje y self-storage": { icon: Warehouse, color: "from-slate-600 to-slate-800", photos: ["1694601618351-dbbbb2b8934f", "1770720086655-22f3d1205dc2", "1649313444539-a8900c5cdc54"] },
-  "Fumigación y control de plagas": { icon: Bug, color: "from-slate-600 to-slate-800", photos: ["1670989292166-8b20b9530438", "1747659629851-a92bd71149f6"] },
+  "Fumigación y control de plagas": { icon: Bug, color: "from-slate-600 to-slate-800", photos: ["1670989292166-8b20b9530438", "1747659629851-a92bd71149f6", "1628267138997-2bd92e89aaf7"] },
   "Limpieza de hogar y oficina": { icon: SprayCan, color: "from-slate-600 to-slate-800", photos: ["1781637590564-01c65dbf2039", "1581578731548-c64695cc6952", "1627905646269-7f034dcc5738"] },
   "Lavado de alfombras y tapices": { icon: Sparkles, color: "from-slate-600 to-slate-800", photos: ["1758523670739-0d26a3ee976d", "1758273238840-1be755d0f064", "1781637590564-01c65dbf2039"] },
   "Servicio técnico computadores": { icon: Laptop, color: "from-slate-600 to-slate-800", photos: ["1788025487883-c59e1f8edcaa", "1591238372338-22d30c883a86", "1785947058973-43d5e9c64ef7"] },
