@@ -1,4 +1,13 @@
 export const english: Record<string, string> = {
+  "Terminal de Buses Curanipe": "Curanipe Bus Terminal",
+  "Llegada y salida de los buses en Curanipe. Llama antes para confirmar el horario.": "Bus arrivals and departures in Curanipe. Call ahead to confirm the schedule.",
+  "Terminal de Buses Pichilemu": "Pichilemu Bus Terminal",
+  "Llegada y salida de los buses en Pichilemu.": "Bus arrivals and departures in Pichilemu.",
+  "Aeropuerto Arturo Merino Benítez, en Pudahuel. En su página puedes ver los vuelos, el transporte y los estacionamientos.": "Arturo Merino Benítez Airport, in Pudahuel. Its website shows flights, transportation and parking.",
+  "Atención por teléfono todos los días, las 24 horas": "Phone service every day, 24 hours",
+  "Aerolíneas": "Airlines",
+  "Dentro de Chile vuelan LATAM, SKY, JetSMART y DAP. Aquí puedes ver la lista completa del Aeropuerto de Santiago, también con las internacionales.": "LATAM, SKY, JetSMART and DAP fly within Chile. Here you can see Santiago Airport's full list, including international airlines.",
+  "Ver aerolíneas": "View airlines",
   "Lun a Vie · 08:30 a 13:30": "Mon to Fri · 08:30 to 13:30",
   "En Cobquecura no hay oficina. La que corresponde queda en Quirihue, a 35 km, unos 40 minutos en auto.": "There is no office in Cobquecura. The one that serves it is in Quirihue, 35 km away, about 40 minutes by car.",
   "En Cobquecura no hay oficina. La que corresponde queda en Chillán, a 103 km, unos 1 hora 55 minutos en auto.": "There is no office in Cobquecura. The one that serves it is in Chillán, 103 km away, about 1 hour 55 minutes by car.",

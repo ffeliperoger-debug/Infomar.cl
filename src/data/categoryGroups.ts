@@ -3,6 +3,7 @@ import {
   GraduationCap, Handshake, HardHat, Home, Landmark, MapPinned, ShieldCheck, Stethoscope, Store, Trees,
   UtensilsCrossed, Warehouse, Waves, type LucideIcon,
 } from "lucide-react";
+import { busesByLocation } from "./buses";
 import { categories, type Category, type CategoryItem, type CategoryKey } from "./categories";
 import type { LocationData } from "./locations";
 import { getPublicPlace } from "./publicPlaces";
@@ -151,6 +152,8 @@ export const categoryGroups: CategoryGroup[] = [
 
 /** Marca los servicios que todavía no tienen datos reales, para no mostrar información inventada. */
 function withStatus(item: CategoryItem, group: CategoryGroup, location: LocationData): CategoryItem {
+  // Sin horarios cargados para la localidad, no se abre la herramienta de buses.
+  if (item.action === "bus-schedule" && !busesByLocation[location.key]?.length) return { ...item, status: "soon" };
   const publicPlace = getPublicPlace(item.name, location.key);
   if (publicPlace?.nearest) return { ...item, meta: "El más cercano" };
   const hasRealData = item.business || item.url || item.action || item.meta || item.name === "Municipalidad" || publicPlace;

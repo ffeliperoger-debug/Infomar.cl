@@ -170,7 +170,7 @@ export function PlaceModal({ place, onClose }: Props) {
               </div>
           )}
 
-          {(phoneHref || waHref || social.length > 0) && (
+          {((!isExample && place.mapsQuery) || phoneHref || waHref || social.length > 0) && (
             <div>
               <h3 className="font-display font-bold text-xs uppercase tracking-wider text-muted-foreground mb-3 text-center">
                 {t("modal.contact")}
