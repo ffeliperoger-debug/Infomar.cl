@@ -35,7 +35,10 @@ export interface CategoryGroup {
 const named = (...names: string[]) => (name: string) => names.includes(name);
 const except = (...names: string[]) => (name: string) => !names.includes(name);
 
-const hospitalNames = ["Hospital", "SAPU · Urgencia", "CESFAM", "Posta de Buchupureo", "Posta de Colmuyao"];
+const hospitalNames = [
+  "Hospital", "SAPU · Urgencia", "CESFAM", "CECOSF Pelluhue", "Posta de Buchupureo", "Posta de Colmuyao",
+  "Posta de Chovellén", "Posta de Maitencillo", "Posta de Horcón",
+];
 
 const constructionNames = [
   "Empresas constructoras", "Arquitectos", "Ingenieros civiles", "Topógrafos",
