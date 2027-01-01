@@ -1,4 +1,4 @@
-import { Phone, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useI18n } from "@/store/i18n";
 
 export function ContactSection() {
@@ -49,6 +49,17 @@ export function ContactSection() {
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 WhatsApp
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <span className="grid place-items-center w-10 h-10 rounded-xl bg-card border border-border text-primary">
+                <Mail className="w-4 h-4" />
+              </span>
+              <a
+                href="mailto:infomar.chile@gmail.com"
+                className="inline-flex min-h-10 items-center text-base font-semibold text-primary underline underline-offset-4"
+              >
+                infomar.chile@gmail.com
               </a>
             </li>
             <li className="flex items-center gap-3">
