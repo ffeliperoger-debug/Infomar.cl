@@ -4,6 +4,7 @@ import {
   UtensilsCrossed, Warehouse, Waves, type LucideIcon,
 } from "lucide-react";
 import { busesByLocation } from "./buses";
+import { getBusinesses } from "./businesses";
 import { categories, type Category, type CategoryItem, type CategoryKey } from "./categories";
 import type { LocationData } from "./locations";
 import { getPublicPlace } from "./publicPlaces";
@@ -156,7 +157,9 @@ function withStatus(item: CategoryItem, group: CategoryGroup, location: Location
   if (item.action === "bus-schedule" && !busesByLocation[location.key]?.length) return { ...item, status: "soon" };
   const publicPlace = getPublicPlace(item.name, location.key);
   if (publicPlace?.nearest) return { ...item, meta: "El más cercano" };
-  const hasRealData = item.business || item.url || item.action || item.meta || item.name === "Municipalidad" || publicPlace;
+  const businesses = publicPlace ? [] : getBusinesses(item.name, location.key);
+  if (businesses.length) return { ...item, businesses };
+  const hasRealData = item.url || item.action || item.meta || item.name === "Municipalidad" || publicPlace;
   if (hasRealData) return item;
   return { ...item, status: group.publicInfo || publicNames.includes(item.name) ? "soon" : "available" };
 }

@@ -5,6 +5,7 @@ import {
   Stethoscope, Banknote, Church, Trees, Home, CalendarClock, type LucideIcon,
 } from "lucide-react";
 
+import type { Business } from "./businesses";
 import type { LocationKey } from "./locations";
 
 export type CategoryKey =
@@ -31,7 +32,8 @@ export interface CategoryItem {
   note?: string;
   /** Sin datos reales todavía: espacio libre para un negocio, o información pública por completar. */
   status?: "available" | "soon";
-  business?: BusinessData;
+  /** Negocios publicados en este rubro para la localidad. */
+  businesses?: Business[];
   url?: string;
   urlEn?: string;
   /** Si se indica, solo aparece en estas localidades. */

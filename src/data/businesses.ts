@@ -1,0 +1,29 @@
+import type { LocationKey } from "./locations";
+
+/** Negocio publicado en la guía. Solo lleva los datos que el negocio confirmó. */
+export interface Business {
+  name: string;
+  /** Rubro tal como aparece en la lista: Supermercados, Ferreterías, Hotel… */
+  service: string;
+  location: LocationKey;
+  description?: string;
+  logo?: string;
+  photos: string[];
+  phone?: string;
+  address?: string;
+  hours?: string;
+  whatsapp?: string;
+  facebook?: string;
+  instagram?: string;
+  website?: string;
+}
+
+/** Negocios publicados, con pago al día y autorización para mostrar sus datos. */
+export const businesses: Business[] = [];
+
+/** Negocios de un rubro en la localidad, por orden alfabético para no destacar a ninguno. */
+export function getBusinesses(service: string, location: LocationKey): Business[] {
+  return businesses
+    .filter((business) => business.service === service && business.location === location)
+    .sort((a, b) => a.name.localeCompare(b.name, "es", { numeric: true }));
+}

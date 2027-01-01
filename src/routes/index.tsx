@@ -6,6 +6,7 @@ import { HeroCarousel } from "@/components/HeroCarousel";
 import { SearchBar } from "@/components/SearchBar";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { AdvertisingWhatsApp } from "@/components/AdvertisingWhatsApp";
+import { BusinessListModal } from "@/components/BusinessListModal";
 import { PlaceModal } from "@/components/PlaceModal";
 import { plans } from "@/components/PlanPicker";
 import { whatsAppLink } from "@/lib/business";
@@ -19,6 +20,7 @@ import { QuienesSomosSection } from "@/components/QuienesSomosSection";
 import { ContactSection } from "@/components/ContactSection";
 import { LocationProvider, useLocation } from "@/store/location";
 import { I18nProvider } from "@/store/i18n";
+import type { Business } from "@/data/businesses";
 import { places, type Place } from "@/data/places";
 import { getPublicPlace } from "@/data/publicPlaces";
 import type { Category, CategoryItem } from "@/data/categories";
@@ -73,6 +75,21 @@ const fallbackImages = [
   stock("1470770841072-f978cf4d019e", 10),
 ];
 
+function buildPlaceFromBusiness(business: Business, location: LocationData): Place {
+  const { name, service, photos, description, hours, address, ...contact } = business;
+  return {
+    ...contact,
+    id: `negocio-${slugify(name)}`,
+    name,
+    category: service,
+    images: photos,
+    description: description ?? "",
+    hours: hours ?? "",
+    address: address ?? "",
+    mapsQuery: address ? encodeURIComponent(`${address}, ${location.label}`) : "",
+  };
+}
+
 function buildPlaceFromItem(
   item: CategoryItem,
   category: Category,
@@ -80,15 +97,6 @@ function buildPlaceFromItem(
 ): Place {
   const id = slugify(item.name);
   const locationLabel = location.label;
-
-  if (item.business) {
-    const { type, logo, photos, phone, address, hours } = item.business;
-    return {
-      id, name: item.name, category: type, logo, images: photos, description: "",
-      hours: hours ?? "", address: address ?? "", phone,
-      mapsQuery: encodeURIComponent(`${item.name} ${address ?? locationLabel}`),
-    };
-  }
 
   if (item.status === "available") {
     return {
@@ -220,6 +228,7 @@ function Index() {
 
 function IndexInner() {
   const [place, setPlace] = useState<Place | null>(null);
+  const [listing, setListing] = useState<{ service: string; businesses: Business[] } | null>(null);
   const [uvOpen, setUvOpen] = useState(false);
   const [moonOpen, setMoonOpen] = useState(false);
   const [tideOpen, setTideOpen] = useState(false);
@@ -247,6 +256,17 @@ function IndexInner() {
       return;
     }
 
+    // Con un solo negocio se abre su ficha; con varios, primero la lista.
+    if (item.businesses?.length === 1) {
+      setPlace(buildPlaceFromBusiness(item.businesses[0], location));
+      return;
+    }
+
+    if (item.businesses) {
+      setListing({ service: item.name, businesses: item.businesses });
+      return;
+    }
+
     setPlace(buildPlaceFromItem(item, category, location));
   };
 
@@ -263,6 +283,17 @@ function IndexInner() {
       </main>
       <Footer />
       <AdvertisingWhatsApp />
+      {/* Al cerrar la ficha de un negocio se vuelve a la lista. */}
+      {listing && (
+        <BusinessListModal
+          service={listing.service}
+          place={location.label}
+          businesses={listing.businesses}
+          open={!place}
+          onSelect={(business) => setPlace(buildPlaceFromBusiness(business, location))}
+          onClose={() => setListing(null)}
+        />
+      )}
       <PlaceModal place={place} onClose={() => setPlace(null)} />
       <MoonPhaseModal open={moonOpen} location={location} onClose={() => setMoonOpen(false)} />
       <TideOptionsModal open={tideOpen} location={location} onClose={() => setTideOpen(false)} onOpenUV={() => setUvOpen(true)} />

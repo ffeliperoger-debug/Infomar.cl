@@ -70,7 +70,7 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
       );
     }
 
-    if (it.status === "available" || it.business) {
+    if (it.status === "available" || it.businesses) {
       return (
         <li key={id}>
           <button
@@ -83,12 +83,12 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
             }}
             className={`${rowClass} ${linkClass}`}
           >
-            <span className="min-w-0">
-              {name}
-              {it.business && <span className="block text-sm text-muted-foreground">{tx(it.business.type)}</span>}
-            </span>
+            <span className="min-w-0">{name}</span>
             <span className="flex shrink-0 items-center gap-2">
-              {!it.business && !jobs && <span className="rounded-md bg-primary/10 px-2 py-0.5 text-sm font-bold text-primary">{tx("Ejemplo")}</span>}
+              {it.businesses && (
+                <span className="rounded-md bg-primary/10 px-2.5 py-0.5 text-base font-bold text-primary tabular-nums">{it.businesses.length}</span>
+              )}
+              {!it.businesses && !jobs && <span className="rounded-md bg-primary/10 px-2 py-0.5 text-sm font-bold text-primary">{tx("Ejemplo")}</span>}
               <ChevronRight className="size-5 text-primary" aria-hidden="true" />
             </span>
           </button>
