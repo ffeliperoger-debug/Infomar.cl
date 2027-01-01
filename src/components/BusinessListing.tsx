@@ -16,6 +16,21 @@ const examplePhotos = [
   { es: "El entorno", en: "The surroundings", color: "from-sky-700 to-indigo-900" },
 ];
 
+/** Fotos de muestra para los espacios que todavía no tienen negocio. */
+export const exampleSlides = (l: (es: string, en: string) => string) => examplePhotos.map((photo) => {
+  const label = l(photo.es, photo.en);
+  return {
+    label,
+    content: (
+      <div className={`flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br ${photo.color} text-white`}>
+        <Camera className="size-9" aria-hidden="true" />
+        <span className="text-3xl font-extrabold uppercase tracking-wide">{l("Ejemplo", "Example")}</span>
+        <span className="text-lg font-bold">{label}</span>
+      </div>
+    ),
+  };
+});
+
 export function PhotoGallery({ slides }: { slides: { label: string; content: ReactNode }[] }) {
   const { lang } = useI18n();
   const l = (es: string, en: string) => (lang === "EN" ? en : es);
@@ -109,19 +124,7 @@ export function BusinessListing({ type, place, business, name, contactHref }: Pr
         const label = `${title}, ${l("foto", "photo")} ${idx + 1}`;
         return { label, content: <img src={src} alt={label} className="h-full w-full object-cover" /> };
       })
-    : examplePhotos.map((photo) => {
-        const label = l(photo.es, photo.en);
-        return {
-          label,
-          content: (
-            <div className={`flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br ${photo.color} text-white`}>
-              <Camera className="size-9" aria-hidden="true" />
-              <span className="text-3xl font-extrabold uppercase tracking-wide">{l("Ejemplo", "Example")}</span>
-              <span className="text-lg font-bold">{label}</span>
-            </div>
-          ),
-        };
-      });
+    : exampleSlides(l);
   const details = [
     { icon: Phone, label: l("Teléfono", "Phone"), text: business?.phone, example: l("Aquí va el teléfono", "The phone number goes here") },
     { icon: MapPin, label: l("Dirección", "Address"), text: business?.address, example: l("Aquí va la dirección", "The address goes here") },

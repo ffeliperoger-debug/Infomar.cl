@@ -14,6 +14,8 @@ export interface Place {
   instagram?: string;
   whatsapp?: string;
   mapsQuery: string;
+  /** Espacio libre: la ficha se muestra como ejemplo, con este enlace para publicar. */
+  exampleHref?: string;
 }
 
 const stock = (q: string, i = 1) =>

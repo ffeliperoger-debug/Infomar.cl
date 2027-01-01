@@ -6,6 +6,8 @@ import { HeroCarousel } from "@/components/HeroCarousel";
 import { SearchBar } from "@/components/SearchBar";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { PlaceModal } from "@/components/PlaceModal";
+import { plans } from "@/components/PlanPicker";
+import { whatsAppLink } from "@/lib/business";
 import { UVIndexModal } from "@/components/UVIndexModal";
 import { MoonPhaseModal } from "@/components/MoonPhaseModal";
 import { TideOptionsModal } from "@/components/TideOptionsModal";
@@ -76,6 +78,32 @@ function buildPlaceFromItem(
 ): Place {
   const id = slugify(item.name);
   const locationLabel = location.label;
+
+  if (item.business) {
+    const { type, logo, photos, phone, address, hours } = item.business;
+    return {
+      id, name: item.name, category: type, logo, images: photos, description: "",
+      hours: hours ?? "", address: address ?? "", phone,
+      mapsQuery: encodeURIComponent(`${item.name} ${address ?? locationLabel}`),
+    };
+  }
+
+  if (item.status === "available") {
+    return {
+      id: `ejemplo-${id}`, name: "Nombre del negocio", category: item.name, images: [],
+      description: "Aquí va lo que ofrece el negocio.", hours: "Aquí va el horario", address: "", mapsQuery: "",
+      exampleHref: whatsAppLink([
+        "Hola, quiero publicar mi negocio en Infomar.",
+        "",
+        `Categoría: ${category.title}`,
+        `Servicio: ${item.name}`,
+        `Localidad: ${locationLabel}`,
+        `Precio: ${plans[0].price.es}`,
+        "",
+        "Mi negocio es: ",
+      ]),
+    };
+  }
 
   if (id === "municipalidad") {
     const municipalities: Record<LocationData["key"], Omit<Place, "category">> = {

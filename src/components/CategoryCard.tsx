@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, ChevronUp, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, ChevronUp, Phone } from "lucide-react";
 import type { Category, CategoryItem } from "@/data/categories";
 import type { CategoryGroup } from "@/data/categoryGroups";
 import { useI18n } from "@/store/i18n";
 import { useLocation } from "@/store/location";
-import { BusinessListing } from "./BusinessListing";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { JobPost } from "./JobPost";
-import { plans } from "./PlanPicker";
-import { whatsAppLink } from "@/lib/business";
 import { DailyWeatherSummary } from "./DailyWeatherSummary";
 import { trackEvent } from "@/lib/analytics";
 
@@ -42,7 +40,7 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
   const { lang, tx } = useI18n();
   const { location } = useLocation();
   const [expanded, setExpanded] = useState(false);
-  const [openItem, setOpenItem] = useState<string | null>(null);
+  const [openJob, setOpenJob] = useState<string | null>(null);
 
   const visibleLimit = category.key === "seguridad" ? category.items.length : showTitle ? MAX_VISIBLE_GROUPED : MAX_VISIBLE;
   const hasMore = category.items.length > visibleLimit;
@@ -73,15 +71,15 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
     }
 
     if (it.status === "available" || it.business) {
-      const open = openItem === id;
       return (
         <li key={id}>
           <button
             type="button"
-            aria-expanded={open}
+            data-service
             onClick={() => {
-              if (!open) track(it, "open_item");
-              setOpenItem(open ? null : id);
+              track(it, "open_item");
+              if (jobs) setOpenJob(it.name);
+              else onItemOpen?.(it, category);
             }}
             className={`${rowClass} ${linkClass}`}
           >
@@ -91,28 +89,9 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
             </span>
             <span className="flex shrink-0 items-center gap-2">
               {!it.business && !jobs && <span className="rounded-md bg-primary/10 px-2 py-0.5 text-sm font-bold text-primary">{tx("Ejemplo")}</span>}
-              {open ? <ChevronUp className="size-5 text-primary" aria-hidden="true" /> : <ChevronDown className="size-5 text-primary" aria-hidden="true" />}
+              <ChevronRight className="size-5 text-primary" aria-hidden="true" />
             </span>
           </button>
-          {open && jobs && <JobPost area={it.name} place={location.label} />}
-          {open && !jobs && (
-            <BusinessListing
-              type={it.business ? tx(it.business.type) : name}
-              place={location.label}
-              business={it.business}
-              name={it.business && it.name}
-              contactHref={whatsAppLink([
-                "Hola, quiero publicar mi negocio en Infomar.",
-                "",
-                `Categoría: ${category.title}`,
-                `Servicio: ${it.name}`,
-                `Localidad: ${location.label}`,
-                `Precio: ${plans[0].price.es}`,
-                "",
-                "Mi negocio es: ",
-              ])}
-            />
-          )}
         </li>
       );
     }
@@ -188,6 +167,15 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
       )}
 
       <ul>{listItems.map(renderItem)}</ul>
+
+      {jobs && (
+        <Dialog open={!!openJob} onOpenChange={(open) => !open && setOpenJob(null)}>
+          <DialogContent aria-describedby={undefined} className="max-h-[86dvh] w-[calc(100%-1.5rem)] max-w-xl overflow-y-auto rounded-3xl border-0">
+            <DialogTitle className="pr-8 font-display text-lg font-extrabold">{openJob && tx(openJob)}</DialogTitle>
+            {openJob && <JobPost area={openJob} place={location.label} />}
+          </DialogContent>
+        </Dialog>
+      )}
 
       {hasMore && (
         <button

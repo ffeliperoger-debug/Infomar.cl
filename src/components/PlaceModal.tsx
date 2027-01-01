@@ -1,6 +1,6 @@
 import { trackEvent } from "@/lib/analytics";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import { PhotoGallery } from "@/components/BusinessListing";
+import { PhotoGallery, exampleSlides } from "@/components/BusinessListing";
 import type { Place } from "@/data/places";
 import { useI18n } from "@/store/i18n";
 import {
@@ -16,6 +16,15 @@ export function PlaceModal({ place, onClose }: Props) {
   const { t, tx, lang } = useI18n();
 
   if (!place) return null;
+
+  const l = (es: string, en: string) => (lang === "EN" ? en : es);
+  const isExample = !!place.exampleHref;
+  const slides = isExample
+    ? exampleSlides(l)
+    : place.images.map((src, i) => {
+        const label = `${tx(place.name)}, ${l("foto", "photo")} ${i + 1}`;
+        return { label, content: <img src={src} alt={label} className="h-full w-full object-cover" /> };
+      });
 
   const phoneHref = place.phone ? `tel:${place.phone.replace(/\s/g, "")}` : null;
   const waNumber = place.whatsapp ?? place.phone?.replace(/\D/g, "");
@@ -39,6 +48,12 @@ export function PlaceModal({ place, onClose }: Props) {
         </button>
 
         <div className="min-h-0 flex-1 overflow-y-auto bg-card px-6 pb-6 pt-4 md:px-8 md:pb-8 space-y-5">
+          {isExample && (
+            <div className="-mx-6 -mt-4 bg-primary py-3 pl-6 pr-16 text-base text-primary-foreground md:-mx-8 md:pl-8">
+              <p className="text-lg font-extrabold">{l("Ejemplo", "Example")}</p>
+              <p className="font-semibold">{l("Espacio disponible, publica con nosotros", "Space available, advertise with us")}</p>
+            </div>
+          )}
           <div className="space-y-2">
             <div className="flex items-center gap-3 pr-12">
               <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white">
@@ -56,29 +71,28 @@ export function PlaceModal({ place, onClose }: Props) {
             <h2 className="font-display text-lg md:text-2xl font-extrabold leading-tight text-foreground">{tx(place.name)}</h2>
           </div>
 
-          {place.images.length > 0 && (
+          {slides.length > 0 && (
             <div className="-mx-6 md:-mx-8">
               <PhotoGallery
                 key={place.id}
-                slides={place.images.map((src, i) => {
-                  const label = `${tx(place.name)}, ${lang === "EN" ? "photo" : "foto"} ${i + 1}`;
-                  return { label, content: <img src={src} alt={label} className="h-full w-full object-cover" /> };
-                })}
+                slides={slides}
               />
             </div>
           )}
 
-          <p className="text-sm md:text-base text-foreground/85 leading-relaxed">
-            {tx(place.description)}
-          </p>
+          {place.description && (
+            <p className="text-sm md:text-base text-foreground/85 leading-relaxed">
+              {tx(place.description)}
+            </p>
+          )}
 
-          <div className="flex items-start gap-3 p-4 rounded-xl bg-muted/50 border border-border">
+          {place.hours && <div className="flex items-start gap-3 p-4 rounded-xl bg-muted/50 border border-border">
             <Clock className="w-5 h-5 text-primary mt-0.5 shrink-0" />
             <div>
               <h4 className="font-display font-bold text-sm text-foreground">{tx("Horario de atención")}</h4>
               <p className="text-sm text-foreground/80 mt-0.5">{tx(place.hours)}</p>
             </div>
-          </div>
+          </div>}
 
           {(place.phone || place.email) && (
             <div className="grid sm:grid-cols-2 gap-3 text-sm">
@@ -93,6 +107,18 @@ export function PlaceModal({ place, onClose }: Props) {
                 </div>
               )}
             </div>
+          )}
+
+          {isExample && (
+            <>
+              <div className="space-y-3 text-sm text-foreground/80">
+                <p className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary" /> {l("Aquí va el teléfono", "The phone number goes here")}</p>
+                <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" /> {l("Aquí va la dirección", "The address goes here")}</p>
+              </div>
+              <a href={place.exampleHref} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-ocean-deep px-4 text-center text-base font-bold text-primary-foreground shadow-soft">
+                {l("¿Tienes un negocio así? Cuéntanos", "Have a business like this? Tell us")}
+              </a>
+            </>
           )}
 
           {(phoneHref || waHref || social.length > 0) && (
