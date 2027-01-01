@@ -1,6 +1,7 @@
 import { trackEvent } from "@/lib/analytics";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { PhotoGallery, exampleSlides } from "@/components/BusinessListing";
+import { examplePhotoUrl, examples } from "@/data/examples";
 import type { Place } from "@/data/places";
 import { useI18n } from "@/store/i18n";
 import {
@@ -19,7 +20,24 @@ export function PlaceModal({ place, onClose }: Props) {
 
   const l = (es: string, en: string) => (lang === "EN" ? en : es);
   const isExample = !!place.exampleHref;
-  const slides = isExample
+  const example = isExample ? examples[place.category] : undefined;
+  const ExampleIcon = example?.icon;
+  const slides = example
+    ? example.photos.map((id, i) => {
+        const label = `${l("Ejemplo", "Example")}, ${tx(place.category)}, ${l("foto", "photo")} ${i + 1}`;
+        return {
+          label,
+          content: (
+            <div className="relative h-full">
+              <img src={examplePhotoUrl(id)} alt={label} className="h-full w-full object-cover" />
+              <span aria-hidden="true" className="absolute inset-0 grid place-items-center text-5xl font-extrabold uppercase tracking-widest text-white/60 [text-shadow:0_1px_6px_rgb(0_0_0/0.45)] sm:text-6xl">
+                {l("Ejemplo", "Example")}
+              </span>
+            </div>
+          ),
+        };
+      })
+    : isExample
     ? exampleSlides(l)
     : place.images.map((src, i) => {
         const label = `${tx(place.name)}, ${l("foto", "photo")} ${i + 1}`;
@@ -48,16 +66,14 @@ export function PlaceModal({ place, onClose }: Props) {
         </button>
 
         <div className="min-h-0 flex-1 overflow-y-auto bg-card px-6 pb-6 pt-4 md:px-8 md:pb-8 space-y-5">
-          {isExample && (
-            <div className="-mx-6 -mt-4 bg-primary py-3 pl-6 pr-16 text-base text-primary-foreground md:-mx-8 md:pl-8">
-              <p className="text-lg font-extrabold">{l("Ejemplo", "Example")}</p>
-              <p className="font-semibold">{l("Espacio disponible, publica con nosotros", "Space available, advertise with us")}</p>
-            </div>
-          )}
           <div className="space-y-2">
             <div className="flex items-center gap-3 pr-12">
               <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white">
-                {place.logo ? (
+                {example && ExampleIcon ? (
+                  <div className={`grid size-full place-items-center bg-gradient-to-br ${example.color} text-white`}>
+                    <ExampleIcon className="size-9" aria-hidden="true" />
+                  </div>
+                ) : place.logo ? (
                   <img src={place.logo} alt={place.name} className="h-full w-full object-contain p-1" />
                 ) : (
                   <div className="flex flex-col items-center text-muted-foreground">
@@ -110,15 +126,10 @@ export function PlaceModal({ place, onClose }: Props) {
           )}
 
           {isExample && (
-            <>
-              <div className="space-y-3 text-sm text-foreground/80">
+              <div className="space-y-3 pb-24 text-sm text-foreground/80">
                 <p className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary" /> {l("Aquí va el teléfono", "The phone number goes here")}</p>
                 <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" /> {l("Aquí va la dirección", "The address goes here")}</p>
               </div>
-              <a href={place.exampleHref} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-ocean-deep px-4 text-center text-base font-bold text-primary-foreground shadow-soft">
-                {l("¿Tienes un negocio así? Cuéntanos", "Have a business like this? Tell us")}
-              </a>
-            </>
           )}
 
           {(phoneHref || waHref || social.length > 0) && (
@@ -186,6 +197,21 @@ export function PlaceModal({ place, onClose }: Props) {
             </div>
           )}
         </div>
+        {isExample && (
+          <a
+            href={place.exampleHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("advertising_click", { action_type: "contact" })}
+            className="absolute inset-x-4 bottom-4 z-20 flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-green-700 px-3 py-2 font-bold text-white shadow-lg transition-colors hover:bg-green-800"
+          >
+            <MessageCircle className="size-7 shrink-0" aria-hidden="true" />
+            <span className="leading-tight">
+              <span className="block whitespace-nowrap text-base">{l("Ejemplo: espacio disponible", "Example: space available")}</span>
+              <span className="block text-lg font-extrabold">{l("Publica aquí", "Advertise here")}</span>
+            </span>
+          </a>
+        )}
       </DialogContent>
     </Dialog>
   );

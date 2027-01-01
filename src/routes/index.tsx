@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { SearchBar } from "@/components/SearchBar";
 import { CategoryGrid } from "@/components/CategoryGrid";
+import { AdvertisingWhatsApp } from "@/components/AdvertisingWhatsApp";
 import { PlaceModal } from "@/components/PlaceModal";
 import { plans } from "@/components/PlanPicker";
 import { whatsAppLink } from "@/lib/business";
@@ -273,6 +274,7 @@ function IndexInner() {
         <ContactSection />
       </main>
       <Footer />
+      <AdvertisingWhatsApp />
       <PlaceModal place={place} onClose={() => setPlace(null)} />
       <MoonPhaseModal open={moonOpen} location={location} onClose={() => setMoonOpen(false)} />
       <TideOptionsModal open={tideOpen} location={location} onClose={() => setTideOpen(false)} onOpenUV={() => setUvOpen(true)} />
