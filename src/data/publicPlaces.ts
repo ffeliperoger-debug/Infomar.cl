@@ -1,8 +1,9 @@
 import { Ambulance, Banknote, HandCoins, HeartPulse, Hospital, Landmark, Pill, Plane, Stethoscope, TrainFront, type LucideIcon } from "lucide-react";
+import { directoryPlaces } from "./directoryPlaces";
 import type { LocationKey } from "./locations";
 import type { Place } from "./places";
 
-interface PublicPlace extends Omit<Place, "category" | "images"> {
+export interface PublicPlace extends Omit<Place, "category" | "images"> {
   icon: LucideIcon;
   color: string;
   images?: string[];
@@ -45,6 +46,7 @@ const atms = (location: LocationKey, description: string, spots: PublicPlace["sp
  * Si el dato cambia según la localidad, va una ficha por cada una.
  */
 const publicPlaces: Record<string, PublicPlace | PublicPlace[]> = {
+  ...directoryPlaces,
   "Banco Estado": [
     bankBranch("cobquecura", "Quirihue", "Esmeralda 670", "-36.28285,-72.540112", "En Cobquecura no hay sucursal. Esta es la más cercana: queda en Quirihue, a 35 km, unos 40 minutos en auto."),
     bankBranch("curanipe", "Curanipe", "Padre Samuel Jofré 415", "-35.84499,-72.63628"),
