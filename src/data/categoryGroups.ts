@@ -156,7 +156,6 @@ function withStatus(item: CategoryItem, group: CategoryGroup, location: Location
   // Sin horarios cargados para la localidad, no se abre la herramienta de buses.
   if (item.action === "bus-schedule" && !busesByLocation[location.key]?.length) return { ...item, status: "soon" };
   const publicPlace = getPublicPlace(item.name, location.key);
-  if (publicPlace?.nearest) return { ...item, meta: "El más cercano" };
   const businesses = publicPlace ? [] : getBusinesses(item.name, location.key);
   if (businesses.length) return { ...item, businesses };
   const hasRealData = item.url || item.action || item.meta || item.name === "Municipalidad" || publicPlace;

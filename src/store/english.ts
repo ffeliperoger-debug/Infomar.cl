@@ -241,7 +241,6 @@ export const english: Record<string, string> = {
   "Posta de salud rural que depende del CESFAM Cobquecura. El teléfono es el del CESFAM. No tiene urgencia. En una emergencia llama al 131.": "Rural health post run by CESFAM Cobquecura. The phone number is the CESFAM's. No urgent care. In an emergency, call 131.",
   "Vacunación: lunes a viernes, 08:00 a 16:30": "Vaccination: Monday to Friday, 08:00 to 16:30",
   "Posta de salud rural de la comuna. Pregunta por los días de atención en el CESFAM Cobquecura: el teléfono es de ahí. No tiene urgencia. En una emergencia llama al 131.": "The district's rural health post. Ask CESFAM Cobquecura about opening days: the phone number is theirs. No urgent care. In an emergency, call 131.",
-  "El más cercano": "Nearest one",
   "En Cobquecura no hay hospital. Este es el más cercano: queda en Quirihue, a 35 km, unos 40 minutos en auto.": "There is no hospital in Cobquecura. This is the nearest one: it is in Quirihue, 35 km away, about 40 minutes by car.",
   "Hospital de Quirihue": "Quirihue Hospital",
   "Hospital que atiende a Cobquecura, Ninhue y Quirihue. En una emergencia llama a la ambulancia: 131.": "Hospital serving Cobquecura, Ninhue and Quirihue. In an emergency, call an ambulance: 131.",
