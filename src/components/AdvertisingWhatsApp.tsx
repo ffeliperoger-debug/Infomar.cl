@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BriefcaseBusiness, ChevronRight, Lightbulb, Store, X } from "lucide-react";
+import { ArrowLeft, BriefcaseBusiness, ChevronRight, Lightbulb, Store, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { trackEvent } from "@/lib/analytics";
 import { whatsAppLink } from "@/lib/business";
@@ -42,6 +42,67 @@ const options = [
   },
 ];
 
+/** Avisos que se pagan en Mercado Pago, con su enlace. Valores por localidad. */
+const adPlans = [
+  {
+    key: "categoria",
+    name: { es: "Aviso en tu categoría", en: "Ad in your category" },
+    detail: { es: "Con teléfono, dirección, horario y fotos", en: "With phone, address, opening hours and photos" },
+    price: "$6.990",
+    tax: "$1.328",
+    total: "$8.318",
+    link: "https://mpago.la/1oibk1o",
+  },
+  {
+    key: "preferente",
+    name: { es: "Aviso grande, mejor ubicación", en: "Large ad, best spot" },
+    detail: { es: "Uno de los 2 primeros avisos. También sales en tu categoría", en: "One of the first 2 ads. You also appear in your category" },
+    price: "$29.990",
+    tax: "$5.698",
+    total: "$35.688",
+    link: "https://mpago.la/2gtvBfF",
+  },
+  {
+    key: "entre-categorias",
+    name: { es: "Aviso grande", en: "Large ad" },
+    detail: { es: "Entre categorías. También sales en tu categoría", en: "Between categories. You also appear in your category" },
+    price: "$19.990",
+    tax: "$3.798",
+    total: "$23.788",
+    link: "https://mpago.la/1tcsb2q",
+  },
+];
+
+/** Datos que el negocio envía por WhatsApp después de pagar. */
+const paidMessage = {
+  es: (plan: string) => [
+    "Hola, ya pagué mi aviso en Infomar.",
+    "",
+    `Aviso: ${plan}`,
+    "Nombre del negocio: ",
+    "Persona de contacto: ",
+    "Localidad y dirección: ",
+    "Horario: ",
+    "Qué ofrezco: ",
+    "Teléfono, WhatsApp y redes: ",
+    "",
+    "Adjunto el comprobante, mi logo y fotos (5 si es comida o alojamiento, 3 en otros rubros). Autorizo a Infomar a publicarlos.",
+  ],
+  en: (plan: string) => [
+    "Hello, I've paid for my ad on Infomar.",
+    "",
+    `Ad: ${plan}`,
+    "Business name: ",
+    "Contact person: ",
+    "Town and address: ",
+    "Opening hours: ",
+    "What I offer: ",
+    "Phone, WhatsApp and social media: ",
+    "",
+    "I'm attaching the receipt, my logo and photos (5 for food or lodging, 3 for other businesses). I authorise Infomar to publish them.",
+  ],
+};
+
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>
     <path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .79.8-2.93-.2-.32A8.2 8.2 0 1 1 12 20.2Zm4.7-6.1c-.26-.13-1.5-.74-1.74-.82-.23-.09-.4-.13-.57.13-.17.25-.66.82-.8.99-.15.17-.3.19-.55.06-.25-.12-1.07-.4-2.04-1.26-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.1-.52.12-.11.26-.29.39-.44.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.44-.06-.13-.57-1.38-.79-1.88-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.44.06-.67.32s-.89.87-.89 2.11.91 2.45 1.04 2.62c.12.17 1.78 2.72 4.32 3.82.6.26 1.07.42 1.44.53.6.19 1.15.16 1.59.1.48-.08 1.5-.62 1.72-1.21.21-.59.21-1.1.15-1.21-.07-.11-.24-.17-.49-.3Z" />
@@ -51,13 +112,19 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 export function AdvertisingWhatsApp() {
   const { lang } = useI18n();
   const [open, setOpen] = useState(false);
+  const [showPlans, setShowPlans] = useState(false);
+  const [chosen, setChosen] = useState<string | null>(null);
   const l = <T,>(text: { es: T; en: T }) => (lang === "ES" ? text.es : text.en);
+  const chosenPlan = adPlans.find((plan) => plan.key === chosen);
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setShowPlans(false);
+          setOpen(true);
+        }}
         aria-haspopup="dialog"
         className="fixed right-4 z-30 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-green-700 px-3 py-1 text-xs font-semibold text-white shadow-lg transition-colors hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 sm:right-6"
         style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
@@ -77,38 +144,113 @@ export function AdvertisingWhatsApp() {
             <X className="size-5" />
           </button>
           <DialogTitle className="pr-14 font-display text-2xl font-extrabold leading-tight text-foreground">
-            {l({ es: "¿En qué te ayudamos?", en: "How can we help?" })}
+            {showPlans
+              ? l({ es: "Elige tu aviso", en: "Choose your ad" })
+              : l({ es: "¿En qué te ayudamos?", en: "How can we help?" })}
           </DialogTitle>
           <DialogDescription className="mt-1 flex items-center gap-1.5 pr-14 text-base text-foreground/75">
-            <WhatsAppIcon className="size-4 shrink-0 text-green-700" />
-            {l({ es: "Te atendemos por WhatsApp", en: "We'll help you on WhatsApp" })}
+            {showPlans ? (
+              l({ es: "Valor mensual por localidad", en: "Monthly price per town, in Chilean pesos" })
+            ) : (
+              <>
+                <WhatsAppIcon className="size-4 shrink-0 text-green-700" />
+                {l({ es: "Te atendemos por WhatsApp", en: "We'll help you on WhatsApp" })}
+              </>
+            )}
           </DialogDescription>
 
-          <ul className="mt-5 space-y-3">
-            {options.map((option) => (
-              <li key={option.key}>
-                <a
-                  href={whatsAppLink(l(option.message))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => {
-                    trackEvent("advertising_click", { action_type: `whatsapp_${option.key}` });
-                    setOpen(false);
-                  }}
-                  className="flex min-h-20 items-center gap-3 rounded-2xl border border-border bg-background p-3 shadow-soft transition-colors hover:border-primary/40"
-                >
-                  <span className={`grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${option.color} text-white`}>
-                    <option.icon className="size-6" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-lg font-bold leading-snug text-foreground">{l(option.title)}</span>
-                    <span className="block text-sm text-foreground/75">{l(option.detail)}</span>
-                  </span>
-                  <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          {showPlans ? (
+            <div className="mt-4">
+              <ul className="space-y-3">
+                {adPlans.map((plan) => (
+                  <li key={plan.key} className="rounded-2xl border border-border bg-background p-4 shadow-soft">
+                    <p className="text-lg font-bold leading-snug text-foreground">{l(plan.name)}</p>
+                    <p className="text-sm text-foreground/75">{l(plan.detail)}</p>
+                    <p className="mt-2 text-base text-foreground">
+                      {plan.price} + {l({ es: "IVA", en: "VAT" })} {plan.tax}
+                    </p>
+                    <a
+                      href={plan.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        trackEvent("advertising_click", { action_type: `pay_${plan.key}` });
+                        setChosen(plan.key);
+                      }}
+                      className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground"
+                    >
+                      {l({ es: "Pagar", en: "Pay" })} {plan.total}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-base text-foreground">
+                {l({
+                  es: "Pagas en Mercado Pago, con cobro automático cada mes. Después vuelve aquí y envíanos tus datos:",
+                  en: "You pay on Mercado Pago, charged automatically each month. Then come back here and send us your details:",
+                })}
+              </p>
+              <a
+                href={whatsAppLink(lang === "ES" ? paidMessage.es(chosenPlan?.name.es ?? "") : paidMessage.en(chosenPlan?.name.en ?? ""))}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_paid" })}
+                className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-green-700 px-4 text-base font-bold text-white"
+              >
+                <WhatsAppIcon className="size-5 shrink-0" />
+                {l({ es: "Ya pagué, enviar mis datos", en: "I've paid, send my details" })}
+              </a>
+              <a
+                href={whatsAppLink(l(options[0].message))}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_business" })}
+                className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-border bg-background px-4 text-base font-semibold text-foreground"
+              >
+                {l({ es: "Tengo una pregunta", en: "I have a question" })}
+              </a>
+              <button
+                type="button"
+                onClick={() => setShowPlans(false)}
+                className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 text-base font-semibold text-primary"
+              >
+                <ArrowLeft className="size-5" aria-hidden="true" />
+                {l({ es: "Volver", en: "Back" })}
+              </button>
+            </div>
+          ) : (
+            <ul className="mt-5 space-y-3">
+              {options.map((option) => (
+                <li key={option.key}>
+                  <a
+                    href={whatsAppLink(l(option.message))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(event) => {
+                      if (option.key === "business") {
+                        event.preventDefault();
+                        trackEvent("advertising_click", { action_type: "view_plans" });
+                        setShowPlans(true);
+                        return;
+                      }
+                      trackEvent("advertising_click", { action_type: `whatsapp_${option.key}` });
+                      setOpen(false);
+                    }}
+                    className="flex min-h-20 items-center gap-3 rounded-2xl border border-border bg-background p-3 shadow-soft transition-colors hover:border-primary/40"
+                  >
+                    <span className={`grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${option.color} text-white`}>
+                      <option.icon className="size-6" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-lg font-bold leading-snug text-foreground">{l(option.title)}</span>
+                      <span className="block text-sm text-foreground/75">{l(option.detail)}</span>
+                    </span>
+                    <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </DialogContent>
       </Dialog>
     </>
