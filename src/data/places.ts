@@ -1,15 +1,23 @@
+import type { LucideIcon } from "lucide-react";
+
 export interface Place {
   id: string;
   name: string;
   category: string;
   logo?: string;
+  /** Dibujo con color que se usa cuando no hay logo. */
+  icon?: LucideIcon;
+  color?: string;
   images: string[];
   description: string;
+  /** El servicio no existe en la localidad y se muestra el más cercano: se explica aquí. */
+  nearest?: string;
   hours: string;
   address: string;
   phone?: string;
   email?: string;
   website?: string;
+  websiteLabel?: string;
   facebook?: string;
   instagram?: string;
   whatsapp?: string;

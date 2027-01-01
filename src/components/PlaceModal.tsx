@@ -21,7 +21,8 @@ export function PlaceModal({ place, onClose }: Props) {
   const l = (es: string, en: string) => (lang === "EN" ? en : es);
   const isExample = !!place.exampleHref;
   const example = isExample ? examples[place.category] : undefined;
-  const ExampleIcon = example?.icon;
+  const Icon = example?.icon ?? place.icon;
+  const iconColor = example?.color ?? place.color;
   const slides = example
     ? example.photos.map((id, i) => {
         const label = `${l("Ejemplo", "Example")}, ${tx(place.category)}, ${l("foto", "photo")} ${i + 1}`;
@@ -51,7 +52,7 @@ export function PlaceModal({ place, onClose }: Props) {
   const social = [
     place.facebook && { icon: Facebook, label: "Facebook", href: place.facebook, color: "bg-[#1877F2]" },
     place.instagram && { icon: Instagram, label: "Instagram", href: place.instagram, color: "bg-gradient-to-br from-fuchsia-500 to-orange-500" },
-    place.website && { icon: Globe, label: t("modal.website"), href: place.website, color: "bg-primary" },
+    place.website && { icon: Globe, label: place.websiteLabel ? tx(place.websiteLabel) : t("modal.website"), href: place.website, color: "bg-primary" },
   ].filter(Boolean) as { icon: React.ComponentType<{ className?: string }>; label: string; href: string; color: string }[];
 
   return (
@@ -69,9 +70,9 @@ export function PlaceModal({ place, onClose }: Props) {
           <div className="space-y-2">
             <div className="flex items-center gap-3 pr-12">
               <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white">
-                {example && ExampleIcon ? (
-                  <div className={`grid size-full place-items-center bg-gradient-to-br ${example.color} text-white`}>
-                    <ExampleIcon className="size-9" aria-hidden="true" />
+                {Icon ? (
+                  <div className={`grid size-full place-items-center bg-gradient-to-br ${iconColor} text-white`}>
+                    <Icon className="size-9" aria-hidden="true" />
                   </div>
                 ) : place.logo ? (
                   <img src={place.logo} alt={place.name} className="h-full w-full object-contain p-1" />
@@ -86,6 +87,12 @@ export function PlaceModal({ place, onClose }: Props) {
             </div>
             <h2 className="font-display text-lg md:text-2xl font-extrabold leading-tight text-foreground">{tx(place.name)}</h2>
           </div>
+
+          {place.nearest && (
+            <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-base font-semibold leading-snug text-amber-950">
+              {tx(place.nearest)}
+            </p>
+          )}
 
           {slides.length > 0 && (
             <div className="-mx-6 md:-mx-8">
@@ -109,6 +116,12 @@ export function PlaceModal({ place, onClose }: Props) {
               <p className="text-sm text-foreground/80 mt-0.5">{tx(place.hours)}</p>
             </div>
           </div>}
+
+          {place.address && (
+            <p className="flex items-start gap-2 text-sm text-foreground/80">
+              <MapPin className="mt-0.5 w-4 h-4 shrink-0 text-primary" /> {place.address}
+            </p>
+          )}
 
           {(place.phone || place.email) && (
             <div className="grid sm:grid-cols-2 gap-3 text-sm">
@@ -139,16 +152,18 @@ export function PlaceModal({ place, onClose }: Props) {
               </h3>
 
               <div className="grid grid-cols-2 gap-3">
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${place.mapsQuery}`}
-                  onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "directions" })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-br from-primary to-ocean-deep text-primary-foreground font-bold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
-                >
-                  <MapPin className="w-4 h-4" />
-                  {t("modal.directions")}
-                </a>
+                {place.mapsQuery && (
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${place.mapsQuery}`}
+                    onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "directions" })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-br from-primary to-ocean-deep text-primary-foreground font-bold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    {t("modal.directions")}
+                  </a>
+                )}
                 {phoneHref && (
                   <a
                     href={phoneHref}

@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { categories, type Category, type CategoryItem, type CategoryKey } from "./categories";
 import type { LocationData } from "./locations";
+import { getPublicPlace } from "./publicPlaces";
 
 interface GroupSection {
   /** Categoría de donde salen los servicios. */
@@ -146,8 +147,10 @@ export const categoryGroups: CategoryGroup[] = [
 ];
 
 /** Marca los servicios que todavía no tienen datos reales, para no mostrar información inventada. */
-function withStatus(item: CategoryItem, group: CategoryGroup): CategoryItem {
-  const hasRealData = item.business || item.url || item.action || item.meta || item.name === "Municipalidad";
+function withStatus(item: CategoryItem, group: CategoryGroup, location: LocationData): CategoryItem {
+  const publicPlace = getPublicPlace(item.name, location.key);
+  if (publicPlace?.nearest) return { ...item, meta: "El más cercano" };
+  const hasRealData = item.business || item.url || item.action || item.meta || item.name === "Municipalidad" || publicPlace;
   if (hasRealData) return item;
   return { ...item, status: group.publicInfo || publicNames.includes(item.name) ? "soon" : "available" };
 }
@@ -170,7 +173,7 @@ export function getGroupSections(group: CategoryGroup, location: LocationData): 
       if (seen.has(item.name)) return false;
       seen.add(item.name);
       return true;
-    }).map((item) => withStatus(item, group));
+    }).map((item) => withStatus(item, group, location));
 
     return items.length ? [{ ...category, title: section.title ?? group.title, items }] : [];
   });

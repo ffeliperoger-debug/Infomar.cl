@@ -20,6 +20,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { LocationProvider, useLocation } from "@/store/location";
 import { I18nProvider } from "@/store/i18n";
 import { places, type Place } from "@/data/places";
+import { getPublicPlace } from "@/data/publicPlaces";
 import type { Category, CategoryItem } from "@/data/categories";
 import type { LocationData } from "@/data/locations";
 
@@ -106,6 +107,9 @@ function buildPlaceFromItem(
     };
   }
 
+  const publicPlace = getPublicPlace(item.name, location.key);
+  if (publicPlace) return { ...publicPlace, category: category.title };
+
   if (id === "municipalidad") {
     const municipalities: Record<LocationData["key"], Omit<Place, "category">> = {
       cobquecura: {
@@ -115,6 +119,7 @@ function buildPlaceFromItem(
         hours: "Lun a Vie · 08:30 a 13:30",
         address: "Independencia 300, Cobquecura",
         phone: "+56 42 234 7600",
+        whatsapp: "",
         website: "https://cobquecura.cl/",
         mapsQuery: encodeURIComponent("Municipalidad de Cobquecura"),
         logo: "/municipalities/cobquecura/escudo.png",
@@ -173,30 +178,6 @@ function buildPlaceFromItem(
     return {
       ...municipality,
       category: category.title,
-    };
-  }
-
-  if (id === "farmacia-de-turno") {
-    return {
-      id: `${id}-${slugify(locationLabel)}`,
-      name: "Farmacia de turno",
-      category: category.title,
-      logo: "https://api.dicebear.com/7.x/initials/svg?seed=Farmacia%20de%20Turno&backgroundColor=14b8a6",
-      images: [
-        stock("1587854692152-cbe660dbde88", 1),
-        stock("1576602976047-174e57a47881", 2),
-        stock("1584308666744-24d5c474f2ae", 3),
-      ],
-      description: `Consulta la farmacia de turno disponible para ${locationLabel}. La informacion puede variar durante el dia, por eso se recomienda confirmar el turno antes de salir.`,
-      hours: "Turnos definidos por autoridad sanitaria - Revisar disponibilidad actual",
-      address: `Farmacias de turno en ${locationLabel}`,
-      phone: "+56 600 360 7777",
-      email: "",
-      website: "https://www.minsal.cl/farmacias-de-turno/",
-      facebook: "",
-      instagram: "",
-      whatsapp: "",
-      mapsQuery: encodeURIComponent(`farmacia de turno ${locationLabel}`),
     };
   }
 
