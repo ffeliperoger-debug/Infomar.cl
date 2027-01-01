@@ -46,7 +46,8 @@ export function PlaceModal({ place, onClose }: Props) {
       });
 
   const phoneHref = place.phone ? `tel:${place.phone.replace(/\s/g, "")}` : null;
-  const waNumber = place.whatsapp ?? place.phone?.replace(/\D/g, "");
+  // Solo los celulares (+56 9) tienen WhatsApp; los teléfonos fijos no llevan ese botón.
+  const waNumber = place.whatsapp ?? place.phone?.replace(/\D/g, "").match(/^569\d{8}$/)?.[0];
   const waHref = waNumber ? `https://wa.me/${waNumber}` : null;
 
   const social = [
@@ -116,6 +117,30 @@ export function PlaceModal({ place, onClose }: Props) {
               <p className="text-sm text-foreground/80 mt-0.5">{tx(place.hours)}</p>
             </div>
           </div>}
+
+          {place.spots && (
+            <ul className="divide-y divide-border rounded-xl border border-border">
+              {place.spots.map((spot) => (
+                <li key={spot.address} className="flex items-center justify-between gap-3 px-4 py-3">
+                  <div className="min-w-0">
+                    <p className="text-base font-semibold leading-snug text-foreground">{tx(spot.address)}</p>
+                    <p className="text-sm text-foreground/75">{spot.locality}</p>
+                  </div>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.map)}`}
+                    onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "directions" })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t("modal.directions")}: ${spot.address}, ${spot.locality}`}
+                    className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-3 py-2 text-sm font-bold text-primary-foreground transition-colors hover:bg-ocean-deep"
+                  >
+                    <MapPin className="size-4" aria-hidden="true" />
+                    {t("modal.directions")}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {place.address && (
             <p className="flex items-start gap-2 text-sm text-foreground/80">

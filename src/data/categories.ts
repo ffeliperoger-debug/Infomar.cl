@@ -205,6 +205,8 @@ export const categories: Category[] = [
       { name: "Hospital" },
       { name: "CESFAM" },
       { name: "SAPU · Urgencia" },
+      { name: "Posta de Buchupureo", locations: ["cobquecura"] },
+      { name: "Posta de Colmuyao", locations: ["cobquecura"] },
       { name: "Correos de Chile" },
       { name: "Registro Civil" },
       { name: "Notaría" },

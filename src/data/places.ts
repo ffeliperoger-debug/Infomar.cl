@@ -1,5 +1,13 @@
 import type { LucideIcon } from "lucide-react";
 
+/** Un lugar de una ficha con varias direcciones. */
+export interface PlaceSpot {
+  address: string;
+  locality: string;
+  /** Dirección o coordenadas para abrir el mapa. */
+  map: string;
+}
+
 export interface Place {
   id: string;
   name: string;
@@ -22,6 +30,8 @@ export interface Place {
   instagram?: string;
   whatsapp?: string;
   mapsQuery: string;
+  /** Servicio que está en varias direcciones: cada una lleva su botón para llegar. */
+  spots?: PlaceSpot[];
   /** Espacio libre: la ficha se muestra como ejemplo, con este enlace para publicar. */
   exampleHref?: string;
 }
