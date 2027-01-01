@@ -200,8 +200,8 @@ export const categories: Category[] = [
     accent: "from-cyan-500 to-blue-600",
     items: [
       { name: "Municipalidad" },
-      { name: "Gobernación Provincial" },
-      { name: "Intendencia Regional" },
+      { name: "Delegación Presidencial Provincial" },
+      { name: "Delegación Presidencial Regional" },
       { name: "Hospital" },
       { name: "CESFAM" },
       { name: "SAPU · Urgencia" },
