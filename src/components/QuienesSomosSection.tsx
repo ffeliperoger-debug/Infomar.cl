@@ -12,8 +12,8 @@ export function QuienesSomosSection() {
       icon: Users,
       title: es ? "Visitantes" : "Visitors",
       desc: es
-        ? "Información confiable para planificar y disfrutar cada destino."
-        : "Reliable information to plan and enjoy every destination.",
+        ? "Información confiable para planificar y disfrutar cada localidad."
+        : "Reliable information to plan and enjoy every town.",
     },
     {
       icon: MapPin,

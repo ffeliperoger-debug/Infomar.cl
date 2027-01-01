@@ -24,15 +24,15 @@ export function PlatformSection() {
       icon: Megaphone,
       title: es ? "Espacio para tu negocio" : "Space for your business",
       desc: es
-        ? "Llega a miles de turistas con publicidad geolocalizada y de bajo costo."
-        : "Reach thousands of tourists with affordable geo-targeted advertising.",
+        ? "Llega a vecinos y visitantes de tu localidad."
+        : "Reach locals and visitors in your town.",
     },
     {
       icon: Compass,
       title: es ? "Costa de Chile" : "Chilean coast",
       desc: es
-        ? "Cobertura especializada para destinos del litoral chileno."
-        : "Specialized coverage for destinations along the Chilean coast.",
+        ? "Información de las localidades de la costa de Chile."
+        : "Information about towns along the Chilean coast.",
     },
   ];
 
@@ -44,8 +44,8 @@ export function PlatformSection() {
         </span>
         <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
           {es
-            ? "Toda la información de tu destino, en un solo lugar."
-            : "All the information about your destination, in one place."}
+            ? "Toda la información de tu localidad, en un solo lugar."
+            : "All the information about your town, in one place."}
         </h2>
         <p className="mt-4 text-muted-foreground text-base sm:text-lg leading-relaxed">
           {es

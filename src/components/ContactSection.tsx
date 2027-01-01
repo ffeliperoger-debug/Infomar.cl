@@ -36,12 +36,12 @@ export function ContactSection() {
             {es ? "Contacto" : "Contact"}
           </span>
           <h2 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
-            {es ? "Conversemos sobre tu destino." : "Let's talk about your destination."}
+            {es ? "Infomar la construimos todos." : "We all build Infomar."}
           </h2>
           <p className="mt-4 text-muted-foreground text-base sm:text-lg leading-relaxed max-w-lg">
             {es
-              ? "¿Tienes un negocio, alojamiento o evento? Súmate a INFOMAR o cuéntanos cómo podemos ayudarte."
-              : "Run a business, lodging or event? Join INFOMAR or tell us how we can help."}
+              ? "¿Tienes un negocio, un evento o un dato que falta? Escríbenos."
+              : "Have a business, an event or missing information? Write to us."}
           </p>
 
           <ul className="mt-8 space-y-4 text-sm">
