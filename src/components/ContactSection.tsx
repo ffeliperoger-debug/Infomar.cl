@@ -1,36 +1,16 @@
-import { Phone, MapPin, Send, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { toast } from "sonner";
+import { Phone, MapPin, MessageCircle } from "lucide-react";
 import { useI18n } from "@/store/i18n";
 
 export function ContactSection() {
   const { lang } = useI18n();
   const es = lang === "ES";
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const value = (name: string) => String(data.get(name) ?? "").trim();
-    const subject = value("subject");
-    const message = [
-      `Hola, soy ${value("name")}.`,
-      ...(subject ? [`Asunto: ${subject}`] : []),
-      "",
-      value("message"),
-    ].join("\n");
-
-    window.open(`https://wa.me/56971742698?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    toast.info(es ? "Se abrió WhatsApp. Envía el mensaje desde ahí." : "WhatsApp opened. Send the message from there.");
-  };
-
   return (
     <section
       id="contacto"
       className="bg-gradient-ocean border-y border-border scroll-mt-20"
     >
-      <div className="container mx-auto px-4 sm:px-6 py-20 grid lg:grid-cols-2 gap-12 items-start">
+      <div className="container mx-auto px-4 sm:px-6 py-20">
         <div>
           <span className="text-xs uppercase tracking-[0.2em] text-primary font-semibold">
             {es ? "Contacto" : "Contact"}
@@ -81,43 +61,6 @@ export function ContactSection() {
             </li>
           </ul>
         </div>
-
-        <form
-          onSubmit={onSubmit}
-          className="rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-soft"
-        >
-          <div>
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {es ? "Nombre" : "Name"}
-            </label>
-            <Input required name="name" className="mt-1.5" placeholder={es ? "Tu nombre" : "Your name"} />
-          </div>
-          <div className="mt-4">
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {es ? "Asunto" : "Subject"}
-            </label>
-            <Input name="subject" className="mt-1.5" placeholder={es ? "¿De qué se trata?" : "What's it about?"} />
-          </div>
-          <div className="mt-4">
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              {es ? "Mensaje" : "Message"}
-            </label>
-            <Textarea
-              required
-              name="message"
-              rows={5}
-              className="mt-1.5"
-              placeholder={es ? "Cuéntanos en qué te podemos ayudar..." : "Tell us how we can help..."}
-            />
-          </div>
-          <Button
-            type="submit"
-            className="mt-6 w-full sm:w-auto bg-gradient-primary border-0 shadow-soft hover:shadow-glow"
-          >
-            <Send className="w-4 h-4 mr-2" />
-            {es ? "Enviar por WhatsApp" : "Send via WhatsApp"}
-          </Button>
-        </form>
       </div>
     </section>
   );
