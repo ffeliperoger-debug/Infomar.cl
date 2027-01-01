@@ -251,7 +251,7 @@ export const categories: Category[] = [
       { name: "Aseo y Ornato" },
       { name: "Empresa de Agua Potable" },
       { name: "Empresa Eléctrica" },
-      { name: "Gas de la ciudad" },
+      { name: "Gas a domicilio" },
     ],
   },
   {
@@ -370,7 +370,6 @@ export const categories: Category[] = [
     icon: Home,
     accent: "from-teal-500 to-emerald-600",
     items: [
-      { name: "Gas a domicilio" },
       { name: "Gásfiter y plomería" },
       { name: "Electricistas certificados SEC" },
       { name: "Cerrajería" },
