@@ -580,7 +580,7 @@ export const categories: Category[] = [
     accent: "from-red-400 to-pink-600",
     items: [
       { name: "Consultorio CESFAM" },
-      { name: "Clínicas privadas" },
+      { name: "Clínica" },
       { name: "Dentistas" },
       { name: "Pediatras" },
       { name: "Matronas" },

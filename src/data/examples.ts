@@ -25,7 +25,7 @@ interface Example {
 export const examples: Record<string, Example> = {
   // salud
   "Farmacias": { icon: Pill, color: "from-rose-500 to-red-700", photos: ["1576602976047-174e57a47881", "1642055514517-7b52288890ec", "1580281657527-47f249e8f4df"] },
-  "Clínicas privadas": { icon: Building2, color: "from-rose-500 to-red-700", photos: ["1629909614456-6b1c5c94cecc", "1519494026892-80bbd2d6fd0d", "1777269749032-d8d458ae594d"] },
+  "Clínica": { icon: Building2, color: "from-rose-500 to-red-700", photos: ["1629909614456-6b1c5c94cecc", "1519494026892-80bbd2d6fd0d", "1777269749032-d8d458ae594d"] },
   "Dentistas": { icon: Smile, color: "from-rose-500 to-red-700", photos: ["1704455306925-1401c3012117", "1704455306251-b4634215d98f", "1777331903190-341a3dd0441b"] },
   "Pediatras": { icon: Baby, color: "from-rose-500 to-red-700", photos: ["1758691462322-be12d399df01", "1676313030076-4ac0b37050fd", "1655313719493-16ebe4906441"] },
   "Matronas": { icon: HeartPulse, color: "from-rose-500 to-red-700", photos: ["1711313532327-2f47602eb6ba", "1637425622118-9ef04e721734", "1632053651899-3389100579fb"] },

@@ -40,7 +40,7 @@ const dep = (time: string, stops: string, unconfirmed?: boolean): Departure => (
 const petoch: BusCompany = {
   id: "petoch",
   name: "Petoch",
-  summary: "Chillán",
+  summary: "Chillán · Cobquecura · Buchupureo",
   routes: [
     {
       id: "cobquecura-chillan",
@@ -162,7 +162,7 @@ const petoch: BusCompany = {
 const magabus: BusCompany = {
   id: "magabus",
   name: "Magabus",
-  summary: "Concepción",
+  summary: "Concepción · Cobquecura · Buchupureo",
   phone: "+56 2 2514 7773",
   routes: [
     {
@@ -204,7 +204,7 @@ const magabus: BusCompany = {
 const emeBus: BusCompany = {
   id: "eme-bus",
   name: "Eme Bus",
-  summary: "Horarios en línea",
+  summary: "Santiago · Cobquecura",
   phone: "600 6000 530",
   whatsapp: "56968188000",
   bookingUrl: "https://emebus.cl/",
