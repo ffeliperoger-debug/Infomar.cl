@@ -10,6 +10,8 @@ interface Props {
   businesses: Business[];
   /** Cantidad de ejemplos que se muestran mientras no haya negocios publicados. */
   exampleCount?: number;
+  /** Reemplaza el texto con la cantidad y la localidad. */
+  note?: string;
   open: boolean;
   onSelect: (business: Business) => void;
   onSelectExample: () => void;
@@ -19,7 +21,7 @@ interface Props {
 const rowClass = "flex min-h-20 w-full items-center gap-3 rounded-2xl border border-border bg-background p-3 text-left shadow-soft transition-colors hover:border-primary/40";
 
 /** Todos los negocios de un rubro. Al tocar uno se abre su ficha. */
-export function BusinessListModal({ service, place, businesses, exampleCount = 0, open, onSelect, onSelectExample, onClose }: Props) {
+export function BusinessListModal({ service, place, businesses, exampleCount = 0, note, open, onSelect, onSelectExample, onClose }: Props) {
   const { lang, tx } = useI18n();
   const Icon = examples[service]?.icon ?? Store;
   const color = examples[service]?.color ?? "from-sky-500 to-blue-700";
@@ -43,7 +45,9 @@ export function BusinessListModal({ service, place, businesses, exampleCount = 0
         </button>
         <DialogTitle className="pr-14 font-display text-2xl font-extrabold leading-tight text-foreground">{tx(service)}</DialogTitle>
         <DialogDescription className="mt-1 pr-14 text-base text-foreground/75">
-          {exampleCount
+          {note
+            ? tx(note)
+            : exampleCount
             ? `${exampleCount} ${lang === "EN" ? "examples in" : "ejemplos en"} ${place}`
             : `${businesses.length} ${lang === "EN" ? "in" : "en"} ${place}`}
         </DialogDescription>

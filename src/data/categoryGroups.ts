@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { busesByLocation } from "./buses";
 import { getBusinesses } from "./businesses";
+import { busTerminalService, getBusTerminals } from "./busTerminals";
 import { categories, type Category, type CategoryItem, type CategoryKey } from "./categories";
 import type { LocationData } from "./locations";
 import { getPublicPlace } from "./publicPlaces";
@@ -160,6 +161,7 @@ export const categoryGroups: CategoryGroup[] = [
 function withStatus(item: CategoryItem, group: CategoryGroup, location: LocationData): CategoryItem {
   // Sin horarios cargados para la localidad, no se abre la herramienta de buses.
   if (item.action === "bus-schedule" && !busesByLocation[location.key]?.length) return { ...item, status: "soon" };
+  if (item.name === busTerminalService) return { ...item, businesses: getBusTerminals(location.key) };
   const publicPlace = getPublicPlace(item.name, location.key);
   const businesses = publicPlace ? [] : getBusinesses(item.name, location.key);
   if (businesses.length) return { ...item, businesses };

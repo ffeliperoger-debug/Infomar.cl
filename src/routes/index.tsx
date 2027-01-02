@@ -23,6 +23,7 @@ import { I18nProvider } from "@/store/i18n";
 import type { Business } from "@/data/businesses";
 import { examples } from "@/data/examples";
 import { places, type Place } from "@/data/places";
+import { busTerminalService } from "@/data/busTerminals";
 import { getPublicPlace } from "@/data/publicPlaces";
 import type { Category, CategoryItem } from "@/data/categories";
 import type { LocationData } from "@/data/locations";
@@ -303,6 +304,7 @@ function IndexInner() {
           place={location.label}
           businesses={listing.businesses}
           exampleCount={listing.exampleCount}
+          note={listing.service === busTerminalService ? "Toca un terminal para ver su información." : undefined}
           onSelectExample={() => listing.example && setPlace(listing.example)}
           open={!place}
           onSelect={(business) => setPlace(buildPlaceFromBusiness(business, location))}

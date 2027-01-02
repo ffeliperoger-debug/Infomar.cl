@@ -9,7 +9,7 @@ import {
   Presentation, Printer, Refrigerator, Ruler, Sandwich, Scale, School, Scissors, Ship,
   Shirt, ShoppingBasket, ShoppingCart, Shovel, Smartphone, Smile, Snowflake, Sofa, Sparkles,
   SprayCan, Sprout, Sun, Tent, TestTube, TreePine, Trophy, Truck, Users, UtensilsCrossed,
-  Wallet, Warehouse, WashingMachine, Waves, Wrench, Zap,
+  Warehouse, WashingMachine, Waves, Wrench, Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -36,6 +36,7 @@ export const examples: Record<string, Example> = {
   "Veterinarias": { icon: PawPrint, color: "from-rose-500 to-red-700", photos: ["1700665537650-1bf37979aae0", "1630438994394-3deff7a591bf", "1700665537604-412e89a285c3"] },
 
   // transporte
+  "Terminal de buses": { icon: Bus, color: "from-yellow-500 to-amber-700", photos: [] },
   "Taxis": { icon: CarTaxiFront, color: "from-sky-600 to-blue-800", photos: ["1677844458243-f9e506d918ad", "1610886023290-6ba32b20e354", "1492666918209-d0a9ea801f2f"] },
   "Grúas": { icon: Truck, color: "from-sky-600 to-blue-800", photos: ["1742069029207-0aacf8fa4401", "1686966933735-305bd8fe0a77", "1730514784243-f0e7f09c9f50"] },
   "Fletes": { icon: Package, color: "from-sky-600 to-blue-800", photos: ["1694715669993-ea0022b470f7", "1600725935160-f67ee4f6084a", "1698917414969-feade59e3343"] },
@@ -62,7 +63,6 @@ export const examples: Record<string, Example> = {
   "Panaderías": { icon: Croissant, color: "from-fuchsia-600 to-purple-800", photos: ["1568254183919-78a4f43a2877", "1711672284661-bd70e38f31b2", "1730626649586-cd12ba5f6c02"] },
   "Tiendas de ropa": { icon: Shirt, color: "from-fuchsia-600 to-purple-800", photos: ["1637228393246-c38a4b3d2011", "1596356453261-0d265ae2520a", "1777307224150-2d8535401a53"] },
   "Souvenirs y artesanía": { icon: Gift, color: "from-fuchsia-600 to-purple-800", photos: ["1794264102990-ddb7d08f70ea", "1761416182901-b4fae3717e70", "1774679840947-f73b5275393c"] },
-  "Librerías": { icon: BookOpen, color: "from-fuchsia-600 to-purple-800", photos: ["1774070231417-4bf4d2025878", "1623771702313-39dc4f71d275", "1643250048998-7ffa83ae2c63"] },
   "Mercados locales": { icon: Apple, color: "from-fuchsia-600 to-purple-800", photos: ["1552825896-8059df63a1fb", "1552825898-09a497ef3aff", "1664112743031-4f6e87f53490"] },
 
   // hoteles
@@ -80,8 +80,8 @@ export const examples: Record<string, Example> = {
   "Cabañas para parejas": { icon: Heart, color: "from-green-600 to-emerald-800", photos: ["1773423389979-b28b469967f8", "1680703008401-c5daa1789316", "1773423391716-04e278b07b1b", "1680703103847-0404fe0d0a6e", "1680703261560-11c234762abe"] },
   "Cabañas pet friendly": { icon: PawPrint, color: "from-green-600 to-emerald-800", photos: ["1619999882198-6e88694f1e3a", "1777891687369-55324d81f458", "1619999311576-76fc4e1089c6", "1668454426275-e980aa7de8ac", "1504968430878-8b4dc34be661"] },
   "Cabañas para grupos": { icon: Users, color: "from-green-600 to-emerald-800", photos: ["1782226796423-8d72656a332c", "1779587990373-638d65ee4a85", "1798664891563-7780e6f9d674", "1761319914911-71b059a655d8", "1792379864204-fffc1221d736"] },
-  "Cabañas con vista": { icon: Mountain, color: "from-green-600 to-emerald-800", photos: ["1780607766505-7ca61ec61f01", "1786821964411-d4d0c5257345", "1798664891668-23d5a95317ab", "1523191339508-68905a77d5e7", "1632518741173-9c2d8e962704"] },
-  "Cabañas económicas": { icon: Wallet, color: "from-green-600 to-emerald-800", photos: ["1563076430-e532c761e99b", "1537197518227-a36efeafd477", "1586711696425-561bb5fd9f81", "1607582544644-f1da2a004994", "1610486870542-70d0062d150f"] },
+  "Cabañas con vista al mar": { icon: Sun, color: "from-green-600 to-emerald-800", photos: ["1604609165678-096d20fab1ad", "1774272815069-24b88f3615fb", "1797328043508-df4cc52c58eb", "1797328046119-3f09b7085b53", "1768066494915-587e6a19d88e"] },
+  "Cabañas con jacuzzi": { icon: Droplets, color: "from-green-600 to-emerald-800", photos: ["1798732796163-2c3a920199e9", "1662150535993-2a8397f99603", "1798732876850-4b6df611ea23", "1781455495229-c4014d76b5ad", "1798732876345-09b599962e6b"] },
 
   // arriendo-ano
   "Casas por año": { icon: House, color: "from-cyan-600 to-blue-800", photos: ["1777613074057-7ffc98c22961", "1787672358082-6d448df4f0a9", "1777118997177-94c0c60cb2af"] },

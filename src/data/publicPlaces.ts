@@ -1,4 +1,4 @@
-import { Ambulance, Banknote, BusFront, HandCoins, HeartPulse, Hospital, Landmark, Pill, Plane, Stethoscope, TrainFront, type LucideIcon } from "lucide-react";
+import { Ambulance, Banknote, HandCoins, HeartPulse, Hospital, Landmark, Pill, Plane, Stethoscope, TrainFront, type LucideIcon } from "lucide-react";
 import { directoryPlaces } from "./directoryPlaces";
 import type { LocationKey } from "./locations";
 import type { Place } from "./places";
@@ -458,33 +458,6 @@ const publicPlaces: Record<string, PublicPlace | PublicPlace[]> = {
     mapsQuery: "",
   },
   // Fuente: aeropuertocarrielsur.cl. Revisado el 2027-01-01.
-  // Fuentes (2027-01-01): vivepelluhue.cl, página de turismo de la municipalidad (Curanipe); OpenStreetMap (Pichilemu).
-  "Terminal de buses": [
-    {
-      id: "terminal-buses-curanipe",
-      name: "Terminal de Buses Curanipe",
-      icon: BusFront,
-      color: "from-yellow-500 to-amber-700",
-      description: "Llegada y salida de los buses en Curanipe. Llama antes para confirmar el horario.",
-      hours: "",
-      address: "Arturo Prat s/n, avenida Costanera, Curanipe",
-      phone: "+56 9 2692 2271",
-      whatsapp: "",
-      mapsQuery: "-35.84553,-72.63821",
-      locations: ["curanipe"],
-    },
-    {
-      id: "terminal-buses-pichilemu",
-      name: "Terminal de Buses Pichilemu",
-      icon: BusFront,
-      color: "from-yellow-500 to-amber-700",
-      description: "Llegada y salida de los buses en Pichilemu.",
-      hours: "",
-      address: "Millaco 534, Pichilemu",
-      mapsQuery: "-34.39072,-72.01546",
-      locations: ["pichilemu"],
-    },
-  ],
   // Fuente: aeropuertosantiagodechile.cl (2027-01-01).
   "Aeropuerto de Santiago": {
     id: "aeropuerto-santiago",
