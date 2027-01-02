@@ -232,8 +232,8 @@ export function AdvertisingWhatsApp() {
               l({ es: "Cuando termines de pagar, envíanos tus datos", en: "Once you've paid, send us your details" })
             ) : (
               l({
-                es: `En ${location.label}. Pago mensual en Mercado Pago`,
-                en: `In ${location.label}. Monthly payment on Mercado Pago`,
+                es: `En ${location.label}. Suscripción mensual en Mercado Pago`,
+                en: `In ${location.label}. Monthly subscription on Mercado Pago`,
               })
             )}
           </DialogDescription>
@@ -351,7 +351,10 @@ export function AdvertisingWhatsApp() {
                     <p className="text-lg font-bold leading-snug text-foreground">{l(plan.name)}</p>
                     <p className="text-sm text-foreground/75">{l(plan.detail)}</p>
                     <p className="mt-2 text-base text-foreground">
-                      {plan.price} + {l({ es: "IVA", en: "VAT" })} {plan.tax}
+                      <strong>{l({ es: "Valor mensual:", en: "Monthly price:" })}</strong> {plan.price} + {l({ es: "IVA", en: "VAT" })} {plan.tax}
+                    </p>
+                    <p className="text-base text-foreground">
+                      {l({ es: "Se paga con una suscripción mensual.", en: "Paid through a monthly subscription." })}
                     </p>
                     {spotsFor(plan.key).length > 0 && (
                       <label className="mt-3 block text-base font-semibold text-foreground">
@@ -390,15 +393,15 @@ export function AdvertisingWhatsApp() {
                       }}
                       className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground"
                     >
-                      {l({ es: "Pagar", en: "Pay" })} {plan.total}
+                      {l({ es: "Pagar", en: "Pay" })} {plan.total} {l({ es: "al mes", en: "per month" })}
                     </a>
                   </li>
                 ))}
               </ul>
               <p className="mt-4 text-base text-foreground">
                 {l({
-                  es: "El cobro es automático cada mes.",
-                  en: "You're charged automatically each month.",
+                  es: "Es una suscripción: el cobro es automático cada mes.",
+                  en: "It's a subscription: you're charged automatically each month.",
                 })}
               </p>
               {request.plan && (
