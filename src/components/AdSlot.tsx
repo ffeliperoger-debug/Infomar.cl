@@ -3,7 +3,7 @@ import { openAdvertising } from "@/lib/advertise";
 import { trackEvent } from "@/lib/analytics";
 import { plans } from "./PlanPicker";
 import { whatsAppLink } from "@/lib/business";
-import { adSpots, spotPlace, type AdSpot } from "@/data/adSpots";
+import { adSpots, spotBackground, spotPlace, type AdSpot } from "@/data/adSpots";
 import { useI18n } from "@/store/i18n";
 import { useLocation } from "@/store/location";
 
@@ -14,10 +14,8 @@ interface Props {
   spot: AdSpot;
 }
 
-const backgrounds = ["from-coral to-amber-500", "from-cyan-500 to-blue-700", "from-emerald-500 to-teal-700"];
-
 export function AdSlot({ index, compact = false, spot }: Props) {
-  const background = backgrounds[index % backgrounds.length];
+  const background = spotBackground(spot);
   const { location } = useLocation();
   const { lang, t, tx } = useI18n();
   const { near } = spot;

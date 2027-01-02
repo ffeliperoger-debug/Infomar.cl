@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, BriefcaseBusiness, ChevronRight, Lightbulb, Store, X } from "lucide-react";
+import { ArrowLeft, BriefcaseBusiness, ChevronRight, Lightbulb, Star, Store, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { advertiseEvent, type AdvertiseRequest } from "@/lib/advertise";
-import { adSpots, spotPlace } from "@/data/adSpots";
+import { adSpots, spotBackground, spotPlace } from "@/data/adSpots";
 import { trackEvent } from "@/lib/analytics";
 import { businessGroups, whatsAppLink } from "@/lib/business";
 import { useI18n } from "@/store/i18n";
@@ -187,6 +187,42 @@ function AfterSubscribing() {
   );
 }
 
+/** Cómo se reparten los avisos grandes en la guía y cuánto vale cada grupo. */
+function LargeAdsGuide() {
+  const { lang } = useI18n();
+  const es = lang === "ES";
+  const groups = adPlans.flatMap((plan) => {
+    const numbers = adSpots.filter((spot) => spot.plan === plan.key).map((spot) => spot.number);
+    return numbers.length ? [{ plan, first: numbers[0], last: numbers[numbers.length - 1] }] : [];
+  });
+  return (
+    <section className="mt-5 rounded-2xl border border-border bg-background p-4">
+      <h3 className="text-lg font-bold leading-snug text-foreground">
+        {es ? "Distribución de los avisos grandes" : "How the large ads are arranged"}
+      </h3>
+      <p className="mt-1 text-base leading-snug text-foreground">
+        {es
+          ? `Cada 3 categorías de servicios hay un aviso publicitario, y los últimos van al final de la guía. En total son ${adSpots.length} espacios, con dos valores según su ubicación:`
+          : `There is one ad after every 3 service categories, and the last ones are at the end of the guide. There are ${adSpots.length} spaces in total, with two prices depending on location:`}
+      </p>
+      <ul className="mt-3 space-y-3">
+        {groups.map(({ plan, first, last }) => (
+          <li key={plan.key} className="border-t border-border pt-3 text-base leading-snug text-foreground">
+            <strong className="block">
+              {es ? `Espacios ${first} ${last - first === 1 ? "y" : "al"} ${last}` : `Spaces ${first} ${last - first === 1 ? "and" : "to"} ${last}`}
+              {plan.key === "preferente" && (es ? " · Mejor ubicación" : " · Best spot")}
+            </strong>
+            {plan.price} + {es ? "IVA" : "VAT"} {plan.tax}
+            <span className="block">
+              Total: {plan.total} {es ? "al mes" : "per month"}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function AdvertisingWhatsApp() {
   const { lang, tx } = useI18n();
   const [open, setOpen] = useState(false);
@@ -221,6 +257,123 @@ export function AdvertisingWhatsApp() {
   const chosenCategory = isNewCategory
     ? newCategoryName && `${l({ es: "nueva", en: "new" })}, ${newCategoryName}`
     : tx(request.place ?? category);
+
+  /** El aviso grande que la persona tocó en la guía: es el que está comprando. */
+  const boughtSpot = request.plan ? adSpots.find((spot) => spot.number === request.spot) : undefined;
+  const boughtPlan = boughtSpot && adPlans.find((plan) => plan.key === boughtSpot.plan);
+
+  const categoryField = (
+    <>
+      {request.place ? (
+        <p className="mb-4 text-base text-foreground">
+          {l({ es: "Tu categoría:", en: "Your category:" })} <strong>{tx(request.place)}</strong>
+        </p>
+      ) : (
+        <label className="mb-4 block text-lg font-bold text-foreground">
+          {boughtSpot
+            ? l({ es: "Selecciona la categoría de tu servicio:", en: "Select the category of your service:" })
+            : l({ es: "¿En qué categoría va tu negocio?", en: "Which category is your business in?" })}
+          <select
+            ref={categoryRef}
+            value={category}
+            aria-invalid={categoryMissing}
+            onChange={(event) => {
+              setCategory(event.target.value);
+              setCategoryMissing(false);
+            }}
+            className={`mt-1.5 block min-h-12 w-full rounded-xl border bg-card px-3 text-base font-normal text-foreground ${
+              categoryMissing ? "border-red-600 ring-1 ring-red-600" : "border-border"
+            }`}
+          >
+            <option value="">{l({ es: "Elige tu categoría", en: "Choose your category" })}</option>
+            {businessGroups.map((group) => (
+              <option key={group.key} value={group.title}>
+                {tx(group.title)}
+              </option>
+            ))}
+            <option value={otherCategory.es}>{l(otherCategory)}</option>
+          </select>
+          {categoryMissing && !isNewCategory && (
+            <span role="alert" className="mt-1.5 block text-base font-semibold text-red-700">
+              {l({ es: "Elige tu categoría para poder pagar.", en: "Choose your category before paying." })}
+            </span>
+          )}
+        </label>
+      )}
+      {isNewCategory && (
+        <label className="mb-4 block text-base font-semibold text-foreground">
+          {l({ es: "Escribe tu rubro y creamos la categoría:", en: "Tell us your trade and we'll create the category:" })}
+          <input
+            ref={newCategoryRef}
+            value={newCategory}
+            maxLength={60}
+            aria-invalid={categoryMissing}
+            onChange={(event) => {
+              setNewCategory(event.target.value);
+              setCategoryMissing(false);
+            }}
+            className={`mt-1.5 block min-h-12 w-full rounded-xl border bg-card px-3 text-base font-normal text-foreground ${
+              categoryMissing ? "border-red-600 ring-1 ring-red-600" : "border-border"
+            }`}
+          />
+          {categoryMissing && (
+            <span role="alert" className="mt-1.5 block text-base font-semibold text-red-700">
+              {l({ es: "Escribe tu rubro para poder pagar.", en: "Enter your trade before paying." })}
+            </span>
+          )}
+        </label>
+      )}
+    </>
+  );
+
+  const payLink = (plan: (typeof adPlans)[number]) => (
+    <a
+      href={plan.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(event) => {
+        if (!chosenCategory) {
+          event.preventDefault();
+          setCategoryMissing(true);
+          const field = isNewCategory ? newCategoryRef.current : categoryRef.current;
+          field?.focus({ preventScroll: true });
+          field?.scrollIntoView({ block: "center" });
+          return;
+        }
+        trackEvent("advertising_click", { action_type: `pay_${plan.key}` });
+        setChosen(plan.key);
+      }}
+      className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground"
+    >
+      {l({ es: "Pagar", en: "Pay" })} {plan.total} {l({ es: "al mes", en: "per month" })}
+    </a>
+  );
+
+  const otherLinks = (
+    <>
+      {request.plan && (
+        <button
+          type="button"
+          onClick={() => {
+            setRequest({ ...request, plan: undefined });
+            setWelcome(false);
+          }}
+          className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-background px-4 text-base font-semibold text-foreground"
+        >
+          {l({ es: "Ver los otros avisos", en: "See the other ads" })}
+        </button>
+      )}
+      <a
+        href={whatsAppLink(l(options[0].message))}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_business" })}
+        className="mt-2 flex min-h-11 items-center justify-center text-base font-semibold text-primary"
+      >
+        {l({ es: "Tengo una pregunta", en: "I have a question" })}
+      </a>
+    </>
+  );
 
   const showAds = (next: AdvertiseRequest) => {
     setRequest(next);
@@ -270,7 +423,7 @@ export function AdvertisingWhatsApp() {
           >
             <X className="size-5" />
           </button>
-          {welcome && !chosenPlan && (
+          {welcome && !chosenPlan && !boughtSpot && (
             <div className="mb-5">
               <p className="pr-14 font-display text-2xl font-extrabold leading-tight text-foreground">
                 {l({ es: "¡Te damos la bienvenida a Infomar!", en: "Welcome to Infomar!" })}
@@ -288,7 +441,9 @@ export function AdvertisingWhatsApp() {
               ? l({ es: "¿En qué te ayudamos?", en: "How can we help?" })
               : chosenPlan
                 ? l({ es: "Último paso", en: "Last step" })
-                : request.plan
+                : boughtSpot
+                  ? l({ es: "Estás comprando este aviso", en: "You're buying this ad" })
+                  : request.plan
                   ? l({ es: "Publica tu negocio", en: "Publish your business" })
                   : l({ es: "Elige tu aviso", en: "Choose your ad" })}
           </DialogTitle>
@@ -344,6 +499,54 @@ export function AdvertisingWhatsApp() {
                 {l({ es: "Volver", en: "Back" })}
               </button>
             </div>
+          ) : showPlans && boughtSpot && boughtPlan ? (
+            <div className="mt-4">
+              <div className={`rounded-2xl bg-gradient-to-br ${spotBackground(boughtSpot)} p-5 text-white shadow-elegant`}>
+                <p className="text-base font-bold">
+                  {l({
+                    es: `Aviso grande · Espacio ${boughtSpot.number} de ${adSpots.length}`,
+                    en: `Large ad · Space ${boughtSpot.number} of ${adSpots.length}`,
+                  })}
+                </p>
+                <p className="mt-2 font-display text-2xl font-extrabold leading-tight">
+                  {l({ es: "Tu negocio aquí,", en: "Your business here," })} {spotPlace(boughtSpot, lang, tx)}
+                </p>
+                {boughtSpot.plan === "preferente" && (
+                  <p className="mt-2 flex items-center gap-1.5 text-base font-bold">
+                    <Star className="size-4 shrink-0 fill-current" aria-hidden="true" />
+                    {l({ es: "Mejor ubicación: uno de los 2 primeros", en: "Best spot: one of the first 2" })}
+                  </p>
+                )}
+              </div>
+              <p className="mt-4 text-lg text-foreground">
+                <strong>{l({ es: "Valor mensual:", en: "Monthly price:" })}</strong> {boughtPlan.price} + {l({ es: "IVA", en: "VAT" })} {boughtPlan.tax}
+              </p>
+              <p className="mb-2 text-lg text-foreground">
+                <strong>{l({ es: "Total:", en: "Total:" })} {boughtPlan.total} {l({ es: "al mes", en: "per month" })}</strong>
+              </p>
+              <p className="text-base text-foreground">
+                {l({
+                  es: "Este espacio queda reservado de forma exclusiva para tu negocio mientras tu suscripción esté activa.",
+                  en: "This space is reserved exclusively for your business while your subscription is active.",
+                })}
+              </p>
+              <section className="mb-4 mt-5 border-t border-border pt-4">
+                <h3 className="text-lg font-bold leading-snug text-foreground">
+                  {l({ es: "Tu compra también incluye", en: "Your purchase also includes" })}
+                </h3>
+                <p className="mb-3 mt-1 text-base text-foreground">
+                  {l({
+                    es: "La publicación de tu negocio en la categoría del servicio que prestas, sin costo adicional.",
+                    en: "A listing for your business in the category of the service you provide, at no extra cost.",
+                  })}
+                </p>
+                {categoryField}
+              </section>
+              {payLink(boughtPlan)}
+              <LargeAdsGuide />
+              <AfterSubscribing />
+              {otherLinks}
+            </div>
           ) : showPlans ? (
             <div className="mt-4">
               <ol className="mb-4 space-y-2">
@@ -359,63 +562,7 @@ export function AdvertisingWhatsApp() {
                   </li>
                 ))}
               </ol>
-              {request.place ? (
-                <p className="mb-4 text-base text-foreground">
-                  {l({ es: "Tu categoría:", en: "Your category:" })} <strong>{tx(request.place)}</strong>
-                </p>
-              ) : (
-                <label className="mb-4 block text-lg font-bold text-foreground">
-                  {l({ es: "¿En qué categoría va tu negocio?", en: "Which category is your business in?" })}
-                  <select
-                    ref={categoryRef}
-                    value={category}
-                    aria-invalid={categoryMissing}
-                    onChange={(event) => {
-                      setCategory(event.target.value);
-                      setCategoryMissing(false);
-                    }}
-                    className={`mt-1.5 block min-h-12 w-full rounded-xl border bg-card px-3 text-base font-normal text-foreground ${
-                      categoryMissing ? "border-red-600 ring-1 ring-red-600" : "border-border"
-                    }`}
-                  >
-                    <option value="">{l({ es: "Elige tu categoría", en: "Choose your category" })}</option>
-                    {businessGroups.map((group) => (
-                      <option key={group.key} value={group.title}>
-                        {tx(group.title)}
-                      </option>
-                    ))}
-                    <option value={otherCategory.es}>{l(otherCategory)}</option>
-                  </select>
-                  {categoryMissing && !isNewCategory && (
-                    <span role="alert" className="mt-1.5 block text-base font-semibold text-red-700">
-                      {l({ es: "Elige tu categoría para poder pagar.", en: "Choose your category before paying." })}
-                    </span>
-                  )}
-                </label>
-              )}
-              {isNewCategory && (
-                <label className="mb-4 block text-base font-semibold text-foreground">
-                  {l({ es: "Escribe tu rubro y creamos la categoría:", en: "Tell us your trade and we'll create the category:" })}
-                  <input
-                    ref={newCategoryRef}
-                    value={newCategory}
-                    maxLength={60}
-                    aria-invalid={categoryMissing}
-                    onChange={(event) => {
-                      setNewCategory(event.target.value);
-                      setCategoryMissing(false);
-                    }}
-                    className={`mt-1.5 block min-h-12 w-full rounded-xl border bg-card px-3 text-base font-normal text-foreground ${
-                      categoryMissing ? "border-red-600 ring-1 ring-red-600" : "border-border"
-                    }`}
-                  />
-                  {categoryMissing && (
-                    <span role="alert" className="mt-1.5 block text-base font-semibold text-red-700">
-                      {l({ es: "Escribe tu rubro para poder pagar.", en: "Enter your trade before paying." })}
-                    </span>
-                  )}
-                </label>
-              )}
+              {categoryField}
               <ul className="space-y-3">
                 {visiblePlans.map((plan) => (
                   <li key={plan.key} className="rounded-2xl border border-border bg-background p-4 shadow-soft">
@@ -446,48 +593,13 @@ export function AdvertisingWhatsApp() {
                         </select>
                       </label>
                     )}
-                    <a
-                      href={plan.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(event) => {
-                        if (!chosenCategory) {
-                          event.preventDefault();
-                          setCategoryMissing(true);
-                          const field = isNewCategory ? newCategoryRef.current : categoryRef.current;
-                          field?.focus({ preventScroll: true });
-                          field?.scrollIntoView({ block: "center" });
-                          return;
-                        }
-                        trackEvent("advertising_click", { action_type: `pay_${plan.key}` });
-                        setChosen(plan.key);
-                      }}
-                      className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground"
-                    >
-                      {l({ es: "Pagar", en: "Pay" })} {plan.total} {l({ es: "al mes", en: "per month" })}
-                    </a>
+                    {payLink(plan)}
                   </li>
                 ))}
               </ul>
+              {visiblePlans.length > 1 && <LargeAdsGuide />}
               <AfterSubscribing />
-              {request.plan && (
-                <button
-                  type="button"
-                  onClick={() => setRequest({ ...request, plan: undefined })}
-                  className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-background px-4 text-base font-semibold text-foreground"
-                >
-                  {l({ es: "Ver los otros avisos", en: "See the other ads" })}
-                </button>
-              )}
-              <a
-                href={whatsAppLink(l(options[0].message))}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_business" })}
-                className="mt-2 flex min-h-11 items-center justify-center text-base font-semibold text-primary"
-              >
-                {l({ es: "Tengo una pregunta", en: "I have a question" })}
-              </a>
+              {otherLinks}
             </div>
           ) : (
             <ul className="mt-5 space-y-3">

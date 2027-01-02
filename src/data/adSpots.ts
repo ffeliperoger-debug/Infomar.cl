@@ -32,3 +32,8 @@ export function spotPlace(spot: AdSpot, lang: string, tx: (text: string) => stri
   if (!spot.near) return lang === "EN" ? "at the end of the guide" : "al final de la guía";
   return lang === "EN" ? `next to ${tx(spot.near.title)}` : `junto a ${spot.near.title}`;
 }
+
+const backgrounds = ["from-coral to-amber-500", "from-cyan-500 to-blue-700", "from-emerald-500 to-teal-700"];
+
+/** Color del aviso. La ventana de compra usa el mismo, para que se reconozca el que se tocó. */
+export const spotBackground = (spot: AdSpot) => backgrounds[(spot.number - 1) % backgrounds.length];
