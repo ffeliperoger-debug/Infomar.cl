@@ -186,7 +186,7 @@ export function BusScheduleModal({ open, location, onClose }: Props) {
                             {item.time}
                           </span>
                           <span className="min-w-0 text-sm text-foreground">
-                            {item.stops.join(" · ")}
+                            {[route.from, ...item.stops].join(" · ")}
                             {missesStop && (
                               <span className="mt-0.5 block text-xs font-bold text-destructive">
                                 {tx("No llega a")} {route.mustReach}
