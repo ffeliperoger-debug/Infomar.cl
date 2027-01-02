@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowLeft, BriefcaseBusiness, ChevronRight, Lightbulb, Star, Store, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { advertiseEvent, type AdvertiseRequest } from "@/lib/advertise";
-import { adSpots, spotBackground, spotPlace } from "@/data/adSpots";
+import { adSpots, spotBackground, spotPlace, type AdSpot } from "@/data/adSpots";
 import { trackEvent } from "@/lib/analytics";
 import { businessGroups, whatsAppLink } from "@/lib/business";
 import { useI18n } from "@/store/i18n";
@@ -59,7 +59,7 @@ const adPlans = [
   {
     key: "preferente",
     name: { es: "Aviso grande, mejor ubicación", en: "Large ad, best spot" },
-    detail: { es: "Los 2 primeros avisos de la guía. También sales en tu categoría", en: "The first 2 ads in the guide. You also appear in your category" },
+    detail: { es: "Espacios 1 y 2: los primeros avisos que ve la persona al recorrer la guía.", en: "Spaces 1 and 2: the first ads people see as they browse the guide." },
     price: "$29.990",
     tax: "$5.698",
     total: "$35.688",
@@ -68,7 +68,7 @@ const adPlans = [
   {
     key: "entre-categorias",
     name: { es: "Aviso grande", en: "Large ad" },
-    detail: { es: "Más abajo en la guía. También sales en tu categoría", en: "Further down the guide. You also appear in your category" },
+    detail: { es: `Espacios 3 al ${adSpots.length}: el mismo aviso grande, ubicado más abajo en la guía.`, en: `Spaces 3 to ${adSpots.length}: the same large ad, further down the guide.` },
     price: "$19.990",
     tax: "$3.798",
     total: "$23.788",
@@ -87,6 +87,17 @@ const steps = [
     es: "Preparamos tu aviso, te lo mostramos y lo publicamos.",
     en: "We prepare your ad, show it to you and publish it.",
   },
+];
+
+/** El mismo proceso cuando la persona todavía no ha elegido su aviso. */
+const fullSteps = [
+  { es: "Elige la categoría de tu negocio.", en: "Choose your business category." },
+  {
+    es: "Elige tu aviso: en tu categoría o un aviso grande. Si es grande, elige también su ubicación.",
+    en: "Choose your ad: in your category or a large ad. For a large ad, also choose its location.",
+  },
+  { es: "Paga la suscripción mensual en Mercado Pago.", en: "Pay the monthly subscription on Mercado Pago." },
+  ...steps.slice(1),
 ];
 
 /** Qué pasa cuando el negocio ya se suscribió. */
@@ -184,6 +195,28 @@ function AfterSubscribing() {
         ))}
       </ol>
     </section>
+  );
+}
+
+/** El aviso grande tal como se ve en la guía: mismo color, número y lugar. */
+function SpotPreview({ spot }: { spot: AdSpot }) {
+  const { lang, tx } = useI18n();
+  const es = lang === "ES";
+  return (
+    <div className={`rounded-2xl bg-gradient-to-br ${spotBackground(spot)} p-5 text-white shadow-elegant`}>
+      <p className="text-base font-bold">
+        {es ? `Aviso grande · Espacio ${spot.number} de ${adSpots.length}` : `Large ad · Space ${spot.number} of ${adSpots.length}`}
+      </p>
+      <p className="mt-2 font-display text-2xl font-extrabold leading-tight">
+        {es ? "Tu negocio aquí," : "Your business here,"} {spotPlace(spot, lang, tx)}
+      </p>
+      {spot.plan === "preferente" && (
+        <p className="mt-2 flex items-center gap-1.5 text-base font-bold">
+          <Star className="size-4 shrink-0 fill-current" aria-hidden="true" />
+          {es ? "Mejor ubicación: uno de los 2 primeros" : "Best spot: one of the first 2"}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -501,23 +534,7 @@ export function AdvertisingWhatsApp() {
             </div>
           ) : showPlans && boughtSpot && boughtPlan ? (
             <div className="mt-4">
-              <div className={`rounded-2xl bg-gradient-to-br ${spotBackground(boughtSpot)} p-5 text-white shadow-elegant`}>
-                <p className="text-base font-bold">
-                  {l({
-                    es: `Aviso grande · Espacio ${boughtSpot.number} de ${adSpots.length}`,
-                    en: `Large ad · Space ${boughtSpot.number} of ${adSpots.length}`,
-                  })}
-                </p>
-                <p className="mt-2 font-display text-2xl font-extrabold leading-tight">
-                  {l({ es: "Tu negocio aquí,", en: "Your business here," })} {spotPlace(boughtSpot, lang, tx)}
-                </p>
-                {boughtSpot.plan === "preferente" && (
-                  <p className="mt-2 flex items-center gap-1.5 text-base font-bold">
-                    <Star className="size-4 shrink-0 fill-current" aria-hidden="true" />
-                    {l({ es: "Mejor ubicación: uno de los 2 primeros", en: "Best spot: one of the first 2" })}
-                  </p>
-                )}
-              </div>
+              <SpotPreview spot={boughtSpot} />
               <p className="mt-4 text-lg text-foreground">
                 <strong>{l({ es: "Valor mensual:", en: "Monthly price:" })}</strong> {boughtPlan.price} + {l({ es: "IVA", en: "VAT" })} {boughtPlan.tax}
               </p>
@@ -549,8 +566,11 @@ export function AdvertisingWhatsApp() {
             </div>
           ) : showPlans ? (
             <div className="mt-4">
-              <ol className="mb-4 space-y-2">
-                {steps.map((step, index) => (
+              <h3 className="mb-2 text-lg font-bold leading-snug text-foreground">
+                {l({ es: "Proceso para publicar tu negocio", en: "How to publish your business" })}
+              </h3>
+              <ol className="mb-5 space-y-2">
+                {(request.plan ? steps : fullSteps).map((step, index) => (
                   <li key={step.es} className="flex items-start gap-2.5 text-base leading-snug text-foreground">
                     <span
                       aria-hidden="true"
@@ -564,40 +584,70 @@ export function AdvertisingWhatsApp() {
               </ol>
               {categoryField}
               <ul className="space-y-3">
-                {visiblePlans.map((plan) => (
-                  <li key={plan.key} className="rounded-2xl border border-border bg-background p-4 shadow-soft">
-                    <p className="text-lg font-bold leading-snug text-foreground">{l(plan.name)}</p>
-                    <p className="text-sm text-foreground/75">{l(plan.detail)}</p>
-                    <p className="mt-2 text-base text-foreground">
-                      <strong>{l({ es: "Valor mensual:", en: "Monthly price:" })}</strong> {plan.price} + {l({ es: "IVA", en: "VAT" })} {plan.tax}
-                    </p>
-                    <p className="text-base text-foreground">
-                      {l({ es: "Se paga con una suscripción mensual.", en: "Paid through a monthly subscription." })}
-                    </p>
-                    {spotsFor(plan.key).length > 0 && (
-                      <label className="mt-3 block text-base font-semibold text-foreground">
-                        {l({
-                          es: `Hay ${spotsFor(plan.key).length} espacios. Elige junto a qué sección:`,
-                          en: `There are ${spotsFor(plan.key).length} spaces. Choose the section next to it:`,
-                        })}
-                        <select
-                          value={spotFor(plan.key)?.number}
-                          onChange={(event) => setSpots({ ...spots, [plan.key]: Number(event.target.value) })}
-                          className="mt-1.5 block min-h-12 w-full rounded-xl border border-border bg-card px-3 text-base font-normal text-foreground"
-                        >
-                          {spotsFor(plan.key).map((spot) => (
-                            <option key={spot.number} value={spot.number}>
-                              {spot.number}. {spot.near ? tx(spot.near.title) : l({ es: "Al final de la guía", en: "End of the guide" })}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    )}
-                    {payLink(plan)}
-                  </li>
-                ))}
+                {visiblePlans.map((plan) => {
+                  const spot = spotFor(plan.key);
+                  return (
+                    <Fragment key={plan.key}>
+                      {plan.key === "preferente" && visiblePlans.length > 1 && (
+                        <li className="pt-4">
+                          <h3 className="font-display text-xl font-extrabold leading-tight text-foreground">
+                            {l({ es: "Avisos grandes", en: "Large ads" })}
+                          </h3>
+                          <p className="mt-1 text-base leading-snug text-foreground">
+                            {l({
+                              es: `Son anuncios destacados que se ven al recorrer la página, sin entrar a una categoría. Hay uno cada 3 categorías de servicios y los últimos van al final de la guía. Son ${adSpots.length} espacios y cada uno es de un solo negocio.`,
+                              en: `These are featured ads, visible while browsing the page without opening a category. There is one after every 3 service categories, and the last ones are at the end of the guide. There are ${adSpots.length} spaces, each for a single business.`,
+                            })}
+                          </p>
+                        </li>
+                      )}
+                      <li className="rounded-2xl border border-border bg-background p-4 shadow-soft">
+                        <p className="text-lg font-bold leading-snug text-foreground">{l(plan.name)}</p>
+                        <p className={spot ? "text-base leading-snug text-foreground" : "text-sm text-foreground/75"}>{l(plan.detail)}</p>
+                        {spot && (
+                          <>
+                            <label className="mb-3 mt-3 block text-base font-semibold text-foreground">
+                              {l({ es: "Elige junto a qué sección va tu aviso:", en: "Choose the section your ad goes next to:" })}
+                              <select
+                                value={spot.number}
+                                onChange={(event) => setSpots({ ...spots, [plan.key]: Number(event.target.value) })}
+                                className="mt-1.5 block min-h-12 w-full rounded-xl border border-border bg-card px-3 text-base font-normal text-foreground"
+                              >
+                                {spotsFor(plan.key).map((item) => (
+                                  <option key={item.number} value={item.number}>
+                                    {item.number}. {item.near ? tx(item.near.title) : l({ es: "Al final de la guía", en: "End of the guide" })}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                            <p className="mb-1.5 text-base text-foreground">{l({ es: "Así se verá en la guía:", en: "How it will look in the guide:" })}</p>
+                            <SpotPreview spot={spot} />
+                          </>
+                        )}
+                        <p className={`${spot ? "mt-3" : "mt-2"} text-base text-foreground`}>
+                          <strong>{l({ es: "Valor mensual:", en: "Monthly price:" })}</strong> {plan.price} + {l({ es: "IVA", en: "VAT" })} {plan.tax}
+                        </p>
+                        <p className="text-base font-bold text-foreground">
+                          Total: {plan.total} {l({ es: "al mes", en: "per month" })}
+                        </p>
+                        <p className="text-base text-foreground">
+                          {l({ es: "Se paga con una suscripción mensual.", en: "Paid through a monthly subscription." })}
+                        </p>
+                        {spot && (
+                          <p className="mt-2 text-base leading-snug text-foreground">
+                            <strong>{l({ es: "También incluye:", en: "Also includes:" })}</strong>{" "}
+                            {l({
+                              es: "la publicación en la categoría de tu servicio, sin costo adicional.",
+                              en: "a listing in your service category, at no extra cost.",
+                            })}
+                          </p>
+                        )}
+                        {payLink(plan)}
+                      </li>
+                    </Fragment>
+                  );
+                })}
               </ul>
-              {visiblePlans.length > 1 && <LargeAdsGuide />}
               <AfterSubscribing />
               {otherLinks}
             </div>
