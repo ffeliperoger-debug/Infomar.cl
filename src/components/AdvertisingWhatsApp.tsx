@@ -138,6 +138,8 @@ export function AdvertisingWhatsApp() {
   const { lang, tx } = useI18n();
   const [open, setOpen] = useState(false);
   const [showPlans, setShowPlans] = useState(false);
+  /** La bienvenida va solo en la primera pantalla que ve la persona. */
+  const [welcome, setWelcome] = useState(true);
   const [chosen, setChosen] = useState<string | null>(null);
   const l = <T,>(text: { es: T; en: T }) => (lang === "ES" ? text.es : text.en);
   const { location } = useLocation();
@@ -181,6 +183,7 @@ export function AdvertisingWhatsApp() {
     const onAdvertise = (event: Event) => {
       event.preventDefault();
       showAds((event as CustomEvent<AdvertiseRequest>).detail);
+      setWelcome(true);
       setOpen(true);
     };
     window.addEventListener(advertiseEvent, onAdvertise);
@@ -193,6 +196,7 @@ export function AdvertisingWhatsApp() {
         type="button"
         onClick={() => {
           setShowPlans(false);
+          setWelcome(true);
           setOpen(true);
         }}
         aria-haspopup="dialog"
@@ -213,6 +217,19 @@ export function AdvertisingWhatsApp() {
           >
             <X className="size-5" />
           </button>
+          {welcome && !chosenPlan && (
+            <div className="mb-5">
+              <p className="pr-14 font-display text-2xl font-extrabold leading-tight text-foreground">
+                {l({ es: "¡Te damos la bienvenida a Infomar!", en: "Welcome to Infomar!" })}
+              </p>
+              <p className="mt-2 text-base leading-snug text-foreground">
+                {l({
+                  es: "Nuestra plataforma está en su etapa inicial. Actualizamos sus contenidos y optimizamos sus funciones de manera continua.",
+                  en: "Our platform is in its initial stage. We continuously update its content and optimise its features.",
+                })}
+              </p>
+            </div>
+          )}
           <DialogTitle className="pr-14 font-display text-2xl font-extrabold leading-tight text-foreground">
             {!showPlans
               ? l({ es: "¿En qué te ayudamos?", en: "How can we help?" })
@@ -436,6 +453,7 @@ export function AdvertisingWhatsApp() {
                         event.preventDefault();
                         trackEvent("advertising_click", { action_type: "view_plans" });
                         showAds({});
+                        setWelcome(false);
                         return;
                       }
                       trackEvent("advertising_click", { action_type: `whatsapp_${option.key}` });
