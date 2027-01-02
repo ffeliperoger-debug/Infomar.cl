@@ -356,6 +356,7 @@ export const categories: Category[] = [
     items: [
       { name: "Horario de los buses", action: "bus-schedule" },
       { name: "Terminal de buses" },
+      { name: "Estación de trenes", locations: ["cobquecura"] },
       { name: "Taxis" },
       { name: "Grúas" },
       { name: "Fletes" },

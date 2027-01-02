@@ -458,6 +458,24 @@ const publicPlaces: Record<string, PublicPlace | PublicPlace[]> = {
     mapsQuery: "",
   },
   // Fuente: aeropuertocarrielsur.cl. Revisado el 2027-01-01.
+  // Fuente: efe.cl, página de la estación (2027-01-02).
+  "Estación de trenes": {
+    id: "estacion-trenes-chillan",
+    name: "Estación de trenes de Chillán",
+    icon: TrainFront,
+    color: "from-blue-600 to-indigo-800",
+    description: "Trenes entre Chillán y Estación Central, en Santiago. En la página de EFE puedes ver los horarios y comprar pasajes.",
+    hours: "Boletería: lunes a viernes, 07:00 a 18:30. Sábado y domingo, 07:00 a 18:00",
+    address: "Av. Brasil con Libertad, Chillán",
+    phone: "+56 2 2585 5000",
+    whatsapp: "56958879874",
+    facebook: "https://www.facebook.com/EFEChillan1",
+    instagram: "https://www.instagram.com/efecentral",
+    website: "https://www.efe.cl/nuestros-servicios/tren-chillan/",
+    websiteLabel: "Ver horarios y pasajes",
+    mapsQuery: "-36.603801,-72.111839",
+    locations: ["cobquecura"],
+  },
   // Fuente: aeropuertosantiagodechile.cl (2027-01-01).
   "Aeropuerto de Santiago": {
     id: "aeropuerto-santiago",
