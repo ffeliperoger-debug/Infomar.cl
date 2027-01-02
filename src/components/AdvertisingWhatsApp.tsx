@@ -89,6 +89,31 @@ const steps = [
   },
 ];
 
+/** Qué pasa cuando el negocio ya se suscribió. */
+const afterSteps = [
+  {
+    es: "Nos envías tus datos por WhatsApp y nos indicas si necesitas boleta o factura. La factura se envía después.",
+    en: "You send us your details on WhatsApp and tell us whether you need a receipt (boleta) or an invoice (factura). Invoices are sent later.",
+  },
+  {
+    es: "Revisamos tu pago y tus datos. Si falta algo, te escribimos por WhatsApp.",
+    en: "We check your payment and details. If anything is missing, we message you on WhatsApp.",
+  },
+  {
+    es: "Preparamos tu aviso y te lo mostramos por WhatsApp.",
+    en: "We prepare your ad and show it to you on WhatsApp.",
+  },
+  { es: "Cuando lo apruebas, lo publicamos en la guía.", en: "Once you approve it, we publish it in the guide." },
+  {
+    es: "Tu aviso sigue publicado mientras tu suscripción esté activa. El cobro es automático cada mes.",
+    en: "Your ad stays published while your subscription is active. You're charged automatically each month.",
+  },
+  {
+    es: "Puedes cancelar cuando quieras y no se te cobran más meses.",
+    en: "You can cancel at any time and won't be charged for further months.",
+  },
+];
+
 /** Para los negocios que no calzan en ninguna categoría. */
 const otherCategory = { es: "No está: creamos una nueva", en: "Not listed: we'll create it" };
 
@@ -107,6 +132,8 @@ const paidMessage = {
     "Horario: ",
     "Qué ofrezco: ",
     "Teléfono, WhatsApp y redes: ",
+    "Boleta o factura: ",
+    "Si es factura, RUT, razón social y giro: ",
     "",
     "Adjunto el comprobante, mi logo y fotos (5 si es comida o alojamiento, 3 en otros rubros). Autorizo a Infomar a publicarlos.",
   ],
@@ -123,6 +150,8 @@ const paidMessage = {
     "Opening hours: ",
     "What I offer: ",
     "Phone, WhatsApp and social media: ",
+    "Receipt (boleta) or invoice (factura): ",
+    "If invoice, RUT, company name and line of business: ",
     "",
     "I'm attaching the receipt, my logo and photos (5 for food or lodging, 3 for other businesses). I authorise Infomar to publish them.",
   ],
@@ -133,6 +162,30 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
     <path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .79.8-2.93-.2-.32A8.2 8.2 0 1 1 12 20.2Zm4.7-6.1c-.26-.13-1.5-.74-1.74-.82-.23-.09-.4-.13-.57.13-.17.25-.66.82-.8.99-.15.17-.3.19-.55.06-.25-.12-1.07-.4-2.04-1.26-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.1-.52.12-.11.26-.29.39-.44.12-.15.17-.25.25-.42.08-.17.04-.32-.02-.44-.06-.13-.57-1.38-.79-1.88-.2-.5-.41-.43-.57-.44h-.49c-.17 0-.44.06-.67.32s-.89.87-.89 2.11.91 2.45 1.04 2.62c.12.17 1.78 2.72 4.32 3.82.6.26 1.07.42 1.44.53.6.19 1.15.16 1.59.1.48-.08 1.5-.62 1.72-1.21.21-.59.21-1.1.15-1.21-.07-.11-.24-.17-.49-.3Z" />
   </svg>
 );
+
+function AfterSubscribing() {
+  const { lang } = useI18n();
+  return (
+    <section className="mt-5 rounded-2xl border border-border bg-background p-4">
+      <h3 className="text-lg font-bold leading-snug text-foreground">
+        {lang === "ES" ? "Después de suscribirte" : "After you subscribe"}
+      </h3>
+      <ol className="mt-3 space-y-2.5">
+        {afterSteps.map((step, index) => (
+          <li key={step.es} className="flex items-start gap-2.5 text-base leading-snug text-foreground">
+            <span
+              aria-hidden="true"
+              className="grid size-6 shrink-0 place-items-center rounded-full bg-green-700 text-sm font-bold text-white"
+            >
+              {index + 1}
+            </span>
+            {lang === "ES" ? step.es : step.en}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
 export function AdvertisingWhatsApp() {
   const { lang, tx } = useI18n();
@@ -269,8 +322,8 @@ export function AdvertisingWhatsApp() {
               </a>
               <p className="mt-3 text-base text-foreground/75">
                 {l({
-                  es: "Se abre WhatsApp con el mensaje listo. Completa tus datos y agrega el comprobante, tu logo y tus fotos. Con eso preparamos tu aviso, te lo mostramos y lo publicamos.",
-                  en: "WhatsApp opens with the message ready. Fill in your details and add the receipt, your logo and photos. We then prepare your ad, show it to you and publish it.",
+                  es: "Se abre WhatsApp con el mensaje listo. Completa tus datos y agrega el comprobante, tu logo y tus fotos.",
+                  en: "WhatsApp opens with the message ready. Fill in your details and add the receipt, your logo and photos.",
                 })}
               </p>
               <a
@@ -281,6 +334,7 @@ export function AdvertisingWhatsApp() {
               >
                 {l({ es: "Abrir el pago de nuevo", en: "Open the payment again" })}
               </a>
+              <AfterSubscribing />
               <button
                 type="button"
                 onClick={() => setChosen(null)}
@@ -415,12 +469,7 @@ export function AdvertisingWhatsApp() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-base text-foreground">
-                {l({
-                  es: "Es una suscripción: el cobro es automático cada mes.",
-                  en: "It's a subscription: you're charged automatically each month.",
-                })}
-              </p>
+              <AfterSubscribing />
               {request.plan && (
                 <button
                   type="button"
