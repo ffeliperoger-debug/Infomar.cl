@@ -85,10 +85,10 @@ function CategorySection({ groupKey, jobs, category, showTitle, onItemOpen }: Se
           >
             <span className="min-w-0">{name}</span>
             <span className="flex shrink-0 items-center gap-2">
-              {it.businesses && (
-                <span className="rounded-md bg-primary/10 px-2.5 py-0.5 text-base font-bold text-primary tabular-nums">{it.businesses.length}</span>
+              {/* Sin negocios reales se cuentan las fichas de ejemplo, que lo dicen al abrirlas. */}
+              {!jobs && (
+                <span className="rounded-md bg-primary/10 px-2.5 py-0.5 text-base font-bold text-primary tabular-nums">{it.businesses?.length ?? it.exampleCount ?? 1}</span>
               )}
-              {!it.businesses && !jobs && <span className="rounded-md bg-primary/10 px-2 py-0.5 text-sm font-bold text-primary">{tx("Ejemplo")}</span>}
               <ChevronRight className="size-5 text-primary" aria-hidden="true" />
             </span>
           </button>

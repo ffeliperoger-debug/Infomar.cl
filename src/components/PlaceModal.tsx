@@ -167,6 +167,7 @@ export function PlaceModal({ place, onClose }: Props) {
               <div className="space-y-3 pb-24 text-sm text-foreground/80">
                 <p className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary" /> {l("Aquí va el teléfono", "The phone number goes here")}</p>
                 <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" /> {l("Aquí va la dirección", "The address goes here")}</p>
+                <p className="flex items-center gap-2"><Instagram className="w-4 h-4 shrink-0 text-primary" /> {l("Aquí van sus redes: Facebook, Instagram y WhatsApp", "Social media goes here: Facebook, Instagram and WhatsApp")}</p>
               </div>
           )}
 

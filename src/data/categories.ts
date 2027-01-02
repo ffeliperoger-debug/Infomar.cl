@@ -32,6 +32,8 @@ export interface CategoryItem {
   note?: string;
   /** Sin datos reales todavía: espacio libre para un negocio, o información pública por completar. */
   status?: "available" | "soon";
+  /** Fichas de ejemplo que se muestran mientras no haya negocios publicados. Si falta, es una. */
+  exampleCount?: number;
   /** Negocios publicados en este rubro para la localidad. */
   businesses?: Business[];
   url?: string;

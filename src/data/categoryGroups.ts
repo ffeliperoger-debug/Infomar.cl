@@ -31,6 +31,8 @@ export interface CategoryGroup {
   publicInfo?: boolean;
   /** Datos de trabajo: publicar es gratis y no se ofrece como espacio pagado. */
   jobs?: boolean;
+  /** Rubros donde se anotan muchos negocios: el ejemplo es un listado con esta cantidad. */
+  exampleCount?: number;
   sections: GroupSection[];
 }
 
@@ -85,17 +87,17 @@ export const categoryGroups: CategoryGroup[] = [
     ],
   },
   { key: "transporte", title: "Transporte", icon: Bus, accent: "from-yellow-500 to-amber-600", sections: [{ category: "transporte" }] },
-  { key: "restaurantes", title: "Restaurantes y comida rápida", icon: UtensilsCrossed, accent: "from-orange-400 to-red-500", sections: [{ category: "restaurantes", trades: ["Restaurantes", "Comida rápida y delivery"] }] },
+  { key: "restaurantes", exampleCount: 5, title: "Restaurantes y comida rápida", icon: UtensilsCrossed, accent: "from-orange-400 to-red-500", sections: [{ category: "restaurantes", trades: ["Restaurantes", "Comida rápida y delivery"] }] },
   { key: "cafeterias", title: "Cafeterías y pastelerías", icon: Coffee, accent: "from-amber-500 to-orange-700", sections: [{ category: "vida-nocturna", trades: ["Cafetería", "Pastelería", "Panadería", "Tostaduría de café"] }] },
   { key: "tiendas", title: "Supermercados y tiendas", icon: Store, accent: "from-fuchsia-500 to-purple-600", sections: [{ category: "tiendas", filter: except("Farmacias 24h") }] },
-  { key: "hoteles", title: "Hoteles y hostales", icon: BedDouble, accent: "from-rose-400 to-pink-500", sections: [{ category: "hospedajes", trades: ["Hotel", "Hostal", "Residencial", "Casa de huéspedes", "Camping", "Glamping y domos"] }] },
+  { key: "hoteles", exampleCount: 5, title: "Hoteles y hostales", icon: BedDouble, accent: "from-rose-400 to-pink-500", sections: [{ category: "hospedajes", trades: ["Hotel", "Hostal", "Residencial", "Casa de huéspedes", "Camping", "Glamping y domos"] }] },
   {
-    key: "cabanas", title: "Cabañas por día", icon: Warehouse, accent: "from-lime-500 to-green-600",
+    key: "cabanas", exampleCount: 5, title: "Cabañas por día", icon: Warehouse, accent: "from-lime-500 to-green-600",
     sections: [{ category: "arriendo-cabanas" }],
   },
   { key: "arriendo-ano", title: "Arriendo por año", icon: Home, accent: "from-cyan-500 to-blue-600", sections: [{ category: "arriendo-ano" }] },
   {
-    key: "venta-propiedades", title: "Venta de terrenos y casas", icon: MapPinned, accent: "from-amber-600 to-yellow-700",
+    key: "venta-propiedades", exampleCount: 5, title: "Venta de terrenos y casas", icon: MapPinned, accent: "from-amber-600 to-yellow-700",
     sections: [
       {
         category: "arriendo-ano",
@@ -160,7 +162,8 @@ function withStatus(item: CategoryItem, group: CategoryGroup, location: Location
   if (businesses.length) return { ...item, businesses };
   const hasRealData = item.url || item.action || item.meta || item.name === "Municipalidad" || publicPlace;
   if (hasRealData) return item;
-  return { ...item, status: group.publicInfo || publicNames.includes(item.name) ? "soon" : "available" };
+  if (group.publicInfo || publicNames.includes(item.name)) return { ...item, status: "soon" };
+  return { ...item, status: "available", exampleCount: group.exampleCount };
 }
 
 /** Secciones de un grupo con los datos de la localidad y sin servicios repetidos. */

@@ -248,6 +248,8 @@ export const english: Record<string, string> = {
   "Busca por región y comuna la farmacia que está de turno hoy. También puedes preguntar por teléfono a Salud Responde.": "Search by region and district for today's on-duty pharmacy. You can also ask Salud Responde by phone.",
   "Salud Responde atiende las 24 horas": "Salud Responde is available 24 hours",
   "Ver farmacias": "Find pharmacies",
+  "09:00 a 21:00. Puede cambiar según el día": "09:00 to 21:00. May vary by day",
+  "09:00 a 19:00. Puede cambiar según el día": "09:00 to 19:00. May vary by day",
   "Aeropuerto Carriel Sur": "Carriel Sur Airport",
   "Aeropuerto de Concepción, ubicado en Talcahuano. En su página puedes ver las llegadas y salidas.": "Concepción's airport, located in Talcahuano. Check arrivals and departures on its website.",
   "Metro de Santiago": "Santiago Metro",

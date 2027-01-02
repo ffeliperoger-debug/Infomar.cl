@@ -21,6 +21,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { LocationProvider, useLocation } from "@/store/location";
 import { I18nProvider } from "@/store/i18n";
 import type { Business } from "@/data/businesses";
+import { examples } from "@/data/examples";
 import { places, type Place } from "@/data/places";
 import { getPublicPlace } from "@/data/publicPlaces";
 import type { Category, CategoryItem } from "@/data/categories";
@@ -76,17 +77,20 @@ const fallbackImages = [
 ];
 
 function buildPlaceFromBusiness(business: Business, location: LocationData): Place {
-  const { name, service, photos, description, hours, address, ...contact } = business;
+  const { name, service, photos, description, hours, address, map, ...contact } = business;
+  const drawing = business.logo ? undefined : examples[service];
   return {
     ...contact,
     id: `negocio-${slugify(name)}`,
     name,
     category: service,
+    icon: drawing?.icon,
+    color: drawing?.color,
     images: photos,
     description: description ?? "",
     hours: hours ?? "",
     address: address ?? "",
-    mapsQuery: address ? encodeURIComponent(`${address}, ${location.label}`) : "",
+    mapsQuery: encodeURIComponent(map ?? address ?? ""),
   };
 }
 
@@ -228,7 +232,7 @@ function Index() {
 
 function IndexInner() {
   const [place, setPlace] = useState<Place | null>(null);
-  const [listing, setListing] = useState<{ service: string; businesses: Business[] } | null>(null);
+  const [listing, setListing] = useState<{ service: string; businesses: Business[]; example?: Place; exampleCount?: number } | null>(null);
   const [uvOpen, setUvOpen] = useState(false);
   const [moonOpen, setMoonOpen] = useState(false);
   const [tideOpen, setTideOpen] = useState(false);
@@ -267,7 +271,13 @@ function IndexInner() {
       return;
     }
 
-    setPlace(buildPlaceFromItem(item, category, location));
+    const itemPlace = buildPlaceFromItem(item, category, location);
+    if (itemPlace.exampleHref && (item.exampleCount ?? 1) > 1) {
+      setListing({ service: item.name, businesses: [], example: itemPlace, exampleCount: item.exampleCount });
+      return;
+    }
+
+    setPlace(itemPlace);
   };
 
   return (
@@ -289,6 +299,8 @@ function IndexInner() {
           service={listing.service}
           place={location.label}
           businesses={listing.businesses}
+          exampleCount={listing.exampleCount}
+          onSelectExample={() => listing.example && setPlace(listing.example)}
           open={!place}
           onSelect={(business) => setPlace(buildPlaceFromBusiness(business, location))}
           onClose={() => setListing(null)}
