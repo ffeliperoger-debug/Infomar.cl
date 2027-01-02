@@ -90,10 +90,13 @@ export function BusScheduleModal({ open, location, onClose }: Props) {
             </p>
           ) : (
             <>
+              <p className="mt-5 text-sm font-semibold text-foreground">
+                {tx("Elige tu empresa y destino")}
+              </p>
               <div
-                className="mt-5 grid grid-cols-3 gap-2"
+                className="mt-2 grid grid-cols-3 gap-2"
                 role="group"
-                aria-label={tx("Línea de buses")}
+                aria-label={tx("Elige tu empresa y destino")}
               >
                 {companies.map((item) => (
                   <button
@@ -140,7 +143,12 @@ export function BusScheduleModal({ open, location, onClose }: Props) {
                     ))}
                   </div>
 
-                  <div className="mt-4 grid grid-cols-3 gap-2" role="group" aria-label={tx("Día")}>
+                  <p className="mt-5 text-sm font-semibold text-foreground">{tx("Elige tu día")}</p>
+                  <div
+                    className="mt-2 grid grid-cols-3 gap-2"
+                    role="group"
+                    aria-label={tx("Elige tu día")}
+                  >
                     {dayOptions.map((item) => (
                       <button
                         key={item.key}
