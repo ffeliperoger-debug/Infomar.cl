@@ -1,7 +1,7 @@
 import {
   Banknote, BedDouble, Briefcase, Bus, CalendarDays, CloudSun, Coffee, Compass, Dumbbell,
-  GraduationCap, Handshake, HardHat, Home, Landmark, MapPinned, ShieldCheck, Stethoscope, Store, Trees,
-  UtensilsCrossed, Warehouse, Waves, type LucideIcon,
+  Handshake, HardHat, Home, Landmark, MapPinned, ShieldCheck, Stethoscope, Store, Trees,
+  UtensilsCrossed, Waves, type LucideIcon,
 } from "lucide-react";
 import { busesByLocation } from "./buses";
 import { getBusinesses } from "./businesses";
@@ -94,11 +94,7 @@ export const categoryGroups: CategoryGroup[] = [
   { key: "restaurantes", exampleCount: 3, title: "Restaurantes y comida rápida", icon: UtensilsCrossed, accent: "from-orange-400 to-red-500", sections: [{ category: "restaurantes", trades: ["Restaurantes", "Comida rápida y delivery"] }] },
   { key: "cafeterias", title: "Cafeterías y pastelerías", icon: Coffee, accent: "from-amber-500 to-orange-700", sections: [{ category: "vida-nocturna", trades: ["Cafetería", "Pastelería", "Panadería", "Tostaduría de café"] }] },
   { key: "tiendas", title: "Supermercados y tiendas", icon: Store, accent: "from-fuchsia-500 to-purple-600", sections: [{ category: "tiendas", filter: except("Farmacias 24h") }] },
-  { key: "hoteles", exampleCount: 3, title: "Hoteles y hostales", icon: BedDouble, accent: "from-rose-400 to-pink-500", sections: [{ category: "hospedajes", trades: ["Hotel", "Hostal", "Residencial", "Casa de huéspedes", "Camping", "Glamping y domos"] }] },
-  {
-    key: "cabanas", exampleCount: 3, title: "Cabañas por día", icon: Warehouse, accent: "from-lime-500 to-green-600",
-    sections: [{ category: "arriendo-cabanas" }],
-  },
+  { key: "hoteles", exampleCount: 3, title: "Hoteles, cabañas y camping", icon: BedDouble, accent: "from-rose-400 to-pink-500", sections: [{ category: "hospedajes", trades: ["Hotel", "Cabañas por día", "Cabañas por mes", "Hostal", "Camping"] }] },
   { key: "arriendo-ano", title: "Arriendo por año", icon: Home, accent: "from-cyan-500 to-blue-600", sections: [{ category: "arriendo-ano" }] },
   {
     key: "venta-propiedades", exampleCount: 3, title: "Venta de terrenos y casas", icon: MapPinned, accent: "from-amber-600 to-yellow-700",
@@ -153,7 +149,6 @@ export const categoryGroups: CategoryGroup[] = [
       { category: "directorio-local", title: "Otros servicios", filter: except(...constructionNames, ...tradeNames, ...professionalNames, brokerName) },
     ],
   },
-  { key: "educacion", title: "Educación", icon: GraduationCap, accent: "from-blue-400 to-indigo-500", sections: [{ category: "educacion" }] },
   { key: "directorio-local", publicInfo: true, title: "Directorio local", icon: Landmark, accent: "from-blue-500 to-indigo-600", sections: [{ category: "servicios", filter: except(...hospitalNames) }] },
 ];
 

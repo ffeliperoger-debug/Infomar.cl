@@ -4,7 +4,7 @@ import type { Category, CategoryItem } from "@/data/categories";
 import { categoryGroups, getGroupSections } from "@/data/categoryGroups";
 import { useLocation } from "@/store/location";
 import { useI18n } from "@/store/i18n";
-import { adSpots, CATEGORIES_PER_AD, closingSpots } from "@/data/adSpots";
+import { adSpots, closingSpots } from "@/data/adSpots";
 import { AdSlot } from "./AdSlot";
 import { CategoryCard } from "./CategoryCard";
 
@@ -27,8 +27,8 @@ export function CategoryGrid({ onOpenItem }: Props) {
       </div>
 
       <div id="servicios" className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-        {categoryGroups.map((group, i) => {
-          const position = i + 1;
+        {categoryGroups.map((group) => {
+          const spot = adSpots.find((item) => item.near === group);
           return (
             <Fragment key={`${location.key}-${group.key}`}>
               <CategoryCard
@@ -36,9 +36,7 @@ export function CategoryGrid({ onOpenItem }: Props) {
                 sections={getGroupSections(group, location)}
                 onItemOpen={onOpenItem}
               />
-              {position % CATEGORIES_PER_AD === 0 && (
-                <AdSlot index={position / CATEGORIES_PER_AD - 1} spot={adSpots[position / CATEGORIES_PER_AD - 1]} />
-              )}
+              {spot && <AdSlot index={spot.number - 1} spot={spot} />}
             </Fragment>
           );
         })}

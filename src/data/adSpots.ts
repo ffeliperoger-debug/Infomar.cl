@@ -1,8 +1,8 @@
 import { planForAd, type PlanKey } from "@/components/PlanPicker";
 import { categoryGroups, type CategoryGroup } from "@/data/categoryGroups";
 
-/** Va un aviso publicitario después de cada 3 categorías. */
-export const CATEGORIES_PER_AD = 3;
+/** Va un aviso publicitario después de cada 3 categorías, y otro después de la última. */
+const CATEGORIES_PER_AD = 3;
 
 /** Avisos al final de la guía, después de la última categoría. */
 const CLOSING_ADS = 3;
@@ -16,7 +16,7 @@ export interface AdSpot {
 }
 
 const betweenCategories: AdSpot[] = categoryGroups
-  .filter((_, index) => (index + 1) % CATEGORIES_PER_AD === 0)
+  .filter((_, index) => (index + 1) % CATEGORIES_PER_AD === 0 || index === categoryGroups.length - 1)
   .map((near, index) => ({ number: index + 1, plan: planForAd(near.key), near }));
 
 export const closingSpots: AdSpot[] = Array.from({ length: CLOSING_ADS }, (_, index) => ({

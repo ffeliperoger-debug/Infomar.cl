@@ -1,9 +1,9 @@
 import {
-  Accessibility, AppWindow, Apple, Baby, Bath, BedDouble, BedSingle, Bike, Blocks,
+  Accessibility, AppWindow, Apple, Baby, BedDouble, BedSingle, Bike, Blocks,
   BookOpen, Brain, BrickWall, Briefcase, Bug, Building, Building2, Bus, Cake, Calculator,
   Camera, Car, CarTaxiFront, ChefHat, CircleDot, Coffee, Compass, Croissant, Dog,
   DraftingCompass, Droplets, Dumbbell, FileSignature, Fish, Flame, Flower2, Gift, Glasses, Goal,
-  GraduationCap, Grid2x2, Hammer, Hand, Handshake, HardHat, Headphones, Heart, HeartHandshake,
+  GraduationCap, Grid2x2, Hammer, Hand, Handshake, HardHat, Headphones, HeartHandshake,
   HeartPulse, House, KeyRound, Languages, Laptop, Layers, Map, MapPinned, Mountain,
   Music, Package, PaintBucket, PaintRoller, Palette, PartyPopper, PawPrint, PenTool, Pill,
   Presentation, Printer, Refrigerator, Ruler, Sandwich, Scale, School, Scissors, Ship,
@@ -68,20 +68,9 @@ export const examples: Record<string, Example> = {
   // hoteles
   "Hotel": { icon: BedDouble, color: "from-rose-500 to-pink-700", photos: ["1631049307264-da0ec9d70304", "1731336478850-6bce7235e320", "1630660664869-c9d3cc676880", "1621293954908-907159247fc8", "1540304453527-62f979142a17"] },
   "Hostal": { icon: BedSingle, color: "from-rose-500 to-pink-700", photos: ["1709805619372-40de3f158e83", "1555854877-bab0e564b8d5", "1787784543094-38d1ad52db3a", "1718711621245-9c18514277cc", "1626265774643-f1943311a86b"] },
-  "Residencial": { icon: BedDouble, color: "from-rose-500 to-pink-700", photos: ["1712940806345-ea8ce290956e", "1634207521799-5616b235ac74", "1721739232538-41f8551f66c4", "1779078652926-2e390756bbb2", "1628746234641-28eb583a51b4"] },
-  "Casa de huéspedes": { icon: House, color: "from-rose-500 to-pink-700", photos: ["1651344055321-d7e34751c943", "1613519627731-ab4595f7f1dc", "1621262331990-19861196e3ce", "1778603485048-40732ec80dfe", "1757023374842-b25decc08e54"] },
   "Camping": { icon: Tent, color: "from-rose-500 to-pink-700", photos: ["1631740694409-580a251e4ab8", "1562206513-6a81cfc73936", "1729183903419-78fc249ca211", "1684158870630-3c305cdd210b", "1782190508965-60d435f31985"] },
-  "Glamping y domos": { icon: Tent, color: "from-rose-500 to-pink-700", photos: ["1774013710036-982f187dfe38", "1769293633424-98f906e125e4", "1783696521772-e3ba2c4ef0b5", "1777768785762-9a6ad40618ae", "1717308086506-4cbc0f4624ed"] },
-
-  // cabanas
-  "Cabañas familiares": { icon: House, color: "from-green-600 to-emerald-800", photos: ["1633830902223-727413dfad8f", "1631282715347-766ce1849088", "1703782997454-8eb0d4d94e9c", "1449158743715-0a90ebb6d2d8", "1601918774946-25832a4be0d6"] },
-  "Cabañas frente al mar": { icon: Waves, color: "from-green-600 to-emerald-800", photos: ["1617715453642-648ecb782d0f", "1610532693607-61c8d3b8fded", "1616053445934-32ddcfda2dd6", "1707059080876-09cf4871ec2f", "1656476702228-d04141360a26"] },
-  "Cabañas con tinaja": { icon: Bath, color: "from-green-600 to-emerald-800", photos: ["1798732875937-e4a626202ba6", "1792942375784-7f76fee3e50d", "1798732876019-27a6c116671c", "1797675595578-912fa0869234", "1798732796184-25b40a264c00"] },
-  "Cabañas para parejas": { icon: Heart, color: "from-green-600 to-emerald-800", photos: ["1773423389979-b28b469967f8", "1680703008401-c5daa1789316", "1773423391716-04e278b07b1b", "1680703103847-0404fe0d0a6e", "1680703261560-11c234762abe"] },
-  "Cabañas pet friendly": { icon: PawPrint, color: "from-green-600 to-emerald-800", photos: ["1619999882198-6e88694f1e3a", "1777891687369-55324d81f458", "1619999311576-76fc4e1089c6", "1668454426275-e980aa7de8ac", "1504968430878-8b4dc34be661"] },
-  "Cabañas para grupos": { icon: Users, color: "from-green-600 to-emerald-800", photos: ["1782226796423-8d72656a332c", "1779587990373-638d65ee4a85", "1798664891563-7780e6f9d674", "1761319914911-71b059a655d8", "1792379864204-fffc1221d736"] },
-  "Cabañas con vista al mar": { icon: Sun, color: "from-green-600 to-emerald-800", photos: ["1604609165678-096d20fab1ad", "1774272815069-24b88f3615fb", "1797328043508-df4cc52c58eb", "1797328046119-3f09b7085b53", "1768066494915-587e6a19d88e"] },
-  "Cabañas con jacuzzi": { icon: Droplets, color: "from-green-600 to-emerald-800", photos: ["1798732796163-2c3a920199e9", "1662150535993-2a8397f99603", "1798732876850-4b6df611ea23", "1781455495229-c4014d76b5ad", "1798732876345-09b599962e6b"] },
+  "Cabañas por día": { icon: Sun, color: "from-green-600 to-emerald-800", photos: ["1633830902223-727413dfad8f", "1631282715347-766ce1849088", "1703782997454-8eb0d4d94e9c", "1449158743715-0a90ebb6d2d8", "1601918774946-25832a4be0d6"] },
+  "Cabañas por mes": { icon: House, color: "from-green-600 to-emerald-800", photos: ["1604609165678-096d20fab1ad", "1774272815069-24b88f3615fb", "1797328043508-df4cc52c58eb", "1797328046119-3f09b7085b53", "1768066494915-587e6a19d88e"] },
 
   // arriendo-ano
   "Casas por año": { icon: House, color: "from-cyan-600 to-blue-800", photos: ["1777613074057-7ffc98c22961", "1787672358082-6d448df4f0a9", "1777118997177-94c0c60cb2af"] },

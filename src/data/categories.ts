@@ -10,7 +10,7 @@ import type { LocationKey } from "./locations";
 
 export type CategoryKey =
   | "info-dia" | "mareas" | "seguridad" | "hospedajes" | "restaurantes"
-  | "arriendo-cabanas" | "arriendo-ano"
+  | "arriendo-ano"
   | "servicios" | "turismo" | "eventos" | "emergencias" | "tiendas" | "surf"
   | "transporte" | "directorio-local" | "servicios-hogar" | "conectividad" | "arriendo-autos"
   | "viajes" | "vida-nocturna" | "deportes" | "educacion"
@@ -145,22 +145,6 @@ export const categories: Category[] = [
       { name: "Centros de retiro / wellness" },
       { name: "Casas rodantes / motorhome park" },
       { name: "Marinas y puertos deportivos" },
-    ],
-  },
-  {
-    key: "arriendo-cabanas",
-    title: "Arriendo de cabañas",
-    icon: Home,
-    accent: "from-emerald-500 to-teal-700",
-    items: [
-      { name: "Cabañas familiares" },
-      { name: "Cabañas frente al mar" },
-      { name: "Cabañas con tinaja" },
-      { name: "Cabañas con jacuzzi" },
-      { name: "Cabañas para parejas" },
-      { name: "Cabañas pet friendly" },
-      { name: "Cabañas para grupos" },
-      { name: "Cabañas con vista al mar" },
     ],
   },
   {
