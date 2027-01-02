@@ -75,6 +75,19 @@ const adPlans = [
   },
 ];
 
+/** El proceso completo, para que la persona sepa qué pasa después de pagar. */
+const steps = [
+  { es: "Paga tu aviso en Mercado Pago.", en: "Pay for your ad on Mercado Pago." },
+  {
+    es: "Vuelve aquí y envíanos por WhatsApp el comprobante, tus datos, tu logo y tus fotos.",
+    en: "Come back here and send us the receipt, your details, logo and photos on WhatsApp.",
+  },
+  {
+    es: "Preparamos tu aviso, te lo mostramos y lo publicamos.",
+    en: "We prepare your ad, show it to you and publish it.",
+  },
+];
+
 /** Datos que el negocio envía por WhatsApp después de pagar. */
 const paidMessage = {
   es: (plan: string, town: string, place?: string) => [
@@ -208,8 +221,8 @@ export function AdvertisingWhatsApp() {
               </a>
               <p className="mt-3 text-base text-foreground/75">
                 {l({
-                  es: "Se abre WhatsApp con el mensaje listo. Solo completa tus datos y agrega tu logo y tus fotos.",
-                  en: "WhatsApp opens with the message ready. Just fill in your details and add your logo and photos.",
+                  es: "Se abre WhatsApp con el mensaje listo. Completa tus datos y agrega el comprobante, tu logo y tus fotos. Con eso preparamos tu aviso, te lo mostramos y lo publicamos.",
+                  en: "WhatsApp opens with the message ready. Fill in your details and add the receipt, your logo and photos. We then prepare your ad, show it to you and publish it.",
                 })}
               </p>
               <a
@@ -231,6 +244,19 @@ export function AdvertisingWhatsApp() {
             </div>
           ) : showPlans ? (
             <div className="mt-4">
+              <ol className="mb-4 space-y-2">
+                {steps.map((step, index) => (
+                  <li key={step.es} className="flex items-start gap-2.5 text-base leading-snug text-foreground">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+                    >
+                      {index + 1}
+                    </span>
+                    {l(step)}
+                  </li>
+                ))}
+              </ol>
               <ul className="space-y-3">
                 {visiblePlans.map((plan) => (
                   <li key={plan.key} className="rounded-2xl border border-border bg-background p-4 shadow-soft">
@@ -256,8 +282,8 @@ export function AdvertisingWhatsApp() {
               </ul>
               <p className="mt-4 text-base text-foreground">
                 {l({
-                  es: "El cobro es automático cada mes. Después de pagar, vuelve aquí para enviarnos tus datos.",
-                  en: "You're charged automatically each month. After paying, come back here to send us your details.",
+                  es: "El cobro es automático cada mes.",
+                  en: "You're charged automatically each month.",
                 })}
               </p>
               {request.plan && (
