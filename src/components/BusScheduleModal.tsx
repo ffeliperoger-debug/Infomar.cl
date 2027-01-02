@@ -163,9 +163,12 @@ export function BusScheduleModal({ open, location, onClose }: Props) {
                   </div>
 
                   {route.boarding && (
-                    <p className="mt-4 flex items-center gap-2 text-sm text-foreground/75">
-                      <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
-                      {tx("Sale desde")}: {route.boarding}
+                    <p className="mt-4 flex items-center gap-3 rounded-xl bg-primary/10 px-4 py-3 text-base text-foreground">
+                      <MapPin className="size-6 shrink-0 text-primary" aria-hidden="true" />
+                      <span className="min-w-0">
+                        <span className="block text-sm">{tx("Sale desde")}</span>
+                        <span className="block font-bold">{route.boarding}</span>
+                      </span>
                     </p>
                   )}
 
@@ -212,11 +215,27 @@ export function BusScheduleModal({ open, location, onClose }: Props) {
                   )}
                 </>
               ) : (
-                <p className="mt-5 text-sm leading-relaxed text-foreground/75">
-                  {tx(
-                    "Eme Bus publica sus salidas en su propia página. Busca ahí tu viaje para ver los horarios disponibles.",
-                  )}
-                </p>
+                <>
+                  {company.boardingPlaces?.map((item) => (
+                    <p
+                      key={item.town}
+                      className="mt-4 flex items-center gap-3 rounded-xl bg-primary/10 px-4 py-3 text-base text-foreground"
+                    >
+                      <MapPin className="size-6 shrink-0 text-primary" aria-hidden="true" />
+                      <span className="min-w-0">
+                        <span className="block text-sm">
+                          {tx("En")} {item.town} {tx("sale desde")}
+                        </span>
+                        <span className="block font-bold">{item.place}</span>
+                      </span>
+                    </p>
+                  ))}
+                  <p className="mt-5 text-sm leading-relaxed text-foreground/75">
+                    {tx(
+                      "Eme Bus publica sus salidas en su propia página. Busca ahí tu viaje para ver los horarios disponibles.",
+                    )}
+                  </p>
+                </>
               )}
 
               {company.bookingUrl && (

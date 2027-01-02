@@ -332,6 +332,8 @@ export const english: Record<string, string> = {
   "Día": "Day",
   "a": "to",
   "Sale desde": "Departs from",
+  "sale desde": "departs from",
+  "En": "In",
   "No llega a": "Does not reach",
   "Hora por confirmar": "Time to be confirmed",
   "Horario por confirmar": "Schedule to be confirmed",

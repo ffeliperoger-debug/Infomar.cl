@@ -28,6 +28,8 @@ export interface BusCompany {
   phone?: string;
   whatsapp?: string;
   bookingUrl?: string;
+  /** Dónde se toma el bus, para las líneas sin horarios en la guía. */
+  boardingPlaces?: { town: string; place: string }[];
   routes: BusRoute[];
 }
 
@@ -46,6 +48,7 @@ const petoch: BusCompany = {
       id: "cobquecura-chillan",
       from: "Cobquecura",
       to: "Chillán",
+      boarding: "Oficina de Petoch",
       days: {
         week: [
           dep("06:30", "Quirihue - Chillán"),
@@ -72,6 +75,7 @@ const petoch: BusCompany = {
       id: "chillan-cobquecura",
       from: "Chillán",
       to: "Cobquecura",
+      boarding: "Terminal Paseo La Merced",
       mustReach: "Cobquecura",
       days: {
         week: [
@@ -108,6 +112,7 @@ const petoch: BusCompany = {
       id: "buchupureo-chillan",
       from: "Buchupureo",
       to: "Chillán",
+      boarding: "Guillermo Cox con Sargento Aldea",
       days: {
         week: [
           dep("06:10", "Cobquecura - Quirihue - Chillán"),
@@ -125,6 +130,7 @@ const petoch: BusCompany = {
       id: "quirihue-chillan",
       from: "Quirihue",
       to: "Chillán",
+      boarding: "Terminal de Quirihue",
       days: {
         week: [
           dep("07:15", "San Nicolás - Chillán"),
@@ -191,7 +197,7 @@ const magabus: BusCompany = {
       id: "buchupureo-concepcion",
       from: "Buchupureo",
       to: "Concepción",
-      boarding: "Calle Independencia",
+      boarding: "Guillermo Cox con Sargento Aldea",
       days: {
         week: [dep("05:45", "Concepción"), dep("15:00", "Concepción")],
         saturday: [dep("05:45", "Concepción"), dep("15:00", "Concepción")],
@@ -208,6 +214,10 @@ const emeBus: BusCompany = {
   phone: "600 6000 530",
   whatsapp: "56968188000",
   bookingUrl: "https://emebus.cl/",
+  boardingPlaces: [
+    { town: "Cobquecura", place: "Paradero de Eme Bus" },
+    { town: "Santiago", place: "Terminal Sur, Alameda 3850" },
+  ],
   routes: [],
 };
 
