@@ -1,4 +1,5 @@
 import { toast } from "sonner";
+import { openAdvertising } from "@/lib/advertise";
 import { trackEvent } from "@/lib/analytics";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { PhotoGallery, exampleSlides } from "@/components/BusinessListing";
@@ -264,7 +265,10 @@ export function PlaceModal({ place, onClose }: Props) {
             href={place.exampleHref}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("advertising_click", { action_type: "contact" })}
+            onClick={(event) => {
+              trackEvent("advertising_click", { action_type: "contact" });
+              openAdvertising(event, { plan: "categoria", place: place.category });
+            }}
             className="absolute inset-x-4 bottom-4 z-20 flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-green-700 px-3 py-2 font-bold text-white shadow-lg transition-colors hover:bg-green-800"
           >
             <MessageCircle className="size-7 shrink-0" aria-hidden="true" />

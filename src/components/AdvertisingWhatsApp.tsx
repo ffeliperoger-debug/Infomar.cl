@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, BriefcaseBusiness, ChevronRight, Lightbulb, Store, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { advertiseEvent, type AdvertiseRequest } from "@/lib/advertise";
 import { trackEvent } from "@/lib/analytics";
 import { whatsAppLink } from "@/lib/business";
 import { useI18n } from "@/store/i18n";
+import { useLocation } from "@/store/location";
 
 /** Motivos para escribir a Infomar. Cada uno abre WhatsApp con su mensaje ya escrito. */
 const options = [
@@ -75,26 +77,30 @@ const adPlans = [
 
 /** Datos que el negocio envía por WhatsApp después de pagar. */
 const paidMessage = {
-  es: (plan: string) => [
+  es: (plan: string, town: string, place?: string) => [
     "Hola, ya pagué mi aviso en Infomar.",
     "",
     `Aviso: ${plan}`,
+    ...(place ? [`Lugar o rubro: ${place}`] : []),
+    `Localidad: ${town}`,
     "Nombre del negocio: ",
     "Persona de contacto: ",
-    "Localidad y dirección: ",
+    "Dirección: ",
     "Horario: ",
     "Qué ofrezco: ",
     "Teléfono, WhatsApp y redes: ",
     "",
     "Adjunto el comprobante, mi logo y fotos (5 si es comida o alojamiento, 3 en otros rubros). Autorizo a Infomar a publicarlos.",
   ],
-  en: (plan: string) => [
+  en: (plan: string, town: string, place?: string) => [
     "Hello, I've paid for my ad on Infomar.",
     "",
     `Ad: ${plan}`,
+    ...(place ? [`Spot or category: ${place}`] : []),
+    `Town: ${town}`,
     "Business name: ",
     "Contact person: ",
-    "Town and address: ",
+    "Address: ",
     "Opening hours: ",
     "What I offer: ",
     "Phone, WhatsApp and social media: ",
@@ -115,7 +121,27 @@ export function AdvertisingWhatsApp() {
   const [showPlans, setShowPlans] = useState(false);
   const [chosen, setChosen] = useState<string | null>(null);
   const l = <T,>(text: { es: T; en: T }) => (lang === "ES" ? text.es : text.en);
+  const { location } = useLocation();
+  const [request, setRequest] = useState<AdvertiseRequest>({});
   const chosenPlan = adPlans.find((plan) => plan.key === chosen);
+  // Si la persona tocó un aviso, se muestra solo ese para que pague sin volver a elegir.
+  const visiblePlans = request.plan ? adPlans.filter((plan) => plan.key === request.plan) : adPlans;
+
+  const showAds = (next: AdvertiseRequest) => {
+    setRequest(next);
+    setChosen(null);
+    setShowPlans(true);
+  };
+
+  useEffect(() => {
+    const onAdvertise = (event: Event) => {
+      event.preventDefault();
+      showAds((event as CustomEvent<AdvertiseRequest>).detail);
+      setOpen(true);
+    };
+    window.addEventListener(advertiseEvent, onAdvertise);
+    return () => window.removeEventListener(advertiseEvent, onAdvertise);
+  }, []);
 
   return (
     <>
@@ -144,25 +170,69 @@ export function AdvertisingWhatsApp() {
             <X className="size-5" />
           </button>
           <DialogTitle className="pr-14 font-display text-2xl font-extrabold leading-tight text-foreground">
-            {showPlans
-              ? l({ es: "Elige tu aviso", en: "Choose your ad" })
-              : l({ es: "¿En qué te ayudamos?", en: "How can we help?" })}
+            {!showPlans
+              ? l({ es: "¿En qué te ayudamos?", en: "How can we help?" })
+              : chosenPlan
+                ? l({ es: "Último paso", en: "Last step" })
+                : request.plan
+                  ? l({ es: "Publica tu negocio", en: "Publish your business" })
+                  : l({ es: "Elige tu aviso", en: "Choose your ad" })}
           </DialogTitle>
           <DialogDescription className="mt-1 flex items-center gap-1.5 pr-14 text-base text-foreground/75">
-            {showPlans ? (
-              l({ es: "Valor mensual por localidad", en: "Monthly price per town, in Chilean pesos" })
-            ) : (
+            {!showPlans ? (
               <>
                 <WhatsAppIcon className="size-4 shrink-0 text-green-700" />
                 {l({ es: "Te atendemos por WhatsApp", en: "We'll help you on WhatsApp" })}
               </>
+            ) : chosenPlan ? (
+              l({ es: "Cuando termines de pagar, envíanos tus datos", en: "Once you've paid, send us your details" })
+            ) : (
+              l({
+                es: `En ${location.label}. Pago mensual en Mercado Pago`,
+                en: `In ${location.label}. Monthly payment on Mercado Pago`,
+              })
             )}
           </DialogDescription>
 
-          {showPlans ? (
+          {showPlans && chosenPlan ? (
+            <div className="mt-5">
+              <a
+                href={whatsAppLink(paidMessage[lang === "ES" ? "es" : "en"](l(chosenPlan.name), location.label, request.place))}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_paid" })}
+                className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-green-700 px-4 text-lg font-bold text-white"
+              >
+                <WhatsAppIcon className="size-5 shrink-0" />
+                {l({ es: "Ya pagué, enviar mis datos", en: "I've paid, send my details" })}
+              </a>
+              <p className="mt-3 text-base text-foreground/75">
+                {l({
+                  es: "Se abre WhatsApp con el mensaje listo. Solo completa tus datos y agrega tu logo y tus fotos.",
+                  en: "WhatsApp opens with the message ready. Just fill in your details and add your logo and photos.",
+                })}
+              </p>
+              <a
+                href={chosenPlan.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex min-h-12 items-center justify-center rounded-xl border border-border bg-background px-4 text-base font-semibold text-foreground"
+              >
+                {l({ es: "Abrir el pago de nuevo", en: "Open the payment again" })}
+              </a>
+              <button
+                type="button"
+                onClick={() => setChosen(null)}
+                className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 text-base font-semibold text-primary"
+              >
+                <ArrowLeft className="size-5" aria-hidden="true" />
+                {l({ es: "Volver", en: "Back" })}
+              </button>
+            </div>
+          ) : showPlans ? (
             <div className="mt-4">
               <ul className="space-y-3">
-                {adPlans.map((plan) => (
+                {visiblePlans.map((plan) => (
                   <li key={plan.key} className="rounded-2xl border border-border bg-background p-4 shadow-soft">
                     <p className="text-lg font-bold leading-snug text-foreground">{l(plan.name)}</p>
                     <p className="text-sm text-foreground/75">{l(plan.detail)}</p>
@@ -186,37 +256,28 @@ export function AdvertisingWhatsApp() {
               </ul>
               <p className="mt-4 text-base text-foreground">
                 {l({
-                  es: "Pagas en Mercado Pago, con cobro automático cada mes. Después vuelve aquí y envíanos tus datos:",
-                  en: "You pay on Mercado Pago, charged automatically each month. Then come back here and send us your details:",
+                  es: "El cobro es automático cada mes. Después de pagar, vuelve aquí para enviarnos tus datos.",
+                  en: "You're charged automatically each month. After paying, come back here to send us your details.",
                 })}
               </p>
-              <a
-                href={whatsAppLink(lang === "ES" ? paidMessage.es(chosenPlan?.name.es ?? "") : paidMessage.en(chosenPlan?.name.en ?? ""))}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_paid" })}
-                className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-green-700 px-4 text-base font-bold text-white"
-              >
-                <WhatsAppIcon className="size-5 shrink-0" />
-                {l({ es: "Ya pagué, enviar mis datos", en: "I've paid, send my details" })}
-              </a>
+              {request.plan && (
+                <button
+                  type="button"
+                  onClick={() => setRequest({ ...request, plan: undefined })}
+                  className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-background px-4 text-base font-semibold text-foreground"
+                >
+                  {l({ es: "Ver los otros avisos", en: "See the other ads" })}
+                </button>
+              )}
               <a
                 href={whatsAppLink(l(options[0].message))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_business" })}
-                className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-border bg-background px-4 text-base font-semibold text-foreground"
+                className="mt-2 flex min-h-11 items-center justify-center text-base font-semibold text-primary"
               >
                 {l({ es: "Tengo una pregunta", en: "I have a question" })}
               </a>
-              <button
-                type="button"
-                onClick={() => setShowPlans(false)}
-                className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 text-base font-semibold text-primary"
-              >
-                <ArrowLeft className="size-5" aria-hidden="true" />
-                {l({ es: "Volver", en: "Back" })}
-              </button>
             </div>
           ) : (
             <ul className="mt-5 space-y-3">
@@ -230,7 +291,7 @@ export function AdvertisingWhatsApp() {
                       if (option.key === "business") {
                         event.preventDefault();
                         trackEvent("advertising_click", { action_type: "view_plans" });
-                        setShowPlans(true);
+                        showAds({});
                         return;
                       }
                       trackEvent("advertising_click", { action_type: `whatsapp_${option.key}` });

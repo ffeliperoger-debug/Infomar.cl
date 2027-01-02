@@ -1,4 +1,5 @@
 import { Megaphone, Star } from "lucide-react";
+import { openAdvertising } from "@/lib/advertise";
 import { trackEvent } from "@/lib/analytics";
 import { planForAd, plans } from "./PlanPicker";
 import { whatsAppLink } from "@/lib/business";
@@ -35,7 +36,10 @@ export function AdSlot({ index, compact = false, near }: Props) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => trackEvent("advertising_click", { action_type: "contact" })}
+      onClick={(event) => {
+        trackEvent("advertising_click", { action_type: "contact" });
+        openAdvertising(event, { plan: plan?.key, place: near ? `junto a ${near.title}` : undefined });
+      }}
       id={index === 0 ? "publicidad" : undefined}
       className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${background} text-white shadow-elegant flex flex-col justify-between gap-6 group cursor-pointer hover:shadow-glow transition-shadow ${
         compact ? "min-h-[180px] p-5 md:p-6" : "min-h-[320px] p-8 md:p-10"
