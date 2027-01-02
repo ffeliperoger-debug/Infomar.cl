@@ -71,6 +71,9 @@ const publicNames = [
   "Colegios municipales", "Liceos técnicos", "Universidades", "Bibliotecas", "Senderismo",
 ];
 
+/** Negocios que están dentro de categorías de información pública: también pagan su aviso. */
+const paidNames = ["Gas a domicilio"];
+
 const brokerName = "Corredores de propiedades";
 
 /** Categorías de la página, en el orden en que se muestran. */
@@ -162,7 +165,8 @@ function withStatus(item: CategoryItem, group: CategoryGroup, location: Location
   if (businesses.length) return { ...item, businesses };
   const hasRealData = item.url || item.action || item.meta || item.name === "Municipalidad" || publicPlace;
   if (hasRealData) return item;
-  if (group.publicInfo || publicNames.includes(item.name)) return { ...item, status: "soon" };
+  const isPublic = (group.publicInfo && !paidNames.includes(item.name)) || publicNames.includes(item.name);
+  if (isPublic) return { ...item, status: "soon" };
   return { ...item, status: "available", exampleCount: group.exampleCount };
 }
 

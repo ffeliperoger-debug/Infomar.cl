@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import { trackEvent } from "@/lib/analytics";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { PhotoGallery, exampleSlides } from "@/components/BusinessListing";
@@ -56,6 +57,20 @@ export function PlaceModal({ place, onClose }: Props) {
     place.website && { icon: Globe, label: place.websiteLabel ? tx(place.websiteLabel) : t("modal.website"), href: place.website, color: "bg-primary" },
   ].filter(Boolean) as { icon: React.ComponentType<{ className?: string }>; label: string; href: string; color: string }[];
 
+  // El ejemplo no tiene un negocio detrás: sus botones explican qué hará el aviso real.
+  const explainExample = (event: React.MouseEvent) => {
+    const contact = (event.target as HTMLElement).closest<HTMLElement>("[data-contact]")?.dataset.contact;
+    if (!isExample || !contact) return;
+    event.preventDefault();
+    event.stopPropagation();
+    toast.info(
+      contact === "call"
+        ? l("Ejemplo: aquí se llama directo al teléfono del negocio.", "Example: this calls the business directly.")
+        : l(`Ejemplo: aquí se abre el ${contact} del negocio.`, `Example: this opens the business's ${contact}.`),
+      { id: "ejemplo" },
+    );
+  };
+
   return (
     <Dialog open={!!place} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="flex max-h-[86dvh] w-[calc(100%-1.5rem)] max-w-xl flex-col gap-0 overflow-hidden rounded-3xl border-0 p-0 [&>button:last-child]:hidden">
@@ -67,7 +82,7 @@ export function PlaceModal({ place, onClose }: Props) {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="min-h-0 flex-1 overflow-y-auto bg-card px-6 pb-6 pt-4 md:px-8 md:pb-8 space-y-5">
+        <div onClickCapture={explainExample} className={`min-h-0 flex-1 overflow-y-auto bg-card px-6 pt-4 md:px-8 space-y-5 ${isExample ? "pb-28" : "pb-6 md:pb-8"}`}>
           <div className="space-y-2">
             <div className="flex items-center gap-3 pr-12">
               <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white">
@@ -144,16 +159,21 @@ export function PlaceModal({ place, onClose }: Props) {
 
           {place.address && (
             <p className="flex items-start gap-2 text-sm text-foreground/80">
-              <MapPin className="mt-0.5 w-4 h-4 shrink-0 text-primary" /> {place.address}
+              <MapPin className="mt-0.5 w-4 h-4 shrink-0 text-primary" /> {tx(place.address)}
             </p>
           )}
 
           {(place.phone || place.email) && (
             <div className="grid sm:grid-cols-2 gap-3 text-sm">
               {place.phone && (
-                <div className="flex items-center gap-2 text-foreground/80">
-                  <Phone className="w-4 h-4 text-primary" /> {place.phone}
-                </div>
+                <a
+                  href={phoneHref ?? undefined}
+                  data-contact="call"
+                  onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "call" })}
+                  className="flex min-h-11 items-center gap-2 text-base font-semibold text-primary underline underline-offset-4"
+                >
+                  <Phone className="w-4 h-4" /> {place.phone}
+                </a>
               )}
               {place.email && (
                 <div className="flex items-center gap-2 text-foreground/80">
@@ -163,19 +183,17 @@ export function PlaceModal({ place, onClose }: Props) {
             </div>
           )}
 
-          {isExample && (
-              <div className="space-y-3 pb-24 text-sm text-foreground/80">
-                <p className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary" /> {l("Aquí va el teléfono", "The phone number goes here")}</p>
-                <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-primary" /> {l("Aquí va la dirección", "The address goes here")}</p>
-                <p className="flex items-center gap-2"><Instagram className="w-4 h-4 shrink-0 text-primary" /> {l("Aquí van sus redes: Facebook, Instagram y WhatsApp", "Social media goes here: Facebook, Instagram and WhatsApp")}</p>
-              </div>
-          )}
-
-          {((!isExample && place.mapsQuery) || phoneHref || waHref || social.length > 0) && (
+          {(place.mapsQuery || phoneHref || waHref || social.length > 0) && (
             <div>
               <h3 className="font-display font-bold text-xs uppercase tracking-wider text-muted-foreground mb-3 text-center">
                 {t("modal.contact")}
               </h3>
+
+              {isExample && (
+                <p className="mb-3 text-center text-sm text-foreground/80">
+                  {l("En tu aviso, estos botones llaman y abren las redes de tu negocio.", "In your listing, these buttons call your business and open its social media.")}
+                </p>
+              )}
 
               <div className="grid grid-cols-2 gap-3">
                 {place.mapsQuery && (
@@ -193,6 +211,7 @@ export function PlaceModal({ place, onClose }: Props) {
                 {phoneHref && (
                   <a
                     href={phoneHref}
+                    data-contact="call"
                     onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "call" })}
                     className="min-h-12 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-br from-primary to-ocean-deep text-primary-foreground font-bold text-sm shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition-all"
                   >
@@ -203,6 +222,7 @@ export function PlaceModal({ place, onClose }: Props) {
                 {waHref && (
                   <a
                     href={waHref}
+                    data-contact="WhatsApp"
                     onClick={() => trackEvent("place_contact", { item_name: place.name, action_type: "whatsapp" })}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -225,6 +245,7 @@ export function PlaceModal({ place, onClose }: Props) {
                   <a
                     key={i}
                     href={b.href}
+                    data-contact={b.label}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={b.label}

@@ -105,7 +105,10 @@ function buildPlaceFromItem(
   if (item.status === "available") {
     return {
       id: `ejemplo-${id}`, name: "Nombre del negocio", category: item.name, images: [],
-      description: "Aquí va lo que ofrece el negocio.", hours: "Aquí va el horario", address: "", mapsQuery: "",
+      description: "Aquí va lo que ofrece el negocio.", hours: "Aquí va el horario", address: "Aquí va la dirección",
+      // "Cómo llegar" abre el mapa de la localidad. Los demás botones solo explican qué hará el aviso real.
+      mapsQuery: encodeURIComponent(`${locationLabel}, Chile`),
+      phone: "+56 9 0000 0000", facebook: "https://www.facebook.com/", instagram: "https://www.instagram.com/",
       exampleHref: whatsAppLink([
         "Hola, quiero publicar mi negocio en Infomar.",
         "",
