@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, BriefcaseBusiness, ChevronRight, Lightbulb, Store, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { advertiseEvent, type AdvertiseRequest } from "@/lib/advertise";
+import { adSpots, spotPlace } from "@/data/adSpots";
 import { trackEvent } from "@/lib/analytics";
 import { whatsAppLink } from "@/lib/business";
 import { useI18n } from "@/store/i18n";
@@ -58,7 +59,7 @@ const adPlans = [
   {
     key: "preferente",
     name: { es: "Aviso grande, mejor ubicación", en: "Large ad, best spot" },
-    detail: { es: "Uno de los 2 primeros avisos. También sales en tu categoría", en: "One of the first 2 ads. You also appear in your category" },
+    detail: { es: "Los 2 primeros avisos de la guía. También sales en tu categoría", en: "The first 2 ads in the guide. You also appear in your category" },
     price: "$29.990",
     tax: "$5.698",
     total: "$35.688",
@@ -67,7 +68,7 @@ const adPlans = [
   {
     key: "entre-categorias",
     name: { es: "Aviso grande", en: "Large ad" },
-    detail: { es: "Entre categorías. También sales en tu categoría", en: "Between categories. You also appear in your category" },
+    detail: { es: "Más abajo en la guía. También sales en tu categoría", en: "Further down the guide. You also appear in your category" },
     price: "$19.990",
     tax: "$3.798",
     total: "$23.788",
@@ -129,7 +130,7 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 );
 
 export function AdvertisingWhatsApp() {
-  const { lang } = useI18n();
+  const { lang, tx } = useI18n();
   const [open, setOpen] = useState(false);
   const [showPlans, setShowPlans] = useState(false);
   const [chosen, setChosen] = useState<string | null>(null);
@@ -140,8 +141,18 @@ export function AdvertisingWhatsApp() {
   // Si la persona tocó un aviso, se muestra solo ese para que pague sin volver a elegir.
   const visiblePlans = request.plan ? adPlans.filter((plan) => plan.key === request.plan) : adPlans;
 
+  /** Espacio elegido en cada aviso grande. Parte por el que la persona tocó, o por el primero. */
+  const [spots, setSpots] = useState<Record<string, number>>({});
+  const spotsFor = (key: string) => adSpots.filter((spot) => spot.plan === key);
+  const spotFor = (key: string) => spotsFor(key).find((spot) => spot.number === spots[key]) ?? spotsFor(key)[0];
+  const chosenSpot = chosen ? spotFor(chosen) : undefined;
+  const chosenPlace = chosenSpot
+    ? `${l({ es: "espacio", en: "space" })} ${chosenSpot.number}, ${spotPlace(chosenSpot, lang, tx)}`
+    : request.place;
+
   const showAds = (next: AdvertiseRequest) => {
     setRequest(next);
+    setSpots(next.plan && next.spot ? { [next.plan]: next.spot } : {});
     setChosen(null);
     setShowPlans(true);
   };
@@ -210,7 +221,7 @@ export function AdvertisingWhatsApp() {
           {showPlans && chosenPlan ? (
             <div className="mt-5">
               <a
-                href={whatsAppLink(paidMessage[lang === "ES" ? "es" : "en"](l(chosenPlan.name), location.label, request.place))}
+                href={whatsAppLink(paidMessage[lang === "ES" ? "es" : "en"](l(chosenPlan.name), location.label, chosenPlace))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_paid" })}
@@ -265,6 +276,25 @@ export function AdvertisingWhatsApp() {
                     <p className="mt-2 text-base text-foreground">
                       {plan.price} + {l({ es: "IVA", en: "VAT" })} {plan.tax}
                     </p>
+                    {spotsFor(plan.key).length > 0 && (
+                      <label className="mt-3 block text-base font-semibold text-foreground">
+                        {l({
+                          es: `Hay ${spotsFor(plan.key).length} espacios. Elige junto a qué sección:`,
+                          en: `There are ${spotsFor(plan.key).length} spaces. Choose the section next to it:`,
+                        })}
+                        <select
+                          value={spotFor(plan.key)?.number}
+                          onChange={(event) => setSpots({ ...spots, [plan.key]: Number(event.target.value) })}
+                          className="mt-1.5 block min-h-12 w-full rounded-xl border border-border bg-card px-3 text-base font-normal text-foreground"
+                        >
+                          {spotsFor(plan.key).map((spot) => (
+                            <option key={spot.number} value={spot.number}>
+                              {spot.number}. {spot.near ? tx(spot.near.title) : l({ es: "Al final de la guía", en: "End of the guide" })}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
                     <a
                       href={plan.link}
                       target="_blank"

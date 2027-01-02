@@ -4,15 +4,13 @@ import type { Category, CategoryItem } from "@/data/categories";
 import { categoryGroups, getGroupSections } from "@/data/categoryGroups";
 import { useLocation } from "@/store/location";
 import { useI18n } from "@/store/i18n";
+import { adSpots, CATEGORIES_PER_AD, closingSpots } from "@/data/adSpots";
 import { AdSlot } from "./AdSlot";
 import { CategoryCard } from "./CategoryCard";
 
 interface Props {
   onOpenItem?: (item: CategoryItem, category: Category) => void;
 }
-
-/** Va un aviso publicitario después de cada 3 categorías. */
-const CATEGORIES_PER_AD = 3;
 
 export function CategoryGrid({ onOpenItem }: Props) {
   const { location } = useLocation();
@@ -38,15 +36,17 @@ export function CategoryGrid({ onOpenItem }: Props) {
                 sections={getGroupSections(group, location)}
                 onItemOpen={onOpenItem}
               />
-              {position % CATEGORIES_PER_AD === 0 && <AdSlot index={position / CATEGORIES_PER_AD - 1} near={group} />}
+              {position % CATEGORIES_PER_AD === 0 && (
+                <AdSlot index={position / CATEGORIES_PER_AD - 1} spot={adSpots[position / CATEGORIES_PER_AD - 1]} />
+              )}
             </Fragment>
           );
         })}
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5">
-        {[0, 1, 2].map((index) => (
-          <AdSlot key={`closing-ad-${index}`} index={index} compact />
+        {closingSpots.map((spot, index) => (
+          <AdSlot key={`closing-ad-${index}`} index={index} spot={spot} compact />
         ))}
       </div>
     </section>

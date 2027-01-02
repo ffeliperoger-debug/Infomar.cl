@@ -3,8 +3,10 @@ import type { PlanKey } from "@/components/PlanPicker";
 /** Lo que la persona tocó, para mostrarle directo el aviso que le interesa. */
 export interface AdvertiseRequest {
   plan?: PlanKey;
-  /** Rubro o lugar del aviso, para que viaje en el mensaje con sus datos. */
+  /** Rubro del negocio, para que viaje en el mensaje con sus datos. */
   place?: string;
+  /** Número del aviso grande que tocó. */
+  spot?: number;
 }
 
 export const advertiseEvent = "infomar:advertise";

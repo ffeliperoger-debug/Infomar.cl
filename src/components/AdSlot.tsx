@@ -1,31 +1,32 @@
 import { Megaphone, Star } from "lucide-react";
 import { openAdvertising } from "@/lib/advertise";
 import { trackEvent } from "@/lib/analytics";
-import { planForAd, plans } from "./PlanPicker";
+import { plans } from "./PlanPicker";
 import { whatsAppLink } from "@/lib/business";
-import type { CategoryGroup } from "@/data/categoryGroups";
+import { adSpots, spotPlace, type AdSpot } from "@/data/adSpots";
 import { useI18n } from "@/store/i18n";
 import { useLocation } from "@/store/location";
 
 interface Props {
   index: number;
   compact?: boolean;
-  /** Categoría que está justo antes del aviso. */
-  near?: CategoryGroup;
+  /** Número y lugar del aviso. */
+  spot: AdSpot;
 }
 
 const backgrounds = ["from-coral to-amber-500", "from-cyan-500 to-blue-700", "from-emerald-500 to-teal-700"];
 
-export function AdSlot({ index, compact = false, near }: Props) {
+export function AdSlot({ index, compact = false, spot }: Props) {
   const background = backgrounds[index % backgrounds.length];
   const { location } = useLocation();
   const { lang, t, tx } = useI18n();
-  const preferred = near ? planForAd(near.key) === "preferente" : false;
-  const plan = plans.find((item) => item.key === (preferred ? "preferente" : "entre-categorias"));
+  const { near } = spot;
+  const preferred = spot.plan === "preferente";
+  const plan = plans.find((item) => item.key === spot.plan);
   const href = whatsAppLink([
     "Hola, quiero publicar mi negocio en un aviso grande de Infomar.",
     "",
-    `Lugar: ${near ? `junto a ${near.title}` : "aviso grande"}${preferred ? " (mejor ubicación)" : ""}`,
+    `Lugar: espacio ${spot.number}, ${spotPlace(spot, "ES", tx)}${preferred ? " (mejor ubicación)" : ""}`,
     `Localidad: ${location.label}`,
     ...(plan ? [`Precio: ${plan.price.es}`] : []),
     "",
@@ -38,7 +39,7 @@ export function AdSlot({ index, compact = false, near }: Props) {
       rel="noopener noreferrer"
       onClick={(event) => {
         trackEvent("advertising_click", { action_type: "contact" });
-        openAdvertising(event, { plan: plan?.key, place: near ? `junto a ${near.title}` : undefined });
+        openAdvertising(event, { plan: spot.plan, spot: spot.number });
       }}
       id={index === 0 ? "publicidad" : undefined}
       className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${background} text-white shadow-elegant flex flex-col justify-between gap-6 group cursor-pointer hover:shadow-glow transition-shadow ${
@@ -50,7 +51,8 @@ export function AdSlot({ index, compact = false, near }: Props) {
 
       <div className="relative">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] uppercase tracking-[0.18em] font-bold">
-          <Megaphone className="w-3 h-3" /> {t("ad.label")}
+          <Megaphone className="w-3 h-3" /> {t("ad.label")} ·{" "}
+          {lang === "EN" ? `Space ${spot.number} of ${adSpots.length}` : `Espacio ${spot.number} de ${adSpots.length}`}
         </div>
         {preferred && (
           <p className="mt-3 flex items-center gap-1.5 text-base font-bold">
