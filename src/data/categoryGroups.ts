@@ -112,7 +112,7 @@ export const categoryGroups: CategoryGroup[] = [
   { key: "eventos", title: "Eventos", icon: CalendarDays, accent: "from-violet-500 to-purple-700", sections: [{ category: "eventos", trades: ["Ferias y fiestas", "Música en vivo", "Campeonatos deportivos", "Exposiciones", "Talleres y charlas"] }] },
   { key: "turismo", title: "Turismo y paseos", icon: Compass, accent: "from-teal-400 to-emerald-600", sections: [{ category: "viajes" }] },
   { key: "naturaleza", publicInfo: true, title: "Naturaleza y parques", icon: Trees, accent: "from-green-400 to-lime-600", sections: [{ category: "naturaleza" }] },
-  { key: "surf", title: "Surf", icon: Waves, accent: "from-cyan-500 to-blue-600", sections: [{ category: "surf", trades: ["Escuela de surf", "Arriendo de tablas", "Trajes de neopreno", "Reparación de tablas"] }] },
+  { key: "surf", title: "Surf", icon: Waves, accent: "from-cyan-500 to-blue-600", sections: [{ category: "surf", trades: ["Fotografía y video", "Escuela de surf", "Arriendo de tablas", "Trajes de neopreno", "Reparación de tablas"] }] },
   { key: "deportes", title: "Deportes", icon: Dumbbell, accent: "from-indigo-500 to-violet-600", sections: [{ category: "deportes" }] },
   {
     key: "trabajo", jobs: true, title: "Datos de trabajo", icon: Handshake, accent: "from-blue-600 to-cyan-600",

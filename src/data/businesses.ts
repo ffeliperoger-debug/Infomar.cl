@@ -22,7 +22,18 @@ export interface Business {
 }
 
 /** Negocios publicados, con pago al día y autorización para mostrar sus datos. */
-export const businesses: Business[] = [];
+export const businesses: Business[] = [
+  {
+    name: "CRAV",
+    service: "Fotografía y video",
+    location: "cobquecura",
+    description: "Fotografía y video de sesiones de surf. También paisaje y estilo de vida.",
+    photos: [1, 2, 3, 4, 5].map((n) => `/negocios/crav/foto-${n}.jpg`),
+    logo: "/negocios/crav/logo.jpg",
+    facebook: "https://www.facebook.com/cravph/",
+    instagram: "https://www.instagram.com/_crav/",
+  },
+];
 
 /** Negocios de un rubro en la localidad, por orden alfabético para no destacar a ninguno. */
 export function getBusinesses(service: string, location: LocationKey): Business[] {

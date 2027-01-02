@@ -274,6 +274,8 @@ export const english: Record<string, string> = {
   "Camping": "Campsite",
   "Escuela de surf": "Surf school",
   "Reparación de tablas": "Board repair",
+  "Fotografía y video": "Photography and video",
+  "Fotografía y video de sesiones de surf. También paisaje y estilo de vida.": "Photography and video of surf sessions. Also landscape and lifestyle.",
   "Ferias y fiestas": "Fairs and festivals",
   "Música en vivo": "Live music",
   "Campeonatos deportivos": "Sports championships",

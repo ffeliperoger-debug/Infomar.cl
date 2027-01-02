@@ -94,6 +94,7 @@ export const examples: Record<string, Example> = {
   "Kayak y SUP": { icon: Waves, color: "from-teal-600 to-emerald-800", photos: ["1585658896557-c6f5ca07de5d", "1617610839501-af0079ef225d", "1678105079177-2c6dfb1ed6d7"] },
 
   // surf
+  "Fotografía y video": { icon: Camera, color: "from-cyan-600 to-blue-700", photos: ["1526342122811-2a9c8512023d", "1513569143478-b38b2c0ef97f", "1493225255756-d9584f8606e9"] },
   "Escuela de surf": { icon: Waves, color: "from-cyan-600 to-blue-700", photos: ["1730821466262-6e517c51ae2f", "1794174191512-86bc10b6e646", "1722515261499-6f5c955a99d6"] },
   "Arriendo de tablas": { icon: Waves, color: "from-cyan-600 to-blue-700", photos: ["1537519646099-335112f03225", "1759441876684-f7a4ba4117b0", "1743779035871-9653b8c58c24"] },
   "Trajes de neopreno": { icon: Shirt, color: "from-cyan-600 to-blue-700", photos: ["1619707282084-b63b3336f5ef", "1615839100440-6ac2c8576165", "1572882657877-2babd674b3e5"] },
