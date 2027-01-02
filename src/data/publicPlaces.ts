@@ -1,4 +1,4 @@
-import { Ambulance, Banknote, HandCoins, HeartPulse, Hospital, Landmark, Pill, Plane, Stethoscope, TrainFront, type LucideIcon } from "lucide-react";
+import { Ambulance, Banknote, HandCoins, HeartPulse, Hospital, Landmark, Plane, Stethoscope, TrainFront, type LucideIcon } from "lucide-react";
 import { directoryPlaces } from "./directoryPlaces";
 import type { LocationKey } from "./locations";
 import type { Place } from "./places";
@@ -444,19 +444,6 @@ const publicPlaces: Record<string, PublicPlace | PublicPlace[]> = {
     },
   ],
   // Fuente: Ministerio de Salud.
-  "Farmacia de turno": {
-    id: "farmacia-de-turno",
-    name: "Farmacia de turno",
-    icon: Pill,
-    color: "from-emerald-500 to-teal-700",
-    description: "Busca por región y comuna la farmacia que está de turno hoy. También puedes preguntar por teléfono a Salud Responde.",
-    hours: "Salud Responde atiende las 24 horas",
-    address: "",
-    phone: "600 360 7777",
-    website: "https://seremienlinea.minsal.cl/asdigital/index.php?mfarmacias",
-    websiteLabel: "Ver farmacias",
-    mapsQuery: "",
-  },
   // Fuente: aeropuertocarrielsur.cl. Revisado el 2027-01-01.
   // Fuente: efe.cl, página de la estación (2027-01-02).
   "Estación de trenes": {

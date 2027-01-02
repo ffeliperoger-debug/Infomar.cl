@@ -72,16 +72,6 @@ export const examples: Record<string, Example> = {
   "Cabañas por día": { icon: Sun, color: "from-green-600 to-emerald-800", photos: ["1633830902223-727413dfad8f", "1631282715347-766ce1849088", "1703782997454-8eb0d4d94e9c", "1449158743715-0a90ebb6d2d8", "1601918774946-25832a4be0d6"] },
   "Cabañas por mes": { icon: House, color: "from-green-600 to-emerald-800", photos: ["1604609165678-096d20fab1ad", "1774272815069-24b88f3615fb", "1797328043508-df4cc52c58eb", "1797328046119-3f09b7085b53", "1768066494915-587e6a19d88e"] },
 
-  // arriendo-ano
-  "Casas por año": { icon: House, color: "from-cyan-600 to-blue-800", photos: ["1777613074057-7ffc98c22961", "1787672358082-6d448df4f0a9", "1777118997177-94c0c60cb2af"] },
-  "Departamentos por año": { icon: Building, color: "from-cyan-600 to-blue-800", photos: ["1759691555285-74005fcf3ddf", "1612419299101-6c294dc2901d", "1665249934445-1de680641f50"] },
-  "Cabañas por año": { icon: House, color: "from-cyan-600 to-blue-800", photos: ["1449158743715-0a90ebb6d2d8", "1571559014457-ecf637508bf5", "1601918774946-25832a4be0d6"] },
-  "Piezas amobladas": { icon: BedSingle, color: "from-cyan-600 to-blue-800", photos: ["1560448205-4d9b3e6bb6db", "1628746234641-28eb583a51b4", "1622127922040-13cab637ee78"] },
-  "Arriendo para estudiantes": { icon: GraduationCap, color: "from-cyan-600 to-blue-800", photos: ["1674162406360-df5ec5eb97e4", "1788341977051-6af565ebc960", "1769311484091-3f3dffeff5be"] },
-  "Arriendo para empresas": { icon: Briefcase, color: "from-cyan-600 to-blue-800", photos: ["1556761175-4b46a572b786", "1497366811353-6870744d04b2", "1497366754035-f200968a6e72"] },
-  "Propiedades disponibles": { icon: KeyRound, color: "from-cyan-600 to-blue-800", photos: ["1741156386380-0236c72eb6f9", "1585914641050-fa9883c4e21c", "1722487631997-cf1e0f92c2c4"] },
-  "Corredores locales": { icon: Handshake, color: "from-cyan-600 to-blue-800", photos: ["1560518883-ce09059eeffa", "1729505305192-610539203144", "1722487631997-cf1e0f92c2c4"] },
-
   // venta-propiedades
   "Terrenos y parcelas": { icon: MapPinned, color: "from-amber-600 to-yellow-800", photos: ["1788639538138-4309a44d7e84", "1777739826173-b866e5d746db", "1788005797979-47df0fd036ff"] },
   "Casas en venta": { icon: House, color: "from-amber-600 to-yellow-800", photos: ["1570129477492-45c003edd2be", "1572120360610-d971b9d7767c", "1605146769289-440113cc3d00"] },

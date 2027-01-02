@@ -84,7 +84,6 @@ export const categories: Category[] = [
     icon: ShieldCheck,
     accent: "from-emerald-500 to-teal-600",
     items: [
-      { name: "Farmacia de turno" },
       { name: "Ambulancia", meta: "131" },
       { name: "Bomberos", meta: "132" },
       { name: "Carabineros", meta: "133" },

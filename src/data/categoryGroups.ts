@@ -1,6 +1,6 @@
 import {
   Banknote, BedDouble, Briefcase, Bus, CalendarDays, CloudSun, Coffee, Compass, Dumbbell,
-  Handshake, HardHat, Home, Landmark, MapPinned, ShieldCheck, Stethoscope, Store, Trees,
+  Handshake, HardHat, Landmark, MapPinned, ShieldCheck, Stethoscope, Store, Trees,
   UtensilsCrossed, Waves, type LucideIcon,
 } from "lucide-react";
 import { busesByLocation } from "./buses";
@@ -67,7 +67,7 @@ const professionalNames = [
 
 /** Servicios públicos que están dentro de categorías con negocios. */
 const publicNames = [
-  ...hospitalNames, "Farmacia de turno", "Terminal de buses", "Aeropuerto de Santiago",
+  ...hospitalNames, "Terminal de buses", "Aeropuerto de Santiago",
   "Aeropuerto de Concepción", "Directorio de aerolíneas", "Mapa Metro Santiago",
   "Colegios municipales", "Liceos técnicos", "Universidades", "Bibliotecas", "Senderismo",
 ];
@@ -85,7 +85,7 @@ export const categoryGroups: CategoryGroup[] = [
     key: "salud", title: "Salud y farmacias", icon: Stethoscope, accent: "from-red-400 to-rose-600",
     sections: [
       { category: "servicios", title: "Hospital y urgencias", filter: named(...hospitalNames) },
-      { category: "salud", title: "Farmacias", items: [{ name: "Farmacia de turno" }, { name: "Farmacias" }] },
+      { category: "salud", title: "Farmacias", items: [{ name: "Farmacias" }] },
       { category: "salud", title: "Atención de salud", filter: except("Consultorio CESFAM", "Veterinarias") },
       { category: "salud", title: "Veterinarias", filter: named("Veterinarias") },
     ],
@@ -95,7 +95,6 @@ export const categoryGroups: CategoryGroup[] = [
   { key: "cafeterias", title: "Cafeterías y pastelerías", icon: Coffee, accent: "from-amber-500 to-orange-700", sections: [{ category: "vida-nocturna", trades: ["Cafetería", "Pastelería", "Panadería", "Tostaduría de café"] }] },
   { key: "tiendas", title: "Supermercados y tiendas", icon: Store, accent: "from-fuchsia-500 to-purple-600", sections: [{ category: "tiendas", filter: except("Farmacias 24h") }] },
   { key: "hoteles", exampleCount: 3, title: "Hoteles, cabañas y camping", icon: BedDouble, accent: "from-rose-400 to-pink-500", sections: [{ category: "hospedajes", trades: ["Hotel", "Cabañas por día", "Cabañas por mes", "Hostal", "Camping"] }] },
-  { key: "arriendo-ano", title: "Arriendo por año", icon: Home, accent: "from-cyan-500 to-blue-600", sections: [{ category: "arriendo-ano" }] },
   {
     key: "venta-propiedades", exampleCount: 3, title: "Venta de terrenos y casas", icon: MapPinned, accent: "from-amber-600 to-yellow-700",
     sections: [
