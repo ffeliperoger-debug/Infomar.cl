@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, BriefcaseBusiness, ChevronRight, Lightbulb, Store, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { advertiseEvent, type AdvertiseRequest } from "@/lib/advertise";
 import { adSpots, spotPlace } from "@/data/adSpots";
 import { trackEvent } from "@/lib/analytics";
-import { whatsAppLink } from "@/lib/business";
+import { businessGroups, whatsAppLink } from "@/lib/business";
 import { useI18n } from "@/store/i18n";
 import { useLocation } from "@/store/location";
 
@@ -78,7 +78,7 @@ const adPlans = [
 
 /** El proceso completo, para que la persona sepa qué pasa después de pagar. */
 const steps = [
-  { es: "Paga tu aviso en Mercado Pago.", en: "Pay for your ad on Mercado Pago." },
+  { es: "Elige tu categoría y paga en Mercado Pago.", en: "Choose your category and pay on Mercado Pago." },
   {
     es: "Vuelve aquí y envíanos por WhatsApp el comprobante, tus datos, tu logo y tus fotos.",
     en: "Come back here and send us the receipt, your details, logo and photos on WhatsApp.",
@@ -89,13 +89,17 @@ const steps = [
   },
 ];
 
+/** Para los negocios que no calzan en ninguna categoría. */
+const otherCategory = { es: "No está: creamos una nueva", en: "Not listed: we'll create it" };
+
 /** Datos que el negocio envía por WhatsApp después de pagar. */
 const paidMessage = {
-  es: (plan: string, town: string, place?: string) => [
+  es: (plan: string, town: string, category: string, spot?: string) => [
     "Hola, ya pagué mi aviso en Infomar.",
     "",
     `Aviso: ${plan}`,
-    ...(place ? [`Lugar o rubro: ${place}`] : []),
+    `Categoría: ${category}`,
+    ...(spot ? [`Lugar: ${spot}`] : []),
     `Localidad: ${town}`,
     "Nombre del negocio: ",
     "Persona de contacto: ",
@@ -106,11 +110,12 @@ const paidMessage = {
     "",
     "Adjunto el comprobante, mi logo y fotos (5 si es comida o alojamiento, 3 en otros rubros). Autorizo a Infomar a publicarlos.",
   ],
-  en: (plan: string, town: string, place?: string) => [
+  en: (plan: string, town: string, category: string, spot?: string) => [
     "Hello, I've paid for my ad on Infomar.",
     "",
     `Ad: ${plan}`,
-    ...(place ? [`Spot or category: ${place}`] : []),
+    `Category: ${category}`,
+    ...(spot ? [`Spot: ${spot}`] : []),
     `Town: ${town}`,
     "Business name: ",
     "Contact person: ",
@@ -148,12 +153,27 @@ export function AdvertisingWhatsApp() {
   const chosenSpot = chosen ? spotFor(chosen) : undefined;
   const chosenPlace = chosenSpot
     ? `${l({ es: "espacio", en: "space" })} ${chosenSpot.number}, ${spotPlace(chosenSpot, lang, tx)}`
-    : request.place;
+    : undefined;
+
+  /** Categoría del negocio. Si partió desde un ejemplo, ya se sabe. */
+  const [category, setCategory] = useState("");
+  const [newCategory, setNewCategory] = useState("");
+  const newCategoryRef = useRef<HTMLInputElement>(null);
+  const [categoryMissing, setCategoryMissing] = useState(false);
+  const categoryRef = useRef<HTMLSelectElement>(null);
+  const isNewCategory = !request.place && category === otherCategory.es;
+  const newCategoryName = newCategory.trim();
+  const chosenCategory = isNewCategory
+    ? newCategoryName && `${l({ es: "nueva", en: "new" })}, ${newCategoryName}`
+    : tx(request.place ?? category);
 
   const showAds = (next: AdvertiseRequest) => {
     setRequest(next);
     setSpots(next.plan && next.spot ? { [next.plan]: next.spot } : {});
     setChosen(null);
+    setCategory("");
+    setNewCategory("");
+    setCategoryMissing(false);
     setShowPlans(true);
   };
 
@@ -221,7 +241,7 @@ export function AdvertisingWhatsApp() {
           {showPlans && chosenPlan ? (
             <div className="mt-5">
               <a
-                href={whatsAppLink(paidMessage[lang === "ES" ? "es" : "en"](l(chosenPlan.name), location.label, chosenPlace))}
+                href={whatsAppLink(paidMessage[lang === "ES" ? "es" : "en"](l(chosenPlan.name), location.label, chosenCategory, chosenPlace))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("advertising_click", { action_type: "whatsapp_paid" })}
@@ -268,6 +288,63 @@ export function AdvertisingWhatsApp() {
                   </li>
                 ))}
               </ol>
+              {request.place ? (
+                <p className="mb-4 text-base text-foreground">
+                  {l({ es: "Tu categoría:", en: "Your category:" })} <strong>{tx(request.place)}</strong>
+                </p>
+              ) : (
+                <label className="mb-4 block text-lg font-bold text-foreground">
+                  {l({ es: "¿En qué categoría va tu negocio?", en: "Which category is your business in?" })}
+                  <select
+                    ref={categoryRef}
+                    value={category}
+                    aria-invalid={categoryMissing}
+                    onChange={(event) => {
+                      setCategory(event.target.value);
+                      setCategoryMissing(false);
+                    }}
+                    className={`mt-1.5 block min-h-12 w-full rounded-xl border bg-card px-3 text-base font-normal text-foreground ${
+                      categoryMissing ? "border-red-600 ring-1 ring-red-600" : "border-border"
+                    }`}
+                  >
+                    <option value="">{l({ es: "Elige tu categoría", en: "Choose your category" })}</option>
+                    {businessGroups.map((group) => (
+                      <option key={group.key} value={group.title}>
+                        {tx(group.title)}
+                      </option>
+                    ))}
+                    <option value={otherCategory.es}>{l(otherCategory)}</option>
+                  </select>
+                  {categoryMissing && !isNewCategory && (
+                    <span role="alert" className="mt-1.5 block text-base font-semibold text-red-700">
+                      {l({ es: "Elige tu categoría para poder pagar.", en: "Choose your category before paying." })}
+                    </span>
+                  )}
+                </label>
+              )}
+              {isNewCategory && (
+                <label className="mb-4 block text-base font-semibold text-foreground">
+                  {l({ es: "Escribe tu rubro y creamos la categoría:", en: "Tell us your trade and we'll create the category:" })}
+                  <input
+                    ref={newCategoryRef}
+                    value={newCategory}
+                    maxLength={60}
+                    aria-invalid={categoryMissing}
+                    onChange={(event) => {
+                      setNewCategory(event.target.value);
+                      setCategoryMissing(false);
+                    }}
+                    className={`mt-1.5 block min-h-12 w-full rounded-xl border bg-card px-3 text-base font-normal text-foreground ${
+                      categoryMissing ? "border-red-600 ring-1 ring-red-600" : "border-border"
+                    }`}
+                  />
+                  {categoryMissing && (
+                    <span role="alert" className="mt-1.5 block text-base font-semibold text-red-700">
+                      {l({ es: "Escribe tu rubro para poder pagar.", en: "Enter your trade before paying." })}
+                    </span>
+                  )}
+                </label>
+              )}
               <ul className="space-y-3">
                 {visiblePlans.map((plan) => (
                   <li key={plan.key} className="rounded-2xl border border-border bg-background p-4 shadow-soft">
@@ -299,7 +376,15 @@ export function AdvertisingWhatsApp() {
                       href={plan.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => {
+                      onClick={(event) => {
+                        if (!chosenCategory) {
+                          event.preventDefault();
+                          setCategoryMissing(true);
+                          const field = isNewCategory ? newCategoryRef.current : categoryRef.current;
+                          field?.focus({ preventScroll: true });
+                          field?.scrollIntoView({ block: "center" });
+                          return;
+                        }
                         trackEvent("advertising_click", { action_type: `pay_${plan.key}` });
                         setChosen(plan.key);
                       }}
