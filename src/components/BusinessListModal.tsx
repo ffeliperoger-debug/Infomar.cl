@@ -79,7 +79,10 @@ export function BusinessListModal({ service, place, businesses, exampleCount = 0
           {Array.from({ length: exampleCount }, (_, i) => (
             <li key={`ejemplo-${i}`}>
               <button type="button" onClick={onSelectExample} className={rowClass}>
-                <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-border bg-white">{drawing}</span>
+                <span className={`grid size-[4.5rem] shrink-0 place-content-center rounded-xl bg-gradient-to-br text-center text-sm font-extrabold leading-tight text-white ${color}`}>
+                  <span>Logo</span>
+                  <span>{lang === "EN" ? "company" : "empresa"}</span>
+                </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-extrabold uppercase tracking-wide text-primary">{lang === "EN" ? "Example" : "Ejemplo"} {i + 1}</span>
                   <span className="block text-lg font-bold leading-snug text-foreground">{tx("Nombre del negocio")}</span>

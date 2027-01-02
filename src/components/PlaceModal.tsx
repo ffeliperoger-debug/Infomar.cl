@@ -86,8 +86,13 @@ export function PlaceModal({ place, onClose }: Props) {
         <div onClickCapture={explainExample} className={`min-h-0 flex-1 overflow-y-auto bg-card px-6 pt-4 md:px-8 space-y-5 ${isExample ? "pb-28" : "pb-6 md:pb-8"}`}>
           <div className="space-y-2">
             <div className="flex items-center gap-3 pr-12">
-              <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white">
-                {Icon ? (
+              <div className={`grid shrink-0 place-items-center overflow-hidden rounded-2xl border border-border bg-white ${isExample ? "size-20" : "size-16"}`}>
+                {isExample ? (
+                  <div className={`grid size-full place-content-center bg-gradient-to-br text-center text-base font-extrabold leading-tight text-white ${iconColor ?? "from-sky-500 to-blue-700"}`}>
+                    <span>Logo</span>
+                    <span>{l("empresa", "company")}</span>
+                  </div>
+                ) : Icon ? (
                   <div className={`grid size-full place-items-center bg-gradient-to-br ${iconColor} text-white`}>
                     <Icon className="size-9" aria-hidden="true" />
                   </div>
